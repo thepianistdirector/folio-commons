@@ -52,7 +52,7 @@
       "acceptance_criteria": [
         "schemas/folio-package.v1.schema.json validates package version, sheets, memos, slides, typed references, pending proposals, revision history, and license metadata.",
         "Includes at least one valid sample package and two invalid sample packages (broken reference target and missing schema version) under fixtures/packages/.",
-        "Deliverable check fails before schema and samples exist and passes once added. The PR also adds a dependency-free validation script at schemas/validate-package.mjs that exits 0 only when the valid sample passes the schema and each invalid sample fails it."
+        "Deliverable check fails before schema and samples exist and passes once added. The PR also adds a dependency-free validation script at schemas/validate-package.mjs that exits 0 only when the valid sample is accepted, the missing-schema-version sample is rejected by schema validation, and the broken-reference sample is rejected by a reference-integrity check that every typed reference resolves to a node in the package."
       ],
       "scope_paths": ["schemas/**", "fixtures/packages/**"],
       "test_command": "node scripts/check-quest-deliverables.mjs FC-Q03 && node schemas/validate-package.mjs && node scripts/validate-repo.mjs && node scripts/validate-quests.mjs",
