@@ -231,7 +231,7 @@
         "packages/core/tests/formula-parser.test.ts",
         "docs/spec/memo-sheet-slide-model.md"
       ],
-      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/formula-parser.test.ts",
+      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/formula-parser.test.ts && npm test",
       "expected_deliverable": "Formula tokenizer, parser and syntax tree types with tests and a documented grammar.",
       "depends_on": []
     },
@@ -264,7 +264,7 @@
         "packages/core/src/engine/evaluate.ts",
         "packages/core/tests/engine-evaluate.test.ts"
       ],
-      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/engine-evaluate.test.ts",
+      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/engine-evaluate.test.ts && npm test",
       "expected_deliverable": "Expression evaluator with typed error propagation and a table-driven test.",
       "depends_on": [
         "FC-Q05"
@@ -300,7 +300,7 @@
         "packages/core/src/engine/evaluate.ts",
         "packages/core/tests/engine-functions.test.ts"
       ],
-      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/engine-functions.test.ts",
+      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/engine-functions.test.ts && npm test",
       "expected_deliverable": "Function registry with five aggregate functions and tests.",
       "depends_on": [
         "FC-Q13"
@@ -333,7 +333,7 @@
         "packages/core/src/engine/graph.ts",
         "packages/core/tests/engine-graph.test.ts"
       ],
-      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/engine-graph.test.ts",
+      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/engine-graph.test.ts && npm test",
       "expected_deliverable": "Dependency graph builder with iterative cycle detection and tests.",
       "depends_on": [
         "FC-Q05"
@@ -369,7 +369,7 @@
         "packages/core/src/index.ts",
         "packages/core/tests/engine-recalc.test.ts"
       ],
-      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/engine-recalc.test.ts",
+      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/engine-recalc.test.ts && npm test",
       "expected_deliverable": "Incremental recalculation API with a changed-cell set and tests.",
       "depends_on": [
         "FC-Q14",
@@ -403,7 +403,7 @@
       "scope_paths": [
         "packages/core/tests/formula-fixtures.test.ts"
       ],
-      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/formula-fixtures.test.ts",
+      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/formula-fixtures.test.ts && npm test",
       "expected_deliverable": "Fixture-driven engine test suite.",
       "depends_on": [
         "FC-Q01",
@@ -426,7 +426,7 @@
       "instructions": [
         "Change applyHumanOperation in packages/core/src/proposals.ts so a set_cell operation runs applyCellEdit and stores computed values and errors.",
         "Keep the agent permission boundary and stale-revision checks unchanged.",
-        "Extend packages/core/tests/model-provenance-proposals.test.ts or add packages/core/tests/human-edit-recalc.test.ts first."
+        "Write packages/core/tests/human-edit-recalc.test.ts first."
       ],
       "acceptance_criteria": [
         "A human set_cell on an input updates every dependent formula value in the returned document.",
@@ -437,7 +437,7 @@
         "packages/core/src/proposals.ts",
         "packages/core/tests/human-edit-recalc.test.ts"
       ],
-      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/human-edit-recalc.test.ts",
+      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/human-edit-recalc.test.ts && npm test",
       "expected_deliverable": "Human edits recalculate dependent formulas, with tests.",
       "depends_on": [
         "FC-Q16"
@@ -471,7 +471,7 @@
         "packages/core/src/views/format.ts",
         "packages/core/tests/views-format.test.ts"
       ],
-      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/views-format.test.ts",
+      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/views-format.test.ts && npm test",
       "expected_deliverable": "Number formatting for linked values with tests.",
       "depends_on": []
     },
@@ -502,7 +502,7 @@
         "packages/core/src/views/memo.ts",
         "packages/core/tests/views-memo.test.ts"
       ],
-      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/views-memo.test.ts",
+      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/views-memo.test.ts && npm test",
       "expected_deliverable": "Memo renderer with live values and error markers, with tests.",
       "depends_on": [
         "FC-Q19"
@@ -536,7 +536,7 @@
         "packages/core/src/slide/**",
         "packages/core/tests/slide-projection.test.ts"
       ],
-      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/slide-projection.test.ts",
+      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/slide-projection.test.ts && npm test",
       "expected_deliverable": "Slide chart and text projection with tests.",
       "depends_on": [
         "FC-Q16",
@@ -570,7 +570,7 @@
         "packages/core/src/views/propagate.ts",
         "packages/core/tests/views-propagate.test.ts"
       ],
-      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/views-propagate.test.ts",
+      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/views-propagate.test.ts && npm test",
       "expected_deliverable": "Edit propagation report across memos and slides, with tests.",
       "depends_on": [
         "FC-Q16",
@@ -608,7 +608,7 @@
         "packages/core/tests/provenance-extended.test.ts",
         "docs/spec/memo-sheet-slide-model.md"
       ],
-      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/provenance-extended.test.ts",
+      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/provenance-extended.test.ts && npm test",
       "expected_deliverable": "Extended provenance tracing with tests and spec update.",
       "depends_on": []
     },
@@ -640,7 +640,7 @@
         "packages/core/src/views/explain.ts",
         "packages/core/tests/views-explain.test.ts"
       ],
-      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/views-explain.test.ts",
+      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/views-explain.test.ts && npm test",
       "expected_deliverable": "Provenance explanation API with tests.",
       "depends_on": [
         "FC-Q04"
@@ -661,11 +661,13 @@
       "objective": "Agents and people need to rewrite a sentence in a memo while the live numbers inside it stay linked. This quest adds the update_memo_text operation the specification already plans.",
       "instructions": [
         "Add UpdateMemoTextOpPayload to packages/core/src/types.ts: memoId, paragraphId, segmentId and nextText, valid only for text segments.",
-        "Apply it in applyHumanOperation; targeting a cell_ref segment or a missing segment throws a typed error.",
+        "Give text segments an optional id in packages/core/src/types.ts; update_memo_text targets a text segment by that id, and a text segment without an id cannot be targeted.",
+        "Apply it in applyHumanOperation; targeting a cell_ref segment, a segment without an id or a missing segment throws a typed error.",
         "Update section 2 of docs/spec/memo-sheet-slide-model.md and write packages/core/tests/memo-text-op.test.ts first."
       ],
       "acceptance_criteria": [
         "update_memo_text replaces one text segment and leaves sibling cell_ref segments and their targets unchanged.",
+        "In a paragraph with two identical text segments with different ids, editing the second changes only the second.",
         "Targeting a cell_ref segment or a missing segment fails with a typed error and no change.",
         "The specification lists update_memo_text as implemented."
       ],
@@ -675,7 +677,7 @@
         "packages/core/tests/memo-text-op.test.ts",
         "docs/spec/memo-sheet-slide-model.md"
       ],
-      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/memo-text-op.test.ts",
+      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/memo-text-op.test.ts && npm test",
       "expected_deliverable": "update_memo_text operation with tests and spec update.",
       "depends_on": []
     },
@@ -709,7 +711,7 @@
         "packages/core/src/proposals.ts",
         "packages/core/tests/proposal-validate.test.ts"
       ],
-      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/proposal-validate.test.ts",
+      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/proposal-validate.test.ts && npm test",
       "expected_deliverable": "Proposal validation with typed issues and tests.",
       "depends_on": [
         "FC-Q05",
@@ -743,7 +745,7 @@
         "packages/core/src/proposals/impact.ts",
         "packages/core/tests/proposal-impact.test.ts"
       ],
-      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/proposal-impact.test.ts",
+      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/proposal-impact.test.ts && npm test",
       "expected_deliverable": "Proposal impact preview API with tests.",
       "depends_on": [
         "FC-Q21",
@@ -780,7 +782,7 @@
         "packages/core/src/index.ts",
         "packages/core/tests/proposal-review.test.ts"
       ],
-      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/proposal-review.test.ts",
+      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/proposal-review.test.ts && npm test",
       "expected_deliverable": "Per-item proposal review with tests.",
       "depends_on": [
         "FC-Q18",
@@ -803,20 +805,21 @@
       "instructions": [
         "Create packages/core/src/proposals/rebase.ts with rebaseProposal(doc, proposalId) that compares each pending item's targets with cells and segments changed since its baseRevision.",
         "Items whose targets did not change move to the current revision; items whose targets changed become status conflicted with the competing values.",
-        "Record changed targets per revision in the document so the comparison is exact.",
+        "Record, in applyHumanOperation (packages/core/src/proposals.ts), which targets each revision changed, so the comparison is exact even when a value is changed and then restored.",
         "Write packages/core/tests/proposal-rebase.test.ts first."
       ],
       "acceptance_criteria": [
-        "Pending items whose targets were not edited since baseRevision are rebased to the current revision.",
+        "Pending items whose targets were not edited since baseRevision are rebased to the current revision; a target edited and then restored to its old value counts as edited.",
         "Items whose targets were edited are marked conflicted with both the proposed and the current value.",
         "Accepting a conflicted item is refused until it is rebased or resolved."
       ],
       "scope_paths": [
         "packages/core/src/proposals/rebase.ts",
+        "packages/core/src/proposals.ts",
         "packages/core/src/types.ts",
         "packages/core/tests/proposal-rebase.test.ts"
       ],
-      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/proposal-rebase.test.ts",
+      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/proposal-rebase.test.ts && npm test",
       "expected_deliverable": "Proposal rebase and conflict marking with tests.",
       "depends_on": [
         "FC-Q07"
@@ -838,7 +841,7 @@
       "instructions": [
         "Add an agentScopes map to the document type: agent id to allowed sheet, memo and slide ids.",
         "Check scopes in submitProposal and refuse out-of-scope operations with PermissionError code AGENT_SCOPE_DENIED naming the target.",
-        "Agents with no scope entry can propose nothing; document this in docs/spec/memo-sheet-slide-model.md.",
+        "Agents with no scope entry can propose nothing; document this in docs/spec/memo-sheet-slide-model.md, and grant the agents used by the existing tests in packages/core/tests/model-provenance-proposals.test.ts the scopes they need.",
         "Write packages/core/tests/agent-scopes.test.ts first."
       ],
       "acceptance_criteria": [
@@ -850,9 +853,10 @@
         "packages/core/src/types.ts",
         "packages/core/src/proposals.ts",
         "packages/core/tests/agent-scopes.test.ts",
+        "packages/core/tests/model-provenance-proposals.test.ts",
         "docs/spec/memo-sheet-slide-model.md"
       ],
-      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/agent-scopes.test.ts",
+      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/agent-scopes.test.ts && npm test",
       "expected_deliverable": "Per-agent proposal scopes with tests and spec.",
       "depends_on": [
         "FC-Q24"
@@ -888,7 +892,7 @@
         "packages/core/src/types.ts",
         "packages/core/tests/decision-log.test.ts"
       ],
-      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/decision-log.test.ts",
+      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/decision-log.test.ts && npm test",
       "expected_deliverable": "Append-only decision log with tests.",
       "depends_on": [
         "FC-Q07"
@@ -923,7 +927,7 @@
         "packages/core/src/types.ts",
         "packages/core/tests/history-log.test.ts"
       ],
-      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/history-log.test.ts",
+      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/history-log.test.ts && npm test",
       "expected_deliverable": "Operation log with inverse operations and tests.",
       "depends_on": [
         "FC-Q23",
@@ -957,7 +961,7 @@
         "packages/core/src/history/**",
         "packages/core/tests/history-undo.test.ts"
       ],
-      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/history-undo.test.ts",
+      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/history-undo.test.ts && npm test",
       "expected_deliverable": "Per-actor undo with tests.",
       "depends_on": [
         "FC-Q29"
@@ -991,7 +995,7 @@
         "packages/core/src/history/undo.ts",
         "packages/core/tests/undo-conflicts.test.ts"
       ],
-      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/undo-conflicts.test.ts",
+      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/undo-conflicts.test.ts && npm test",
       "expected_deliverable": "Undo conflict detection with tests.",
       "depends_on": [
         "FC-Q08"
@@ -1024,7 +1028,7 @@
       "scope_paths": [
         "packages/core/tests/conflict-fixtures.test.ts"
       ],
-      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/conflict-fixtures.test.ts",
+      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/conflict-fixtures.test.ts && npm test",
       "expected_deliverable": "Fixture-driven conflict test suite.",
       "depends_on": [
         "FC-Q02",
@@ -1060,11 +1064,12 @@
         "packages/core/src/package/serialize.ts",
         "packages/core/tests/package-serialize.test.ts"
       ],
-      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/package-serialize.test.ts",
+      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/package-serialize.test.ts && npm test",
       "expected_deliverable": "Deterministic .folio.json serializer with tests.",
       "depends_on": [
         "FC-Q03",
-        "FC-Q28"
+        "FC-Q28",
+        "FC-Q29"
       ]
     },
     {
@@ -1095,7 +1100,7 @@
         "packages/core/src/package/load.ts",
         "packages/core/tests/package-load.test.ts"
       ],
-      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/package-load.test.ts",
+      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/package-load.test.ts && npm test",
       "expected_deliverable": "Package loader with path-named errors and tests.",
       "depends_on": [
         "FC-Q32"
@@ -1126,7 +1131,7 @@
       "scope_paths": [
         "packages/core/tests/package-roundtrip.test.ts"
       ],
-      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/package-roundtrip.test.ts",
+      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/package-roundtrip.test.ts && npm test",
       "expected_deliverable": "Package round-trip test suite.",
       "depends_on": [
         "FC-Q33",
@@ -1146,23 +1151,23 @@
         "enhancement",
         "good first issue"
       ],
-      "objective": "Files will outlive versions of the software. This quest makes the loader refuse a package from a newer major version with a clear message and upgrade older minor versions in one documented step.",
+      "objective": "Files will outlive versions of the software. This quest makes the loader refuse a package written by a newer version with a clear message, and adds the migration table later versions will use to upgrade old files.",
       "instructions": [
-        "Create packages/core/src/package/version.ts with a migrations table keyed by schema version and checkVersion(text).",
-        "A newer major version returns an error naming both versions; an older minor version is migrated before validation.",
-        "Write packages/core/tests/package-version.test.ts first."
+        "Create packages/core/src/package/version.ts with checkVersion(text, migrations), where migrations maps a source version to a function returning the next version's package; the current version is 1.0.",
+        "A package newer than 1.0 (for example 1.1 or 2.0) returns an error naming both versions; a version with a registered migration is migrated step by step to 1.0 before validation.",
+        "Write packages/core/tests/package-version.test.ts first, registering a test-only migration from 0.9 to 1.0 that renames one field."
       ],
       "acceptance_criteria": [
-        "A package with schemaVersion 2.0 is refused with a message naming 2.0 and the supported version.",
-        "A package with an older minor version is migrated and then loads.",
-        "packages/core/tests/package-version.test.ts passes."
+        "Packages with schemaVersion 1.1 and 2.0 are refused with a message naming their version and 1.0.",
+        "A 0.9 package with the test-only migration registered is migrated to 1.0 and loads, with the renamed field under its new name.",
+        "An older version with no registered migration is refused with a clear message."
       ],
       "scope_paths": [
         "packages/core/src/package/version.ts",
         "packages/core/src/package/load.ts",
         "packages/core/tests/package-version.test.ts"
       ],
-      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/package-version.test.ts",
+      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/package-version.test.ts && npm test",
       "expected_deliverable": "Package version guard and migrations with tests.",
       "depends_on": [
         "FC-Q33"
@@ -1195,7 +1200,7 @@
         "packages/office-bridge/src/zip.ts",
         "packages/office-bridge/tests/zip.test.ts"
       ],
-      "test_command": "npm ci && npm run typecheck && npx vitest run packages/office-bridge/tests/zip.test.ts",
+      "test_command": "npm ci && npm run typecheck && npx vitest run packages/office-bridge/tests/zip.test.ts && npm test",
       "expected_deliverable": "Dependency-free zip reader and writer with tests.",
       "depends_on": []
     },
@@ -1229,7 +1234,7 @@
         "packages/office-bridge/src/xml.ts",
         "packages/office-bridge/tests/xlsx-read.test.ts"
       ],
-      "test_command": "npm ci && npm run typecheck && npx vitest run packages/office-bridge/tests/xlsx-read.test.ts",
+      "test_command": "npm ci && npm run typecheck && npx vitest run packages/office-bridge/tests/xlsx-read.test.ts && npm test",
       "expected_deliverable": ".xlsx value importer with tests.",
       "depends_on": [
         "FC-Q36"
@@ -1263,7 +1268,7 @@
         "packages/office-bridge/src/xlsx-read.ts",
         "packages/office-bridge/tests/xlsx-formulas.test.ts"
       ],
-      "test_command": "npm ci && npm run typecheck && npx vitest run packages/office-bridge/tests/xlsx-formulas.test.ts",
+      "test_command": "npm ci && npm run typecheck && npx vitest run packages/office-bridge/tests/xlsx-formulas.test.ts && npm test",
       "expected_deliverable": ".xlsx formula import with diagnostics and tests.",
       "depends_on": [
         "FC-Q37",
@@ -1299,7 +1304,7 @@
         "packages/office-bridge/src/diagnostics.ts",
         "packages/office-bridge/tests/diagnostics.test.ts"
       ],
-      "test_command": "npm ci && npm run typecheck && npx vitest run packages/office-bridge/tests/diagnostics.test.ts",
+      "test_command": "npm ci && npm run typecheck && npx vitest run packages/office-bridge/tests/diagnostics.test.ts && npm test",
       "expected_deliverable": "Pre-conversion diagnostics scanner with tests.",
       "depends_on": [
         "FC-Q09",
@@ -1334,7 +1339,7 @@
         "packages/office-bridge/src/xlsx-write.ts",
         "packages/office-bridge/tests/xlsx-write.test.ts"
       ],
-      "test_command": "npm ci && npm run typecheck && npx vitest run packages/office-bridge/tests/xlsx-write.test.ts",
+      "test_command": "npm ci && npm run typecheck && npx vitest run packages/office-bridge/tests/xlsx-write.test.ts && npm test",
       "expected_deliverable": ".xlsx exporter with tests.",
       "depends_on": [
         "FC-Q38"
@@ -1355,12 +1360,13 @@
       ],
       "objective": "Users need evidence, not promises, that their numbers survive the trip. This quest adds a round-trip test and a short compatibility report for every .xlsx fixture.",
       "instructions": [
-        "Write packages/office-bridge/tests/xlsx-roundtrip.test.ts: import each .xlsx under fixtures/office/, export, import again and compare cells.",
+        "Write packages/office-bridge/tests/xlsx-roundtrip.test.ts: import each .xlsx under fixtures/office/, export, import again and compare cells. If fixtures/office/ holds a generator instead of committed workbooks, run it into a temporary directory first.",
+        "Fail the test when no workbook was found, so an empty run cannot pass.",
         "Write a summary of supported, diagnosed and lost features per fixture to the test output.",
         "Document how to read the report in packages/office-bridge/README.md."
       ],
       "acceptance_criteria": [
-        "Every .xlsx fixture round-trips with identical values and formulas, or each difference is listed as a diagnostic.",
+        "At least one workbook is round-tripped, and every .xlsx fixture keeps identical values and formulas or lists each difference as a diagnostic.",
         "packages/office-bridge/README.md explains the report.",
         "packages/office-bridge/tests/xlsx-roundtrip.test.ts passes."
       ],
@@ -1368,7 +1374,7 @@
         "packages/office-bridge/tests/xlsx-roundtrip.test.ts",
         "packages/office-bridge/README.md"
       ],
-      "test_command": "npm ci && npm run typecheck && npx vitest run packages/office-bridge/tests/xlsx-roundtrip.test.ts",
+      "test_command": "npm ci && npm run typecheck && npx vitest run packages/office-bridge/tests/xlsx-roundtrip.test.ts && npm test",
       "expected_deliverable": ".xlsx round-trip suite and report.",
       "depends_on": [
         "FC-Q40",
@@ -1404,7 +1410,7 @@
         "packages/server/tests/api.test.ts",
         "package.json"
       ],
-      "test_command": "npm ci && npm run typecheck && npx vitest run packages/server/tests/api.test.ts",
+      "test_command": "npm ci && npm run typecheck && npx vitest run packages/server/tests/api.test.ts && npm test",
       "expected_deliverable": "Local workspace HTTP server with API tests.",
       "depends_on": [
         "FC-Q34",
@@ -1438,7 +1444,7 @@
         "packages/server/src/**",
         "packages/server/tests/review-api.test.ts"
       ],
-      "test_command": "npm ci && npm run typecheck && npx vitest run packages/server/tests/review-api.test.ts",
+      "test_command": "npm ci && npm run typecheck && npx vitest run packages/server/tests/review-api.test.ts && npm test",
       "expected_deliverable": "Review endpoints with API tests.",
       "depends_on": [
         "FC-Q42",
@@ -1481,7 +1487,7 @@
         "package.json",
         ".gitignore"
       ],
-      "test_command": "npm ci && npm run typecheck && npx vitest run packages/web/tests/render.test.ts",
+      "test_command": "npm ci && npm run typecheck && npx vitest run packages/web/tests/render.test.ts && npm test",
       "expected_deliverable": "Browser workspace shell with rendering tests.",
       "depends_on": [
         "FC-Q42",
@@ -1517,7 +1523,7 @@
         "packages/web/src/**",
         "packages/web/tests/edit-flow.test.ts"
       ],
-      "test_command": "npm ci && npm run typecheck && npx vitest run packages/web/tests/edit-flow.test.ts",
+      "test_command": "npm ci && npm run typecheck && npx vitest run packages/web/tests/edit-flow.test.ts && npm test",
       "expected_deliverable": "In-browser cell editing with propagation highlights.",
       "depends_on": [
         "FC-Q44",
@@ -1552,7 +1558,7 @@
         "packages/web/src/**",
         "packages/web/tests/review-drawer.test.ts"
       ],
-      "test_command": "npm ci && npm run typecheck && npx vitest run packages/web/tests/review-drawer.test.ts",
+      "test_command": "npm ci && npm run typecheck && npx vitest run packages/web/tests/review-drawer.test.ts && npm test",
       "expected_deliverable": "Proposal review drawer with tests.",
       "depends_on": [
         "FC-Q44",
@@ -1589,7 +1595,7 @@
         "packages/web/tests/provenance-panel.test.ts",
         "packages/server/src/**"
       ],
-      "test_command": "npm ci && npm run typecheck && npx vitest run packages/web/tests/provenance-panel.test.ts",
+      "test_command": "npm ci && npm run typecheck && npx vitest run packages/web/tests/provenance-panel.test.ts && npm test",
       "expected_deliverable": "Provenance panel with tests.",
       "depends_on": [
         "FC-Q44",
@@ -1611,7 +1617,7 @@
       ],
       "objective": "The first release is only real if the full journey works in a browser, every time. This quest adds one Playwright test that edits a cell, reviews an agent proposal, undoes, saves and reopens, and runs it in CI.",
       "instructions": [
-        "Add @playwright/test as a dev dependency and packages/web/e2e/journey.spec.ts with a playwright.config.ts that starts the server on a temporary copy of the sample workspace.",
+        "Add @playwright/test as a dev dependency and packages/web/e2e/journey.spec.ts with a playwright.config.ts that starts the server on a temporary copy of examples/quarterly-report.folio.json (from FC-Q49).",
         "Cover: edit a cell and see the memo change, accept one agent item and reject another, undo, restart the server and see the saved state.",
         "Add an npm script test:e2e and a CI job in .github/workflows/ci.yml that installs Chromium and runs it on ubuntu-latest.",
         "Run it in CI; do not run browsers on a maintainer's laptop for review."
@@ -1633,7 +1639,8 @@
       "depends_on": [
         "FC-Q45",
         "FC-Q46",
-        "FC-Q47"
+        "FC-Q47",
+        "FC-Q49"
       ]
     },
     {
@@ -1665,7 +1672,7 @@
         "README.md",
         "packages/core/tests/example-package.test.ts"
       ],
-      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/example-package.test.ts",
+      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/example-package.test.ts && npm test",
       "expected_deliverable": "Sample workspace and quickstart.",
       "depends_on": [
         "FC-Q34",

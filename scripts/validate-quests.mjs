@@ -80,6 +80,8 @@ for (const q of data.quests ?? []) {
   for (const field of requiredArrayFields) {
     if (!Array.isArray(q?.[field])) {
       errors.push(`${prefix}: field "${field}" must be an array`);
+    } else if (q[field].some((item) => typeof item !== "string" || item.trim().length === 0)) {
+      errors.push(`${prefix}: every entry of "${field}" must be a non-empty string`);
     }
   }
   if (Array.isArray(q?.acceptance_criteria) && q.acceptance_criteria.length < 2) {

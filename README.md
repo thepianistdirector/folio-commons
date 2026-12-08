@@ -2,13 +2,13 @@
 
 ![Spreadsheet, report and slide connected by live links, with a person and an AI assistant reviewing a suggested change (illustration)](docs/assets/cover.png)
 
-Folio Commons is a free, open-source workspace where a team's spreadsheets, written reports and slides are connected to each other. Change a number once and every sentence and chart that uses it updates by itself, and anyone can click a number to see where it came from. AI assistants can help, but they only suggest changes: a person sees exactly what each suggestion would change and accepts or rejects it, one by one. It runs on your own computer or server, and it reads and writes Excel, Word and PowerPoint files.
+Folio Commons is a free, open-source workspace, in early development, where a team's spreadsheets, written reports and slides will be connected to each other. Change a number once and every sentence and chart that uses it will update by itself, and anyone will be able to click a number to see where it came from. AI assistants will help, but only by suggesting changes: a person sees exactly what each suggestion would change and accepts or rejects it, one by one. It is built to run on your own computer or server and to read and write Excel, Word and PowerPoint files. Today it is a core library without a screen; the roadmap says what arrives when.
 
 ## What changes for you
 
 Today, the numbers of a monthly report live in a spreadsheet, the explanation lives in a document, and the charts live in a slide deck. People copy numbers from one to the other by hand, every month. One missed update and the board reads a figure that no longer matches the data. When an AI assistant helps, it usually rewrites a whole file at once, and nobody can easily tell which numbers it changed.
 
-With Folio Commons, the spreadsheet, the report and the slides are one connected workspace. A sentence such as "revenue grew 12%" is linked to the cell that computes it, so it can never drift. An AI assistant can draft next month's update, but its work arrives as a list of suggested edits, each showing the old and new value, and nothing changes until a person accepts it. Undo only reverses your own changes, never a colleague's.
+With Folio Commons, the spreadsheet, the report and the slides will be one connected workspace. A sentence such as "revenue grew 12%" will be linked to the cell that computes it, so it cannot drift. An AI assistant will be able to draft next month's update, but its work arrives as a list of suggested edits, each showing the old and new value, and nothing changes until a person accepts it. Undo will only reverse your own changes, never a colleague's.
 
 ![One edited cell updates a linked sentence and a slide chart (illustration)](docs/assets/propagation.png)
 

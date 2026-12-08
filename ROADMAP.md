@@ -1,6 +1,6 @@
 # Folio Commons roadmap
 
-Folio Commons is a free, open-source workspace where a team's spreadsheets, written reports and slides are connected to each other. Change a number once and every sentence and chart that uses it updates by itself, and anyone can click a number to see where it came from. AI assistants can help, but they only suggest changes: a person sees exactly what each suggestion would change and accepts or rejects it, one by one. It runs on your own computer or server, and it reads and writes Excel, Word and PowerPoint files.
+Folio Commons is a free, open-source workspace, in early development, where a team's spreadsheets, written reports and slides will be connected to each other. Change a number once and every sentence and chart that uses it will update by itself, and anyone will be able to click a number to see where it came from. AI assistants will help, but only by suggesting changes: a person sees exactly what each suggestion would change and accepts or rejects it, one by one. It is built to run on your own computer or server and to read and write Excel, Word and PowerPoint files. Today it is a core library without a screen; the roadmap says what arrives when.
 
 This roadmap is written for people, not for the code. Each period says what someone can do at its end that they cannot do today. The quests that make the next three months happen are listed at the bottom and published on [Tanduna](https://tanduna.com/projects/folio-commons); their full instructions are in [tanduna/quests.json](tanduna/quests.json).
 
@@ -127,7 +127,7 @@ A workspace saves to one open file and reopens exactly as it was, on any machine
 
 | Quest | Size | After |
 |---|---|---|
-| FC-Q32 Save a workspace as one readable .folio.json file | S | FC-Q03, FC-Q28 |
+| FC-Q32 Save a workspace as one readable .folio.json file | S | FC-Q03, FC-Q28, FC-Q29 |
 | FC-Q33 Open a .folio.json file with errors that name the broken field | S | FC-Q32 |
 | FC-Q34 Prove a saved workspace reopens exactly as it was | S | FC-Q33, FC-Q08 |
 | FC-Q35 Refuse packages from a newer version with a clear message | S | FC-Q33 |
@@ -157,7 +157,7 @@ A small team can run Folio Commons on their own machine and do the whole edit, r
 | FC-Q45 Edit a cell in the browser and watch the memo and slide update | S | FC-Q44, FC-Q21 |
 | FC-Q46 Review agent edits in a side drawer | M | FC-Q44, FC-Q43 |
 | FC-Q47 Click a number in a memo to see where it came from | S | FC-Q44, FC-Q22 |
-| FC-Q48 Test the whole edit, review and save journey in a real browser | M | FC-Q45, FC-Q46, FC-Q47 |
+| FC-Q48 Test the whole edit, review and save journey in a real browser | M | FC-Q45, FC-Q46, FC-Q47, FC-Q49 |
 | FC-Q49 Ship a sample quarterly report people can try in five minutes | S | FC-Q34, FC-Q42 |
 
 ### Later quarters
