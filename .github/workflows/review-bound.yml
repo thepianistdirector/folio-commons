@@ -1,0 +1,151 @@
+name: review-bound
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, edited]
+  issue_comment:
+    types: [created, edited, deleted]
+
+concurrency:
+  group: review-bound-${{ github.event.pull_request.number || github.event.issue.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pull-requests: read
+  statuses: write
+
+jobs:
+  verify-review-bound:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request_target' || github.event.issue.pull_request != null
+    steps:
+      - name: Verify cross-family review verdicts
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const prNumber =
+              context.eventName === "pull_request_target"
+                ? context.payload.pull_request.number
+                : context.payload.issue.number;
+
+            const { data: pr } = await github.rest.pulls.get({
+              owner,
+              repo,
+              pull_number: prNumber,
+            });
+
+            const headSha = pr.head.sha;
+            const baseSha = pr.base.sha;
+            const prBody = pr.body || "";
+
+            async function postStatus(state, description) {
+              const trimmed = description.slice(0, 140);
+              await github.rest.repos.createCommitStatus({
+                owner,
+                repo,
+                sha: headSha,
+                state,
+                context: "review-bound",
+                description: trimmed,
+              });
+              core.info(`review-bound status=${state}: ${trimmed}`);
+              if (state !== "success") {
+                core.setFailed(trimmed);
+              }
+            }
+
+            const builtByMatch = prBody.match(/^\s*Built-by:\s*([a-zA-Z0-9._-]+)\s*$/m);
+            if (!builtByMatch) {
+              await postStatus("failure", "PR body missing Built-by: <model-id> line");
+              return;
+            }
+            const authorModel = builtByMatch[1];
+
+            let allowlist;
+            try {
+              const { data: file } = await github.rest.repos.getContent({
+                owner,
+                repo,
+                path: ".github/review-models.json",
+                ref: baseSha,
+              });
+              allowlist = JSON.parse(Buffer.from(file.content, "base64").toString("utf8"));
+            } catch {
+              await postStatus("failure", "Base branch missing readable .github/review-models.json");
+              return;
+            }
+
+            const models = allowlist.models || {};
+            const authorFamily = models[authorModel];
+            if (!authorFamily) {
+              await postStatus("failure", `Author model "${authorModel}" not in base review-models.json`);
+              return;
+            }
+
+            let mergeBaseSha;
+            try {
+              const { data: cmp } = await github.rest.repos.compareCommitsWithBasehead({
+                owner,
+                repo,
+                basehead: `${baseSha}...${headSha}`,
+              });
+              mergeBaseSha = cmp.merge_base_commit?.sha;
+            } catch {
+              await postStatus("failure", "Could not compute merge-base between PR base and head");
+              return;
+            }
+            if (!mergeBaseSha) {
+              await postStatus("failure", "Missing merge-base SHA for PR comparison");
+              return;
+            }
+
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner,
+              repo,
+              issue_number: prNumber,
+              per_page: 100,
+            });
+
+            const latestByFamily = new Map();
+            for (const c of comments) {
+              if (!c.user || c.user.login.toLowerCase() !== owner.toLowerCase()) continue;
+              const body = (c.body || "").trim();
+              if (!body.startsWith("<!-- review-bound v1 -->")) continue;
+              const jsonMatch = body.match(/```json\s*([\s\S]*?)```/);
+              if (!jsonMatch) continue;
+              let rec;
+              try {
+                rec = JSON.parse(jsonMatch[1].trim());
+              } catch {
+                continue;
+              }
+              if (rec.head_sha !== headSha) continue;
+              if (rec.base_sha !== mergeBaseSha) continue;
+              if (rec.author_model !== authorModel) continue;
+              if (!Number.isInteger(rec.round) || rec.round < 1) continue;
+              const reviewerFamily = models[rec.reviewer_model];
+              if (!reviewerFamily || reviewerFamily === authorFamily) continue;
+              latestByFamily.set(reviewerFamily, { rec, model: rec.reviewer_model });
+            }
+
+            const approvedModels = [];
+            for (const entry of latestByFamily.values()) {
+              if (entry.rec.verdict === "APPROVE") {
+                approvedModels.push(entry.model);
+              }
+            }
+
+            if (approvedModels.length < 2) {
+              await postStatus(
+                "failure",
+                `Need 2 cross-family APPROVEs for ${headSha.slice(0, 7)}@${mergeBaseSha.slice(0, 7)} (have ${approvedModels.length}: ${approvedModels.join(", ") || "none"})`
+              );
+              return;
+            }
+
+            await postStatus(
+              "success",
+              `Verified ${approvedModels.length} cross-family APPROVEs (${approvedModels.join(", ")}) on ${headSha.slice(0, 7)}`
+            );

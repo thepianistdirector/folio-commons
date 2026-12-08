@@ -1,20 +1,21 @@
 # Folio Commons
 
-Folio Commons is an open-source project building a self-hosted collaborative office workspace where spreadsheets, memos, and slides share a single structured document graph—so humans and AI agents can edit together through typed, inspectable operations, selective review, multi-actor undo, cell-to-slide provenance, and real Office (`.xlsx`, `.docx`, `.pptx`) import/export diagnostics.
+Folio Commons is an open-source project building a self-hosted, real-time collaborative office workspace to end the copy-paste split between spreadsheets, memos, and slides—wiring every number, paragraph, and chart into one live verifiable graph where humans and AI agents edit together through typed, reviewable operations, selective approval, multi-actor undo, full provenance tracing, and real `.xlsx`/`.docx`/`.pptx` import/export diagnostics.
 
 ![Folio Commons: aspirational concept, not an implemented product](assets/vision-concept.png)
 
-> **Status:** Launch-ready planning and governance repository. Today, only the repository validation script (`scripts/validate-repo.mjs`) is runnable; core TypeScript implementation toward the `v0.1` vertical slice starts with M1 (planned; see [PROGRESS.md](PROGRESS.md)). The image above is an AI-generated vision reference ([provenance](assets/README.md)), not a screenshot.
+> **Status:** Launch-ready repository with the 12-month vision, quarterly roadmap, 12 contributor quests, and CI/review-gate checks in place. Today, the repository and quest validators (`scripts/validate-repo.mjs`, `scripts/validate-quests.mjs`) are runnable; core TypeScript implementation starts with Q1 / M1 (planned; see [PROGRESS.md](PROGRESS.md)). The image above is an AI-generated vision reference ([provenance](assets/README.md)), not a screenshot.
 
-## Direction & Scope
+## What Folio Commons Changes
 
-- **12-month north star:** A self-hosted collaborative web app with multi-user real-time editing for teams.
-- **First users & contributors:** Technical teams and analysts building recurring reports with AI, and developers building document-editing agents/MCP tools.
-- **First release (`v0.1`) goal:** One source spreadsheet linked to one memo and one slide—demonstrating live dependency propagation, agent edits as selectively acceptable/rejectable proposals, multi-actor undo, and a reopenable open package.
-- **In scope from the start:** Complex Office file import/export (`.xlsx`, `.docx`, `.pptx`) with explicit compatibility fixtures and diagnostics, alongside self-hosted collaboration.
-- **Out of scope:** Hosted multi-tenant cloud SaaS operated by us, arbitrary untrusted macro execution, and silent factual-correctness claims for AI-generated prose.
+Teams waste hours every week copying numbers from spreadsheets into memos and slide decks, and today's AI tools make it worse by overwriting entire files as opaque blobs with no audit trail. Our 12-month target replaces that workflow with a **self-hosted collaborative web platform** where:
 
-See [ROADMAP.md](ROADMAP.md) for milestones M1–M6 and [AGENTS.md](AGENTS.md) for architecture and recorded decisions.
+- **One change updates every linked artifact:** Edit a source cell and watch dependent memo claims and slide charts update live, with one-click provenance tracing back to the exact formula chain.
+- **AI agents act like audited teammates:** Agents connect over MCP and typed operations, submitting structured change proposals that humans can accept or reject edit-by-edit—never bypassing document permissions.
+- **Real Microsoft Office interoperability from day one:** Complex `.xlsx`, `.docx`, and `.pptx` import/export is in scope from the start, backed by compatibility fixtures and upfront diagnostics for every unsupported feature.
+- **Zero cloud lock-in:** Self-hosted real-time collaboration under GNU AGPL-3.0; hosted multi-tenant cloud SaaS is explicitly out of scope.
+
+Read the full 12-month quarterly arc (Q1–Q4) in [ROADMAP.md](ROADMAP.md) and architecture/decisions in [AGENTS.md](AGENTS.md).
 
 ## How to Run & Validate Locally
 
@@ -24,18 +25,18 @@ Prerequisites: Node.js 22+ and Git.
 git clone https://github.com/thepianistdirector/folio-commons.git
 cd folio-commons
 
-# Run repository structure, license, JSON, and link checks
-node scripts/validate-repo.mjs
+# Run repository governance, link, and quest catalog validation
+node scripts/validate-repo.mjs && node scripts/validate-quests.mjs
 ```
 
-Once the TypeScript workspace lands in M1 (`packages/core`), unit and integration tests will run via `npm test`. Check [PROGRESS.md](PROGRESS.md) for the latest runnable commands.
+Once the TypeScript workspace lands in Q1 (`packages/core`), unit and integration tests will run via `npm test`. Check [PROGRESS.md](PROGRESS.md) for the latest runnable commands.
 
-## How to Contribute (Tanduna or GitHub PR)
+## How to Contribute (GitHub PR or Tanduna)
 
-You can contribute directly through **Tanduna** or a standard **GitHub Pull Request**:
+We are building Folio Commons openly with technical analysts, office format engineers, accessibility specialists, and agent/MCP developers:
 
-1. **Via GitHub PR (available today):** Check [tracking issue #1](https://github.com/thepianistdirector/folio-commons/issues/1) to agree on a task (or browse [GitHub issues labeled `quest`](https://github.com/thepianistdirector/folio-commons/issues?q=is%3Aissue+is%3Aopen+label%3Aquest) once published in T2, with `good first issue` tags to start small), fork or branch from `main`, write a failing test or check first, implement the smallest passing change, and open a PR with reproducible verification output.
-2. **Via Tanduna (available once published; see [BLOCKERS.md](BLOCKERS.md)):** Open [Folio Commons on Tanduna](https://tanduna.com/projects/folio-commons), pick an open quest, and follow its acceptance criteria and proof commands.
+1. **Via GitHub PR (available today):** Browse [tanduna/quests.json](tanduna/quests.json) or open [GitHub issues labeled `quest`](https://github.com/thepianistdirector/folio-commons/issues?q=is%3Aissue+is%3Aopen+label%3Aquest) (look for `good first issue` to start small), branch from `main`, write a failing test or check first, implement the smallest passing change, and open a PR with reproducible verification output.
+2. **Via Tanduna (available once published; see [BLOCKERS.md](BLOCKERS.md)):** Open [Folio Commons on Tanduna](https://tanduna.com/projects/folio-commons), claim a scoped quest, and follow its acceptance criteria and test commands.
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) and [`.agents/skills/folio-commons-validation/SKILL.md`](.agents/skills/folio-commons-validation/SKILL.md) before opening a PR.
 

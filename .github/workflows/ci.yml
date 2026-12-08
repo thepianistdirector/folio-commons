@@ -20,6 +20,8 @@ jobs:
           node-version: "22"
       - name: Validate repository governance and links
         run: node scripts/validate-repo.mjs
+      - name: Validate Tanduna contributor quests
+        run: node scripts/validate-quests.mjs
       - name: Check patch hygiene
         if: github.event_name == 'pull_request'
         run: git diff --check "origin/${{ github.base_ref }}...HEAD"
