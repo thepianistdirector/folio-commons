@@ -1,0 +1,6 @@
+[
+  {"file": "cover.png", "altText": "Spreadsheet, report and slide connected by live links, with a person and an AI assistant reviewing a suggested change.", "cover": true},
+  {"file": "propagation.png", "altText": "One edited cell updates a linked sentence and a slide chart."},
+  {"file": "review.png", "altText": "Illustrative mock of the workspace with a drawer of AI-suggested edits, each with accept and reject buttons."},
+  {"file": "selfhosted.png", "altText": "A small team works on connected documents on their own server, with an AI assistant suggesting a change."}
+]

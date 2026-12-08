@@ -803,7 +803,8 @@
       "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/structure-edits.test.ts && npm test",
       "expected_deliverable": "Row and column insert/delete operations that keep every reference correct.",
       "depends_on": [
-        "FC-Q15"
+        "FC-Q15",
+        "FC-Q16"
       ]
     },
     {
@@ -894,6 +895,7 @@
         "Create packages/core/src/proposals/rebase.ts with rebaseProposal(doc, proposalId) that compares each pending item's targets with cells and segments changed since its baseRevision.",
         "Items whose targets did not change move to the current revision; items whose targets changed become status conflicted with the competing values.",
         "Record, in applyHumanOperation (packages/core/src/proposals.ts), which targets each revision changed, so the comparison is exact even when a value is changed and then restored.",
+        "Make reviewProposalItem (packages/core/src/proposals/review.ts) refuse to accept an item whose status is conflicted, with a clear error, until it is rebased or resolved.",
         "Write packages/core/tests/proposal-rebase.test.ts first."
       ],
       "acceptance_criteria": [
@@ -904,6 +906,7 @@
       "scope_paths": [
         "packages/core/src/proposals/rebase.ts",
         "packages/core/src/proposals.ts",
+        "packages/core/src/proposals/review.ts",
         "packages/core/src/types.ts",
         "packages/core/tests/proposal-rebase.test.ts"
       ],
@@ -1287,6 +1290,7 @@
       "instructions": [
         "Create packages/core/src/package/serialize.ts with toFolioJson(doc) producing the package layout of schemas/folio-package.v1.schema.json with sorted keys and two-space indentation.",
         "Include proposals, the operation log and the decision log.",
+        "If schemas/folio-package.v1.schema.json (from FC-Q03) does not yet allow proposals, the operation log or the decision log, extend it in this PR as optional properties, without removing or renaming anything.",
         "Write packages/core/tests/package-serialize.test.ts first, checking that saving twice gives identical text."
       ],
       "acceptance_criteria": [
@@ -1296,7 +1300,8 @@
       ],
       "scope_paths": [
         "packages/core/src/package/serialize.ts",
-        "packages/core/tests/package-serialize.test.ts"
+        "packages/core/tests/package-serialize.test.ts",
+        "schemas/folio-package.v1.schema.json"
       ],
       "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/package-serialize.test.ts && npm test",
       "expected_deliverable": "Deterministic .folio.json serializer with tests.",
@@ -1563,6 +1568,7 @@
       "objective": "A team should be able to run Folio Commons on their own computer with one command and no cloud. This quest adds a small HTTP server that opens a .folio.json file and serves it through a JSON API.",
       "instructions": [
         "Create packages/server/src/server.ts with node:http (no framework): GET /api/document, POST /api/operations (human edits), POST /api/proposals, GET /api/trace/forward and /api/trace/backward.",
+        "Identify the caller on every write with the header X-Folio-Actor: human:<id> or agent:<id>; reject a missing or malformed header with HTTP 400 ACTOR_REQUIRED. Document this in packages/server/README.md; later quests (FC-Q43, FC-Q58) use the same header.",
         "Load and save the workspace with the package functions; write to disk after each accepted change.",
         "Add an npm script start:server that takes the file path and port.",
         "Write packages/server/tests/api.test.ts first, starting the server on port 0."
@@ -1570,11 +1576,14 @@
       "acceptance_criteria": [
         "Each endpoint returns the documented JSON for a sample workspace.",
         "A human edit through the API is saved to the file and visible on the next GET.",
-        "An agent calling POST /api/operations gets HTTP 403 with AGENT_DIRECT_MUTATION_FORBIDDEN."
+        "A request to POST /api/operations with X-Folio-Actor: agent:<id> gets HTTP 403 with AGENT_DIRECT_MUTATION_FORBIDDEN, and a write without the header gets HTTP 400 ACTOR_REQUIRED."
       ],
       "scope_paths": [
         "packages/server/src/**",
         "packages/server/tests/api.test.ts",
+        "packages/server/package.json",
+        "packages/server/tsconfig.json",
+        "packages/server/README.md",
         "package.json"
       ],
       "test_command": "npm ci && npm run typecheck && npx vitest run packages/server/tests/api.test.ts && npm test",
@@ -1637,19 +1646,21 @@
       "instructions": [
         "Create examples/quarterly-report.folio.json with one sheet of monthly revenue and costs, a memo with at least four linked values and a slide with a two-series chart.",
         "Add a Try it section to README.md with the exact commands to start the server on the example.",
-        "Add packages/core/tests/example-package.test.ts that loads the example and checks it recalculates cleanly."
+        "Add packages/core/tests/example-package.test.ts that loads the example and checks it recalculates cleanly.",
+        "Add packages/server/tests/example-start.test.ts that starts the server through the same entry point the README's start:server command uses, on the example and port 0, and checks that GET /api/document returns the example."
       ],
       "acceptance_criteria": [
         "The example loads with no errors and recalculates to its stored values.",
-        "README.md's Try it commands start the server on the example.",
+        "README.md's Try it section uses npm run start:server on examples/quarterly-report.folio.json, and packages/server/tests/example-start.test.ts proves that entry point serves the example.",
         "packages/core/tests/example-package.test.ts passes."
       ],
       "scope_paths": [
         "examples/**",
         "README.md",
-        "packages/core/tests/example-package.test.ts"
+        "packages/core/tests/example-package.test.ts",
+        "packages/server/tests/example-start.test.ts"
       ],
-      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/example-package.test.ts && npm test",
+      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/example-package.test.ts packages/server/tests/example-start.test.ts && npm test",
       "expected_deliverable": "Sample workspace and quickstart.",
       "depends_on": [
         "FC-Q34",
@@ -1718,7 +1729,7 @@
       "acceptance_criteria": [
         "Exporting then importing a memo gives the same headings, paragraphs and formatted numbers.",
         "docProps/custom.xml carries the revision number.",
-        "The file opens in LibreOffice in CI without a repair prompt, checked with `soffice --headless --convert-to pdf` in the test when soffice is installed, and skipped with a printed reason when it is not."
+        "The test checks the package structure: [Content_Types].xml declares every part, every relationship target exists in the zip, and document.xml and custom.xml parse as well-formed XML in their Office namespaces."
       ],
       "scope_paths": [
         "packages/office-bridge/src/docx-export.ts",
@@ -1823,10 +1834,10 @@
         "Create packages/web/src/ with plain TypeScript modules that render the sheet grid, the memo (renderMemo) and the slide projection to HTML strings, plus packages/web/static/index.html.",
         "Add packages/web/tsconfig.build.json and an npm script build:web that compiles to packages/web/dist (git-ignored); the server serves static/ and dist/.",
         "Use semantic HTML (table, headings, buttons) so later accessibility work starts from a sound base.",
-        "Write packages/web/tests/render.test.ts first for the rendering functions."
+        "Write packages/web/tests/render.test.ts first for the rendering functions, plus one test that writes a small workspace (one sheet, one memo with a linked value, one slide) to a temporary .folio.json, starts the FC-Q42 server on port 0 and fetches GET /."
       ],
       "acceptance_criteria": [
-        "Opening the server's root URL shows the grid, memo and slide of the sample workspace.",
+        "In packages/web/tests/render.test.ts, GET / on a server started with the test's temporary workspace returns HTML containing the sheet's table, the memo's linked value and the slide's title.",
         "The rendering functions are covered by packages/web/tests/render.test.ts, including escaping of cell text.",
         "No new runtime dependencies are added."
       ],
@@ -1863,7 +1874,7 @@
       "objective": "The core promise is that one edit updates the whole report. This quest lets a person edit a grid cell in the browser and highlights every memo value and chart bar that changed.",
       "instructions": [
         "Make grid cells editable in packages/web/src/; on commit, POST the edit and re-render from the response.",
-        "Highlight changed memo values and chart points for a few seconds using the propagation report.",
+        "Work out what changed on the client: compare the memo values and chart points rendered before the edit with those in the response, and highlight only the ones that differ for a few seconds. Do not change the server.",
         "Write packages/web/tests/edit-flow.test.ts first for the state update logic."
       ],
       "acceptance_criteria": [
@@ -2050,8 +2061,8 @@
       ],
       "objective": "You can press Undo or Ctrl/Cmd+Z in the browser to reverse your own last change, and if a teammate edited the same cell since, you see both values and choose instead of losing their work. This quest adds undo to the web workspace.",
       "instructions": [
-        "Add an Undo button and the Ctrl/Cmd+Z shortcut in packages/web/src/ that call POST /api/undo from FC-Q43 for the current user.",
-        "On HTTP 409 show a dialog with your value, the teammate's later value and two actions: keep theirs or undo anyway.",
+        "Add an Undo button and the Ctrl/Cmd+Z shortcut in packages/web/src/ that call POST /api/undo from FC-Q43, identifying the current user with the X-Folio-Actor: human:<id> header defined in FC-Q42.",
+        "On HTTP 409 show a dialog with your value, the teammate's later value and two actions: keep theirs (changes nothing) or undo anyway, which sends a new human set_cell through POST /api/operations restoring your earlier value, so it is recorded as a new change and can itself be undone.",
         "Write packages/web/tests/undo-ui.test.ts first against the server with a seeded two-user history."
       ],
       "acceptance_criteria": [

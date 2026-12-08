@@ -6,7 +6,7 @@ Every number a team publishes can be traced to its source and to the people and 
 
 This roadmap is written for people, not for the code. Each period says what someone can do at its end that they cannot do today. The quests that make the next three months happen are listed at the bottom and published on [Tanduna](https://tanduna.com/projects/folio-commons); their full instructions are in [tanduna/quests.json](tanduna/quests.json). The vision, horizons and quarters below are also kept in machine-readable form in [tanduna/roadmap.json](tanduna/roadmap.json), checked by `scripts/validate-roadmap.mjs`.
 
-![A small team works on connected documents on their own server, with an AI assistant suggesting a change (illustration)](docs/assets/selfhosted.png)
+![A small team works on connected documents on their own server, with an AI assistant suggesting a change (illustration)](docs/assets/tanduna/selfhosted.png)
 
 ## Next 3 months
 
@@ -143,7 +143,7 @@ Change one cell and every linked sentence and chart updates, with each number tr
 | FC-Q24 Reject malformed agent edits before anyone has to review them | S | FC-Q05, FC-Q23 |
 | FC-Q36 Read and write the zip container inside Office files | S | ready |
 | FC-Q50 Add IF, AND, OR, ROUND, IFERROR and basic text functions | S | FC-Q14 |
-| FC-Q51 Keep formulas and memo links pointing at the right cells when rows or columns move | M | FC-Q15 |
+| FC-Q51 Keep formulas and memo links pointing at the right cells when rows or columns move | M | FC-Q15, FC-Q16 |
 
 ### Wave 3 · Jan 5–18: Agents propose, people decide (2027-01-05 to 2027-01-18)
 

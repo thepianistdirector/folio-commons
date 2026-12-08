@@ -1,6 +1,6 @@
 # Folio Commons
 
-![Spreadsheet, report and slide connected by live links, with a person and an AI assistant reviewing a suggested change (illustration)](docs/assets/cover.png)
+![Spreadsheet, report and slide connected by live links, with a person and an AI assistant reviewing a suggested change (illustration)](docs/assets/tanduna/cover.png)
 
 Folio Commons is a free, open-source workspace where a team's spreadsheet, written report and slides are connected. Change a number once and every sentence and chart that uses it updates, and anyone can click a figure to see where it came from. AI assistants can only suggest edits: a person sees exactly what each one would change and accepts or rejects it, one by one. It runs on your own computer or server and reads and writes Excel, Word and PowerPoint files. It is in early development: today it is a core library without a screen, and the roadmap says what arrives when.
 
@@ -10,9 +10,9 @@ Today, the numbers of a monthly report live in a spreadsheet, the explanation li
 
 With Folio Commons, the spreadsheet, the report and the slides will be one connected workspace. A sentence such as "revenue grew 12%" will be linked to the cell that computes it, so it cannot drift. An AI assistant will be able to draft next month's update, but its work arrives as a list of suggested edits, each showing the old and new value, and nothing changes until a person accepts it. Undo will only reverse your own changes, never a colleague's.
 
-![One edited cell updates a linked sentence and a slide chart (illustration)](docs/assets/propagation.png)
+![One edited cell updates a linked sentence and a slide chart (illustration)](docs/assets/tanduna/propagation.png)
 
-![Illustrative mock of the workspace with a drawer of AI-suggested edits, each with accept and reject buttons](docs/assets/review.png)
+![Illustrative mock of the workspace with a drawer of AI-suggested edits, each with accept and reject buttons](docs/assets/tanduna/review.png)
 
 ## Who it is for
 
@@ -55,7 +55,7 @@ node scripts/validate-repo.mjs && node scripts/validate-quests.mjs
 npm ci && npm run typecheck && npm test
 ```
 
-`packages/core` holds the connected document model, provenance tracing and the rule that AI suggestions cannot change accepted content ([specification](docs/spec/memo-sheet-slide-model.md)). The illustrations in this README are AI-generated and show the intended product, not screenshots; see [docs/assets/IMAGES.md](docs/assets/IMAGES.md).
+`packages/core` holds the connected document model, provenance tracing and the rule that AI suggestions cannot change accepted content ([specification](docs/spec/memo-sheet-slide-model.md)). The illustrations in this README are AI-generated and show the intended product, not screenshots; see [docs/assets/tanduna/IMAGES.md](docs/assets/tanduna/IMAGES.md).
 
 ## License
 
