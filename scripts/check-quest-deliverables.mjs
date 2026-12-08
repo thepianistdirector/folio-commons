@@ -20,6 +20,10 @@ function readJson(file) {
   return JSON.parse(fs.readFileSync(file, "utf8"));
 }
 
+function isPlainObject(v) {
+  return v !== null && typeof v === "object" && !Array.isArray(v);
+}
+
 const errors = [];
 
 if (questId === "FC-Q01") {
@@ -31,7 +35,11 @@ if (questId === "FC-Q01") {
     let combined = "";
     for (const f of files) {
       try {
-        combined += JSON.stringify(readJson(f));
+        const doc = readJson(f);
+        if (!isPlainObject(doc) || Object.keys(doc).length === 0) {
+          errors.push(`${path.relative(root, f)} must be a non-empty JSON object`);
+        }
+        combined += JSON.stringify(doc);
       } catch (err) {
         errors.push(`Invalid JSON in ${path.relative(root, f)}: ${err.message}`);
       }
@@ -49,14 +57,35 @@ if (questId === "FC-Q01") {
     errors.push("fixtures/conflicts/ must contain at least 3 JSON conflict scenarios");
   }
   for (const f of files) {
+    const rel = path.relative(root, f);
     try {
-      readJson(f);
+      const scenario = readJson(f);
+      if (!isPlainObject(scenario)) {
+        errors.push(`${rel} must be a JSON object`);
+        continue;
+      }
+      if (scenario.baseRevision === undefined && scenario.base_revision === undefined) {
+        errors.push(`${rel} must specify baseRevision (or base_revision)`);
+      }
+      if (!Array.isArray(scenario.operations) || scenario.operations.length === 0) {
+        errors.push(`${rel} must specify a non-empty "operations" array`);
+      }
+      const outcome = scenario.expected ?? scenario.expectedOutcome ?? scenario.expected_outcome;
+      if (!isPlainObject(outcome) || Object.keys(outcome).length === 0) {
+        errors.push(`${rel} must specify a non-empty "expected" (or "expected_outcome") object`);
+      }
     } catch (err) {
-      errors.push(`Invalid JSON in ${path.relative(root, f)}: ${err.message}`);
+      errors.push(`Invalid JSON in ${rel}: ${err.message}`);
     }
   }
-  if (!fs.existsSync(path.join(root, "fixtures", "README.md"))) {
+  const readmePath = path.join(root, "fixtures", "README.md");
+  if (!fs.existsSync(readmePath)) {
     errors.push("Missing fixtures/README.md documenting conflict fixtures");
+  } else {
+    const text = fs.readFileSync(readmePath, "utf8").trim();
+    if (text.length === 0 || !text.toLowerCase().includes("conflict")) {
+      errors.push("fixtures/README.md must be non-empty and document conflict fixtures");
+    }
   }
 } else if (questId === "FC-Q03") {
   const schemaFile = path.join(root, "schemas", "folio-package.v1.schema.json");
@@ -64,7 +93,10 @@ if (questId === "FC-Q01") {
     errors.push("Missing schemas/folio-package.v1.schema.json");
   } else {
     try {
-      readJson(schemaFile);
+      const schema = readJson(schemaFile);
+      if (!isPlainObject(schema) || typeof schema.$schema !== "string" || !isPlainObject(schema.properties)) {
+        errors.push("schemas/folio-package.v1.schema.json must define $schema and properties");
+      }
     } catch (err) {
       errors.push(`Invalid JSON in schemas/folio-package.v1.schema.json: ${err.message}`);
     }
@@ -75,7 +107,10 @@ if (questId === "FC-Q01") {
   }
   for (const f of pkgFiles) {
     try {
-      readJson(f);
+      const sample = readJson(f);
+      if (!isPlainObject(sample) || Object.keys(sample).length === 0) {
+        errors.push(`${path.relative(root, f)} must be a non-empty JSON object`);
+      }
     } catch (err) {
       errors.push(`Invalid JSON in ${path.relative(root, f)}: ${err.message}`);
     }
@@ -86,10 +121,26 @@ if (questId === "FC-Q01") {
     errors.push("Missing fixtures/office/compatibility-matrix.json");
   } else {
     try {
-      const raw = JSON.stringify(readJson(matrixFile));
-      for (const fmt of [".xlsx", ".docx", ".pptx"]) {
-        if (!raw.includes(fmt)) {
-          errors.push(`compatibility-matrix.json must cover ${fmt}`);
+      const matrix = readJson(matrixFile);
+      if (!isPlainObject(matrix)) {
+        errors.push("fixtures/office/compatibility-matrix.json must be a JSON object");
+      } else {
+        const raw = JSON.stringify(matrix);
+        for (const fmt of [".xlsx", ".docx", ".pptx"]) {
+          if (!raw.includes(fmt)) {
+            errors.push(`compatibility-matrix.json must cover ${fmt}`);
+          }
+        }
+        const unsupported = matrix.unsupported ?? matrix.unsupported_features ?? matrix.unsupportedFeatures;
+        if (!Array.isArray(unsupported) || unsupported.length === 0) {
+          errors.push("compatibility-matrix.json must list non-empty unsupported_features with diagnostic codes");
+        } else {
+          for (const [idx, item] of unsupported.entries()) {
+            const code = item?.diagnostic_code ?? item?.diagnosticCode;
+            if (!isPlainObject(item) || typeof code !== "string" || code.trim().length === 0) {
+              errors.push(`compatibility-matrix.json unsupported entry [${idx}] must define a non-empty diagnostic_code`);
+            }
+          }
         }
       }
     } catch (err) {
