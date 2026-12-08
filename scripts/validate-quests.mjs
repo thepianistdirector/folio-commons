@@ -25,12 +25,34 @@ if (data.project !== "folio-commons") {
 if (data.license !== "AGPL-3.0") {
   errors.push('Top-level "license" must be "AGPL-3.0"');
 }
-if (!Array.isArray(data.quests) || data.quests.length < 6 || data.quests.length > 12) {
-  errors.push('Top-level "quests" must be an array of 6 to 12 quests');
+if (!Array.isArray(data.quests) || data.quests.length < 6 || data.quests.length > 80) {
+  errors.push('Top-level "quests" must be an array of 6 to 80 quests');
+}
+
+// Waves: ordered, each with an id, a human name and a one-sentence outcome.
+const waveIndex = new Map();
+if (!Array.isArray(data.waves) || data.waves.length === 0) {
+  errors.push('Top-level "waves" must be a non-empty array');
+} else {
+  data.waves.forEach((w, i) => {
+    for (const field of ["id", "name", "window", "outcome"]) {
+      if (typeof w?.[field] !== "string" || w[field].trim().length === 0) {
+        errors.push(`Wave #${i + 1}: missing non-empty string field "${field}"`);
+      }
+    }
+    if (typeof w?.name === "string" && w.name.length > 80) {
+      errors.push(`Wave ${w.id}: name must be at most 80 characters`);
+    }
+    if (w?.id) {
+      if (waveIndex.has(w.id)) errors.push(`Duplicate wave id: ${w.id}`);
+      waveIndex.set(w.id, i);
+    }
+  });
 }
 
 const validDifficulties = new Set(["beginner", "intermediate", "advanced"]);
 const validReadiness = new Set(["ready", "blocked_on_dependencies"]);
+const validSizes = new Set(["S", "M", "L"]);
 const requiredStringFields = [
   "id",
   "title",
@@ -40,8 +62,10 @@ const requiredStringFields = [
   "test_command",
   "expected_deliverable",
   "difficulty",
+  "wave",
+  "size",
 ];
-const requiredArrayFields = ["acceptance_criteria", "scope_paths", "depends_on", "labels"];
+const requiredArrayFields = ["acceptance_criteria", "scope_paths", "depends_on", "labels", "instructions"];
 
 const seenIds = new Set();
 const questMap = new Map();
@@ -56,6 +80,8 @@ for (const q of data.quests ?? []) {
   for (const field of requiredArrayFields) {
     if (!Array.isArray(q?.[field])) {
       errors.push(`${prefix}: field "${field}" must be an array`);
+    } else if (q[field].some((item) => typeof item !== "string" || item.trim().length === 0)) {
+      errors.push(`${prefix}: every entry of "${field}" must be a non-empty string`);
     }
   }
   if (Array.isArray(q?.acceptance_criteria) && q.acceptance_criteria.length < 2) {
@@ -69,6 +95,21 @@ for (const q of data.quests ?? []) {
   }
   if (q?.readiness && !validReadiness.has(q.readiness)) {
     errors.push(`${prefix}: invalid readiness "${q.readiness}"`);
+  }
+  if (Array.isArray(q?.depends_on) && q?.readiness) {
+    const expected = q.depends_on.length === 0 ? "ready" : "blocked_on_dependencies";
+    if (q.readiness !== expected) {
+      errors.push(`${prefix}: readiness must be "${expected}" for ${q.depends_on.length} dependencies`);
+    }
+  }
+  if (q?.size && !validSizes.has(q.size)) {
+    errors.push(`${prefix}: invalid size "${q.size}"`);
+  }
+  if (q?.wave && !waveIndex.has(q.wave)) {
+    errors.push(`${prefix}: unknown wave "${q.wave}"`);
+  }
+  if (Array.isArray(q?.instructions) && (q.instructions.length < 1 || q.instructions.some((s) => typeof s !== "string" || s.trim().length === 0))) {
+    errors.push(`${prefix}: instructions must be a non-empty array of non-empty strings`);
   }
   if (Array.isArray(q?.labels) && !q.labels.includes("quest")) {
     errors.push(`${prefix}: labels must include "quest"`);
@@ -86,6 +127,8 @@ for (const q of data.quests ?? []) {
   for (const dep of q?.depends_on ?? []) {
     if (!questMap.has(dep)) {
       errors.push(`Quest ${q.id}: unknown dependency "${dep}"`);
+    } else if (waveIndex.has(q.wave) && waveIndex.has(questMap.get(dep).wave) && waveIndex.get(questMap.get(dep).wave) > waveIndex.get(q.wave)) {
+      errors.push(`Quest ${q.id}: depends on ${dep}, which is in a later wave`);
     }
   }
 }
