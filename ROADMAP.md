@@ -1,49 +1,58 @@
-# Folio Commons roadmap
+# Folio Commons Roadmap
 
-This is a public planning repository. There is no product implementation or playable build yet. The image is an AI-generated vision reference, not a screenshot. All waves and tasks are proposed; no completed work, community approval or funding is implied.
+> **Current status:** Launch-ready repository with agreed product direction, contributor workflow, and execution roadmap. Core TypeScript implementation is starting from Milestone M1 (see [PROGRESS.md](PROGRESS.md) for verified merged work).
 
-The order reflects dependencies, not calendar commitments. Each wave advances only when its stated outcome is demonstrated and a maintainer accepts the next scope. Capacity targets are hypotheses to test.
+## 12-Month North Star
 
-## W1 — A shared model for editable work
+Build a **self-hosted collaborative web application with multi-user real-time editing for teams**, where spreadsheets, memos, and slides share a single structured document graph and both humans and AI agents edit through typed, inspectable, permission-checked operations (`owner: 2026-12-08-folio-commons-folio-commons-north-star-110f06`).
 
-Define the smallest document graph and change language.
+- **Primary users & contributors:** Technical teams and analysts producing recurring AI-assisted reports, and developers building document-editing agents (`owner: 2026-12-08-folio-commons-folio-commons-first-users-2e99d9`).
+- **First release (`v0.1`) proof target:** One real vertical slice combining one source spreadsheet, one linked memo, and one linked slide — where an agent submits typed change proposals that a human can selectively accept or reject, edits can be undone safely, and the workspace exports and reopens without losing links (`owner: 2026-12-08-folio-commons-folio-commons-first-release-4305e1`).
+- **Explicitly out of scope:** Hosted multi-tenant cloud real-time collaboration operated by us. **In scope from the start:** complex Office file import/export (`.xlsx`, `.docx`, `.pptx`) backed by compatibility fixtures and explicit diagnostics, plus self-hosted real-time collaboration (`owner: 2026-12-08-folio-commons-folio-commons-out-of-scope-5bbe02`).
 
-- **W1-T1: Specify the memo-sheet-slide model.** Model cells, paragraphs, charts, references and typed edit operations.
-- **W1-T2: Create compatibility and conflict fixtures.** Build small examples of formulas, references, concurrent edits and broken links.
+Milestones advance only when their observable outcomes are proven with reproducible tests and merged PRs.
 
-## W2 — One connected document package
+---
 
-Implement the first useful cross-artifact workflow.
+## M1 — Shared Document Graph & Compatibility Fixtures (W1)
 
-- **W2-T1: Build the source spreadsheet and linked memo.** Implement the bounded cell model, formula subset and referenced text blocks.
-- **W2-T2: Build the linked slide view.** Render a small chart and narrative linked to the same source model.
+**Observable outcomes:**
+- Formal specification and TypeScript model (`packages/core`) representing source cells, formulas, memo paragraphs, reference spans, slide charts, typed edit operations, and separate proposed vs. accepted state.
+- Any single source cell value can be traced programmatically to every dependent cell, memo span, and slide series.
+- Versioned fixture suite (`fixtures/`) covering valid formulas, cycles, stale links, concurrent human/agent conflicts, and initial Office compatibility cases with expected diagnostics.
 
-## W3 — Human and agent edits stay reviewable
+## M2 — Connected Sheet, Memo & Slide Engine (W2)
 
-Prove collaboration and recovery.
+**Observable outcomes:**
+- Bounded deterministic formula evaluator (`SUM`, `AVG`, `MIN`, `MAX`, arithmetic, cell/range references) that updates declared memo dependents without touching unrelated blocks.
+- Cycles, stale references, and unsupported formulas surface as explicit typed errors rather than invented values.
+- Linked slide view model traces rendered chart series back to source cells, and presentation edits never mutate underlying source values.
 
-- **W3-T1: Implement change proposals and selective acceptance.** Expose typed operations to a reference agent integration with a human review surface.
-- **W3-T2: Implement undo and concurrent edit recovery.** Define operation history, offline changes and conflict resolution.
+## M3 — Reviewable Agent Proposals, Permissions & Multi-Actor Recovery (W3)
 
-## W4 — Keep the work portable
+**Observable outcomes:**
+- Typed proposal API enabling agents to propose structured batches without bypassing document permissions or writing directly to accepted state.
+- Humans can accept one proposed edit and reject another independently while preserving unaffected content.
+- Multi-actor operation history supports selective undo without erasing unrelated collaborator edits, and reconnect surfaces incompatible edits explicitly.
 
-Make export and reopening dependable.
+## M4 — Open Package Format & Complex Office OOXML Bridge (W4)
 
-- **W4-T1: Publish the open package format.** Export document structure, sources and revision metadata in a documented format.
-- **W4-T2: Implement a bounded external format bridge.** Select a narrow import/export subset with explicit compatibility fixtures.
+**Observable outcomes:**
+- Versioned open package format (`.folio.json`) exports structure, links, provenance, and revision metadata and reopens cleanly in a fresh workspace with intact links.
+- Real `.xlsx`, `.docx`, and `.pptx` OOXML bridge (`packages/office-bridge`) progressively expands complex Office import/export support, backed by round-trip fixtures and explicit pre-conversion diagnostics for any unsupported feature.
 
-## W5 — A workspace people can use daily
+## M5 — Self-Hosted Collaborative Web Workspace & Accessibility (W5)
 
-Add accessibility and team operations.
+**Observable outcomes:**
+- Self-hosted web workspace (`packages/web` + `packages/server`) delivering real-time multi-user editing, live Sheet → Memo → Slide updates, an agent proposal review drawer, team access control, and backup/restore.
+- Full keyboard navigation, screen-reader semantics, zoom support, and non-color change indicators verified on the edit-review-export flow.
 
-- **W5-T1: Test editing with diverse input needs.** Evaluate keyboard navigation, screen reader output, zoom and non-color feedback.
-- **W5-T2: Add self-hosted collaboration and recovery.** Implement team access, backups and restoration for the supported package model.
+## M6 — Open Office Ecosystem & Real-World Team Pilots (W6)
 
-## W6 — An open office ecosystem
+**Observable outcomes:**
+- Documented extension contracts for templates, renderers, and scoped MCP/agent clients where faulty extensions can be disabled without data loss.
+- Pilot reports from real technical/analyst teams published with anonymized compatibility, trust, and effort measurements.
 
-Validate adoption through real artifacts.
+---
 
-- **W6-T1: Pilot reports with working teams.** Observe a bounded set of real consented reports from source data to final export.
-- **W6-T2: Publish extension contracts and examples.** Enable templates, renderers and agent clients without unrestricted document access.
-
-See [TASKS.md](TASKS.md) for observable acceptance criteria.
+See [TASKS.md](TASKS.md) and [project-plan.json](project-plan.json) for the founding wave contracts, and [PROGRESS.md](PROGRESS.md) for current merged progress.
