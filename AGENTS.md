@@ -35,5 +35,5 @@ All product and roadmap choices in this repository follow Lucas's recorded decis
 - Keep secrets, credentials, and private data out of prompts, fixtures, and commits.
 - Validation command (repo checks): `node scripts/validate-repo.mjs` (and `npm test` once the TypeScript workspace lands in T3).
 - Heavy builds, test suites, and browser checks run in GitHub Actions or on an InstaBox Linux box, never on the maintainer's Mac.
-- Review policy: cross-family PR review (distinct model families from the PR author) verified by `.github/review-models.json` and `review-bound`. PR bodies carry `Built-by: <model-id>`.
+- Review policy: cross-family PR review (distinct model families from the PR author) using `.github/review-models.json`; automated `review-bound` workflow enforcement is scheduled for T2. PR bodies carry `Built-by: <model-id>`.
 - Validation domain skill: [`.agents/skills/folio-commons-validation/SKILL.md`](.agents/skills/folio-commons-validation/SKILL.md).

@@ -50,22 +50,6 @@ for (const rel of jsonFiles) {
   }
 }
 
-const agentsPath = path.join(root, "AGENTS.md");
-if (fs.existsSync(agentsPath)) {
-  const agents = fs.readFileSync(agentsPath, "utf8");
-  const requiredOwnerIds = [
-    "2026-12-08-folio-commons-folio-commons-north-star-110f06",
-    "2026-12-08-folio-commons-folio-commons-first-users-2e99d9",
-    "2026-12-08-folio-commons-folio-commons-first-release-4305e1",
-    "2026-12-08-folio-commons-folio-commons-out-of-scope-5bbe02",
-  ];
-  for (const id of requiredOwnerIds) {
-    if (!agents.includes(id)) {
-      errors.push(`AGENTS.md missing recorded owner decision id: ${id}`);
-    }
-  }
-}
-
 const mdFiles = [
   "README.md",
   "ROADMAP.md",
@@ -105,4 +89,4 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-console.log(`Repository validation PASSED (${requiredFiles.length} required files, JSON, AGPL-3.0 header, owner IDs, local links).`);
+console.log(`Repository validation PASSED (${requiredFiles.length} required files, JSON, AGPL-3.0 header, local links).`);

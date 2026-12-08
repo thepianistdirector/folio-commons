@@ -1,10 +1,10 @@
 # Folio Commons
 
-Folio Commons is an open-source, self-hosted collaborative office workspace where spreadsheets, memos, and slides share a single structured document graph so humans and AI agents can edit together through typed, inspectable operations—with selective review, multi-actor undo, full cell-to-slide provenance, and real Office (`.xlsx`, `.docx`, `.pptx`) import/export diagnostics.
+Folio Commons is an open-source project building a self-hosted collaborative office workspace where spreadsheets, memos, and slides share a single structured document graph—so humans and AI agents can edit together through typed, inspectable operations, selective review, multi-actor undo, cell-to-slide provenance, and real Office (`.xlsx`, `.docx`, `.pptx`) import/export diagnostics.
 
 ![Folio Commons: aspirational concept, not an implemented product](assets/vision-concept.png)
 
-> **Status:** Active early build. Repository governance, roadmap, owner direction, and validation scripts are in place; core TypeScript implementation toward the `v0.1` vertical slice is underway (see [PROGRESS.md](PROGRESS.md)). The image above is an AI-generated vision reference ([provenance](assets/README.md)), not a screenshot.
+> **Status:** Launch-ready planning and governance repository. Today, only the repository validation script (`scripts/validate-repo.mjs`) is runnable; core TypeScript implementation toward the `v0.1` vertical slice starts with M1 (planned; see [PROGRESS.md](PROGRESS.md)). The image above is an AI-generated vision reference ([provenance](assets/README.md)), not a screenshot.
 
 ## Direction & Scope
 
@@ -35,7 +35,7 @@ Once the TypeScript workspace lands in M1 (`packages/core`), unit and integratio
 You can contribute directly through **Tanduna** or a standard **GitHub Pull Request**:
 
 1. **Via Tanduna:** Open [Folio Commons on Tanduna](https://tanduna.com/projects/folio-commons), pick an open quest, and follow its acceptance criteria and proof commands.
-2. **Via GitHub PR:** Browse open [GitHub issues labeled `quest`](https://github.com/thepianistdirector/folio-commons/issues?q=is%3Aissue+is%3Aopen+label%3Aquest) (look for `good first issue` to start small), fork or branch from `main`, write a failing test or check first, implement the smallest passing change, and open a PR with reproducible verification output.
+2. **Via GitHub PR:** Check [tracking issue #1](https://github.com/thepianistdirector/folio-commons/issues/1) to agree on a task or browse [GitHub issues labeled `quest`](https://github.com/thepianistdirector/folio-commons/issues?q=is%3Aissue+is%3Aopen+label%3Aquest) (published in T2, with `good first issue` tags to start small), fork or branch from `main`, write a failing test or check first, implement the smallest passing change, and open a PR with reproducible verification output.
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) and [`.agents/skills/folio-commons-validation/SKILL.md`](.agents/skills/folio-commons-validation/SKILL.md) before opening a PR.
 
