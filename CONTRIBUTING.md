@@ -4,8 +4,8 @@ Welcome! Folio Commons is built openly under [GNU AGPL-3.0](LICENSE) for teams a
 
 ## Ways to Pick Up Work
 
-1. **Tanduna:** Visit [Folio Commons on Tanduna](https://tanduna.com/projects/folio-commons) to claim a scoped quest with explicit acceptance criteria and proof commands.
-2. **GitHub Issues:** Check [tracking issue #1](https://github.com/thepianistdirector/folio-commons/issues/1) to agree on a task, or browse [issues labeled `quest`](https://github.com/thepianistdirector/folio-commons/issues?q=is%3Aissue+is%3Aopen+label%3Aquest) once the T2 quest catalog is published (starting with `good first issue` for self-contained tasks). Comment on an issue before starting to avoid overlapping work.
+1. **GitHub Issues (available today):** Check [tracking issue #1](https://github.com/thepianistdirector/folio-commons/issues/1) to agree on a task, or browse [issues labeled `quest`](https://github.com/thepianistdirector/folio-commons/issues?q=is%3Aissue+is%3Aopen+label%3Aquest) once the T2 quest catalog is published (starting with `good first issue` for self-contained tasks). Comment on an issue before starting to avoid overlapping work.
+2. **Tanduna (available once published; see [BLOCKERS.md](BLOCKERS.md)):** Visit [Folio Commons on Tanduna](https://tanduna.com/projects/folio-commons) to claim a scoped quest with explicit acceptance criteria and proof commands.
 
 ## Development Workflow
 

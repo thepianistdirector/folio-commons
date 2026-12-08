@@ -34,8 +34,8 @@ Once the TypeScript workspace lands in M1 (`packages/core`), unit and integratio
 
 You can contribute directly through **Tanduna** or a standard **GitHub Pull Request**:
 
-1. **Via Tanduna:** Open [Folio Commons on Tanduna](https://tanduna.com/projects/folio-commons), pick an open quest, and follow its acceptance criteria and proof commands.
-2. **Via GitHub PR:** Check [tracking issue #1](https://github.com/thepianistdirector/folio-commons/issues/1) to agree on a task or browse [GitHub issues labeled `quest`](https://github.com/thepianistdirector/folio-commons/issues?q=is%3Aissue+is%3Aopen+label%3Aquest) (published in T2, with `good first issue` tags to start small), fork or branch from `main`, write a failing test or check first, implement the smallest passing change, and open a PR with reproducible verification output.
+1. **Via GitHub PR (available today):** Check [tracking issue #1](https://github.com/thepianistdirector/folio-commons/issues/1) to agree on a task (or browse [GitHub issues labeled `quest`](https://github.com/thepianistdirector/folio-commons/issues?q=is%3Aissue+is%3Aopen+label%3Aquest) once published in T2, with `good first issue` tags to start small), fork or branch from `main`, write a failing test or check first, implement the smallest passing change, and open a PR with reproducible verification output.
+2. **Via Tanduna (available once published; see [BLOCKERS.md](BLOCKERS.md)):** Open [Folio Commons on Tanduna](https://tanduna.com/projects/folio-commons), pick an open quest, and follow its acceptance criteria and proof commands.
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) and [`.agents/skills/folio-commons-validation/SKILL.md`](.agents/skills/folio-commons-validation/SKILL.md) before opening a PR.
 
