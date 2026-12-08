@@ -3,13 +3,17 @@ import type {
   BackwardTrace,
   CellRef,
   FolioDocument,
+  FormulaReference,
   ForwardMemoRef,
   ForwardSlideChartRef,
   ForwardSlideTextRef,
   ForwardTrace,
+  UnresolvedReference,
 } from "./types.js";
 
-const MAX_RANGE_CELLS = 10_000;
+/** Spreadsheet grid limits (same as OOXML): columns A..XFD, rows 1..1048576. */
+const MAX_COLUMN = 16_384;
+const MAX_ROW = 1_048_576;
 
 export function cellKey(ref: CellRef): string {
   return `${ref.sheetId}!${ref.coord.toUpperCase()}`;
@@ -27,133 +31,186 @@ function colToIndex(col: string): number {
   return idx;
 }
 
-function indexToCol(index: number): string {
-  let n = index;
-  let out = "";
-  while (n > 0) {
-    const rem = (n - 1) % 26;
-    out = String.fromCharCode(65 + rem) + out;
-    n = Math.floor((n - 1) / 26);
+/** Parses an A1 coordinate inside the grid limits; anything else returns null. */
+function parseCoord(coord: string): { col: number; row: number } | null {
+  const m = /^\$?([A-Za-z]{1,3})\$?([0-9]{1,7})$/.exec(coord);
+  if (!m) return null;
+  const col = colToIndex(m[1]!);
+  const row = Number(m[2]!);
+  if (col < 1 || col > MAX_COLUMN || row < 1 || row > MAX_ROW) return null;
+  return { col, row };
+}
+
+interface Bounds {
+  sheetId: string;
+  minCol: number;
+  maxCol: number;
+  minRow: number;
+  maxRow: number;
+}
+
+// Sheet prefix: 'quoted name'! (with '' as an escaped quote) or a bare identifier!.
+const SHEET = String.raw`(?:'((?:[^']|'')+)'|([A-Za-z_][A-Za-z0-9_.]*))!`;
+const CELL = String.raw`(\$?[A-Za-z]+\$?[0-9]+)`;
+const REFERENCE_TOKEN = new RegExp(
+  String.raw`(?<![A-Za-z0-9_.'$!])(?:${SHEET})?${CELL}(?::${CELL})?(?![A-Za-z0-9_.]|\s*\()`,
+  "g",
+);
+
+export interface ParsedFormulaReferences {
+  references: FormulaReference[];
+  /** Reference-shaped tokens outside the grid (e.g. `A0`, `A9999999`), kept so callers can report them. */
+  invalid: string[];
+}
+
+/**
+ * Parses the cell and range references of a formula without expanding ranges.
+ * Supports `B2`, `$B$2`, `Sheet2!B2`, `'Q4 Plan'!B2`, and ranges `B2:B4`.
+ * Ignores string literals and function names such as `LOG10(...)`.
+ * Sheet names containing characters other than letters, digits, `_` and `.` must be quoted.
+ */
+export function parseFormulaReferences(formula: string, defaultSheetId: string): ParsedFormulaReferences {
+  if (!formula.startsWith("=")) return { references: [], invalid: [] };
+  const body = formula.slice(1).replace(/"(?:[^"]|"")*"/g, (lit) => " ".repeat(lit.length));
+  const references: FormulaReference[] = [];
+  const invalid: string[] = [];
+  const seen = new Set<string>();
+
+  for (const match of body.matchAll(REFERENCE_TOKEN)) {
+    const sheetId = match[1] !== undefined ? match[1].replace(/''/g, "'") : (match[2] ?? defaultSheetId);
+    const start = parseCoord(match[3]!);
+    const end = match[4] === undefined ? start : parseCoord(match[4]);
+    if (!start || !end) {
+      invalid.push(match[0]);
+      continue;
+    }
+    const startCoord = match[3]!.replace(/\$/g, "").toUpperCase();
+    const endCoord = (match[4] ?? match[3]!).replace(/\$/g, "").toUpperCase();
+    const key = `${sheetId}!${startCoord}:${endCoord}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    references.push({ sheetId, start: startCoord, end: endCoord });
+  }
+
+  return { references, invalid };
+}
+
+function toBounds(ref: FormulaReference): Bounds {
+  const a = parseCoord(ref.start)!;
+  const b = parseCoord(ref.end)!;
+  return {
+    sheetId: ref.sheetId,
+    minCol: Math.min(a.col, b.col),
+    maxCol: Math.max(a.col, b.col),
+    minRow: Math.min(a.row, b.row),
+    maxRow: Math.max(a.row, b.row),
+  };
+}
+
+function contains(bounds: Bounds, ref: CellRef): boolean {
+  if (bounds.sheetId !== ref.sheetId) return false;
+  const p = parseCoord(ref.coord);
+  return !!p && p.col >= bounds.minCol && p.col <= bounds.maxCol && p.row >= bounds.minRow && p.row <= bounds.maxRow;
+}
+
+function compareColumnMajor(a: CellRef, b: CellRef): number {
+  const pa = parseCoord(a.coord)!;
+  const pb = parseCoord(b.coord)!;
+  return pa.col - pb.col || pa.row - pb.row;
+}
+
+/** Index of which formula cells read which cells: exact map for single refs, per-sheet list for ranges. */
+interface DependentIndex {
+  singles: Map<string, CellRef[]>;
+  ranges: Map<string, { owner: CellRef; bounds: Bounds }[]>;
+}
+
+function buildDependentIndex(doc: FolioDocument): DependentIndex {
+  const singles = new Map<string, CellRef[]>();
+  const ranges = new Map<string, { owner: CellRef; bounds: Bounds }[]>();
+  for (const sheet of Object.values(doc.sheets)) {
+    for (const cell of Object.values(sheet.cells)) {
+      if (cell.kind !== "formula") continue;
+      const owner: CellRef = { sheetId: sheet.id, coord: cell.coord.toUpperCase() };
+      for (const ref of parseFormulaReferences(cell.raw, sheet.id).references) {
+        if (ref.start === ref.end) {
+          const k = cellKey({ sheetId: ref.sheetId, coord: ref.start });
+          const list = singles.get(k) ?? [];
+          list.push(owner);
+          singles.set(k, list);
+        } else {
+          const list = ranges.get(ref.sheetId) ?? [];
+          list.push({ owner, bounds: toBounds(ref) });
+          ranges.set(ref.sheetId, list);
+        }
+      }
+    }
+  }
+  return { singles, ranges };
+}
+
+function dependentsOf(index: DependentIndex, ref: CellRef): CellRef[] {
+  const out: CellRef[] = [];
+  const seen = new Set<string>();
+  const add = (owner: CellRef): void => {
+    const k = cellKey(owner);
+    if (!seen.has(k)) {
+      seen.add(k);
+      out.push(owner);
+    }
+  };
+  for (const owner of index.singles.get(cellKey(ref)) ?? []) add(owner);
+  for (const { owner, bounds } of index.ranges.get(ref.sheetId) ?? []) {
+    if (contains(bounds, ref)) add(owner);
   }
   return out;
 }
 
-function parseCoord(coord: string): { col: number; row: number } | null {
-  const m = /^([A-Za-z]+)([1-9][0-9]*)$/.exec(coord);
-  if (!m) return null;
-  return { col: colToIndex(m[1]!), row: Number.parseInt(m[2]!, 10) };
+interface Frame {
+  ref: CellRef;
+  key: string;
+  next: CellRef[];
+  i: number;
 }
 
-/**
- * Extracts referenced cells from a spreadsheet formula string.
- * Supports single refs (B2, Sheet1!B2) and rectangular ranges (B2:B4, Sheet1!A1:C3).
- * Ignores string literals and function identifiers such as LOG10(...).
- */
-export function extractFormulaReferences(formula: string, defaultSheetId: string): CellRef[] {
-  if (!formula.startsWith("=")) return [];
-  const stripped = formula.slice(1).replace(/"(?:[^"\\]|\\.)*"/g, " ");
-  const refs: CellRef[] = [];
-  const seen = new Set<string>();
-  const tokenRegex =
-    /(?<![A-Za-z0-9_])(?:([A-Za-z0-9_-]+)!)?([A-Za-z]+[1-9][0-9]*)(?::([A-Za-z]+[1-9][0-9]*))?(?!\s*\()(?![A-Za-z0-9_])/g;
-
-  for (const match of stripped.matchAll(tokenRegex)) {
-    const sheetId = match[1] ?? defaultSheetId;
-    const startCoord = match[2]!.toUpperCase();
-    const endCoord = match[3]?.toUpperCase();
-
-    if (!endCoord) {
-      const ref: CellRef = { sheetId, coord: startCoord };
-      const k = cellKey(ref);
-      if (!seen.has(k)) {
-        seen.add(k);
-        refs.push(ref);
-      }
-      continue;
-    }
-
-    const start = parseCoord(startCoord);
-    const end = parseCoord(endCoord);
-    if (!start || !end) continue;
-
-    const minCol = Math.min(start.col, end.col);
-    const maxCol = Math.max(start.col, end.col);
-    const minRow = Math.min(start.row, end.row);
-    const maxRow = Math.max(start.row, end.row);
-    const cellCount = (maxCol - minCol + 1) * (maxRow - minRow + 1);
-    if (cellCount > MAX_RANGE_CELLS) continue;
-
-    for (let c = minCol; c <= maxCol; c++) {
-      for (let r = minRow; r <= maxRow; r++) {
-        const ref: CellRef = { sheetId, coord: `${indexToCol(c)}${r}` };
-        const k = cellKey(ref);
-        if (!seen.has(k)) {
-          seen.add(k);
-          refs.push(ref);
-        }
-      }
-    }
-  }
-
-  return refs;
-}
-
-function buildReverseDependencyMap(doc: FolioDocument): Map<string, CellRef[]> {
-  const dependents = new Map<string, CellRef[]>();
-  for (const sheet of Object.values(doc.sheets)) {
-    for (const cell of Object.values(sheet.cells)) {
-      if (cell.kind !== "formula") continue;
-      const ownerRef: CellRef = { sheetId: sheet.id, coord: cell.coord.toUpperCase() };
-      const deps = extractFormulaReferences(cell.raw, sheet.id);
-      for (const dep of deps) {
-        const k = cellKey(dep);
-        const list = dependents.get(k) ?? [];
-        if (!list.some((existing) => cellKey(existing) === cellKey(ownerRef))) {
-          list.push(ownerRef);
-        }
-        dependents.set(k, list);
-      }
-    }
-  }
-  return dependents;
+function cycleFrom(stack: Frame[], key: string, closing: CellRef): CellRef[] {
+  const idx = stack.findIndex((f) => f.key === key);
+  return [...stack.slice(idx).map((f) => f.ref), closing];
 }
 
 export function traceForward(doc: FolioDocument, rawSource: CellRef): ForwardTrace {
   const source = normalizeRef(rawSource);
-  const reverseDeps = buildReverseDependencyMap(doc);
+  const index = buildDependentIndex(doc);
 
   const dependentCells: CellRef[] = [];
-  const dependentSet = new Set<string>();
   const cycles: CellRef[][] = [];
-  const reachableKeys = new Map<string, CellRef>([[cellKey(source), source]]);
+  const sourceKey = cellKey(source);
+  const reachableKeys = new Map<string, CellRef>([[sourceKey, source]]);
+  const visited = new Set<string>([sourceKey]);
+  const active = new Set<string>([sourceKey]);
 
-  const activePath: CellRef[] = [source];
-  const activeSet = new Set<string>([cellKey(source)]);
-
-  function dfs(current: CellRef): void {
-    const nextList = reverseDeps.get(cellKey(current)) ?? [];
-    for (const next of nextList) {
-      const nk = cellKey(next);
-      if (activeSet.has(nk)) {
-        const idx = activePath.findIndex((p) => cellKey(p) === nk);
-        cycles.push([...activePath.slice(idx), next]);
-        continue;
-      }
-      if (dependentSet.has(nk)) {
-        continue;
-      }
-      dependentSet.add(nk);
-      dependentCells.push(next);
-      reachableKeys.set(nk, next);
-      activePath.push(next);
-      activeSet.add(nk);
-      dfs(next);
-      activePath.pop();
-      activeSet.delete(nk);
+  // Iterative depth-first walk so long dependency chains cannot overflow the call stack.
+  const stack: Frame[] = [{ ref: source, key: sourceKey, next: dependentsOf(index, source), i: 0 }];
+  while (stack.length > 0) {
+    const top = stack[stack.length - 1]!;
+    if (top.i >= top.next.length) {
+      stack.pop();
+      active.delete(top.key);
+      continue;
     }
+    const next = top.next[top.i++]!;
+    const nk = cellKey(next);
+    if (active.has(nk)) {
+      cycles.push(cycleFrom(stack, nk, next));
+      continue;
+    }
+    if (visited.has(nk)) continue;
+    visited.add(nk);
+    dependentCells.push(next);
+    reachableKeys.set(nk, next);
+    active.add(nk);
+    stack.push({ ref: next, key: nk, next: dependentsOf(index, next), i: 0 });
   }
-
-  dfs(source);
 
   const memoRefs: ForwardMemoRef[] = [];
   for (const memo of Object.values(doc.memos)) {
@@ -240,28 +297,51 @@ function resolveInitialCells(doc: FolioDocument, target: BackwardTarget): CellRe
 }
 
 export function traceBackward(doc: FolioDocument, target: BackwardTarget): BackwardTrace {
-  const initialCells = resolveInitialCells(doc, target);
   const rootCells: CellRef[] = [];
-  const rootSeen = new Set<string>();
   const intermediateCells: CellRef[] = [];
-  const intermediateSeen = new Set<string>();
   const missingTargets: CellRef[] = [];
-  const missingSeen = new Set<string>();
+  const unresolvedReferences: UnresolvedReference[] = [];
   const cycles: CellRef[][] = [];
+  const rootSeen = new Set<string>();
+  const intermediateSeen = new Set<string>();
+  const missingSeen = new Set<string>();
+  const active = new Set<string>();
+  const stack: Frame[] = [];
 
-  const activePath: CellRef[] = [];
-  const activeSet = new Set<string>();
+  // A single-cell reference to an absent cell is a missing target; a range only reads the cells that exist.
+  function precedentsOf(owner: CellRef, raw: string): CellRef[] {
+    const parsed = parseFormulaReferences(raw, owner.sheetId);
+    for (const text of parsed.invalid) {
+      unresolvedReferences.push({ owner, text, reason: "invalid_coordinate" });
+    }
+    const out: CellRef[] = [];
+    for (const ref of parsed.references) {
+      if (ref.start === ref.end) {
+        out.push({ sheetId: ref.sheetId, coord: ref.start });
+        continue;
+      }
+      const sheet = doc.sheets[ref.sheetId];
+      if (!sheet) {
+        unresolvedReferences.push({ owner, text: `${ref.sheetId}!${ref.start}:${ref.end}`, reason: "missing_sheet" });
+        continue;
+      }
+      const bounds = toBounds(ref);
+      const inRange = Object.values(sheet.cells)
+        .map((c): CellRef => ({ sheetId: sheet.id, coord: c.coord.toUpperCase() }))
+        .filter((c) => contains(bounds, c))
+        .sort(compareColumnMajor);
+      out.push(...inRange);
+    }
+    return out;
+  }
 
-  function walk(ref: CellRef): void {
+  function enter(ref: CellRef): void {
     const k = cellKey(ref);
-    if (activeSet.has(k)) {
-      const idx = activePath.findIndex((p) => cellKey(p) === k);
-      cycles.push([...activePath.slice(idx), ref]);
+    if (active.has(k)) {
+      cycles.push(cycleFrom(stack, k, ref));
       return;
     }
-
-    const sheet = doc.sheets[ref.sheetId];
-    const cell = sheet?.cells[ref.coord];
+    const cell = doc.sheets[ref.sheetId]?.cells[ref.coord];
     if (!cell) {
       if (!missingSeen.has(k)) {
         missingSeen.add(k);
@@ -269,7 +349,6 @@ export function traceBackward(doc: FolioDocument, target: BackwardTarget): Backw
       }
       return;
     }
-
     if (cell.kind !== "formula") {
       if (!rootSeen.has(k)) {
         rootSeen.add(k);
@@ -277,25 +356,25 @@ export function traceBackward(doc: FolioDocument, target: BackwardTarget): Backw
       }
       return;
     }
-
-    if (intermediateSeen.has(k)) {
-      return;
-    }
+    if (intermediateSeen.has(k)) return;
     intermediateSeen.add(k);
     intermediateCells.push(ref);
-
-    activePath.push(ref);
-    activeSet.add(k);
-    const deps = extractFormulaReferences(cell.raw, ref.sheetId);
-    for (const dep of deps) {
-      walk(dep);
-    }
-    activePath.pop();
-    activeSet.delete(k);
+    active.add(k);
+    stack.push({ ref, key: k, next: precedentsOf(ref, cell.raw), i: 0 });
   }
 
-  for (const ref of initialCells) {
-    walk(ref);
+  // Iterative depth-first walk so long dependency chains cannot overflow the call stack.
+  for (const ref of resolveInitialCells(doc, target)) {
+    enter(ref);
+    while (stack.length > 0) {
+      const top = stack[stack.length - 1]!;
+      if (top.i >= top.next.length) {
+        stack.pop();
+        active.delete(top.key);
+        continue;
+      }
+      enter(top.next[top.i++]!);
+    }
   }
 
   return {
@@ -303,6 +382,7 @@ export function traceBackward(doc: FolioDocument, target: BackwardTarget): Backw
     rootCells,
     intermediateCells,
     missingTargets,
+    unresolvedReferences,
     cycles,
   };
 }

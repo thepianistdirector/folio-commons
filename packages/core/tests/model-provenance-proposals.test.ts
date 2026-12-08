@@ -4,7 +4,7 @@ import {
   StaleRevisionError,
   applyHumanOperation,
   createEmptyDocument,
-  extractFormulaReferences,
+  parseFormulaReferences,
   submitProposal,
   traceBackward,
   traceForward,
@@ -170,13 +170,91 @@ describe("memo-sheet-slide provenance model (W1-T1)", () => {
     expect(staleBack.rootCells).toEqual([]);
   });
 
-  it("ignores function names like LOG10() and quoted strings when extracting formula references", () => {
-    const refs = extractFormulaReferences('=LOG10(B2) + IF(B3 > 0, "C9", Sheet2!D4)', "revenue");
-    expect(refs).toEqual([
-      { sheetId: "revenue", coord: "B2" },
-      { sheetId: "revenue", coord: "B3" },
-      { sheetId: "Sheet2", coord: "D4" },
+  it("ignores function names like LOG10() and quoted strings when parsing formula references", () => {
+    const { references, invalid } = parseFormulaReferences('=LOG10(B2) + IF(B3 > 0, "C9", Sheet2!D4)', "revenue");
+    expect(references).toEqual([
+      { sheetId: "revenue", start: "B2", end: "B2" },
+      { sheetId: "revenue", start: "B3", end: "B3" },
+      { sheetId: "Sheet2", start: "D4", end: "D4" },
     ]);
+    expect(invalid).toEqual([]);
+  });
+
+  it("treats absolute and mixed references ($B$2, B$3, $C4:$C5) as dependencies", () => {
+    const { references } = parseFormulaReferences("=$B$2*B$3+SUM($C4:$C5)+Sheet2!$D$4", "revenue");
+    expect(references).toEqual([
+      { sheetId: "revenue", start: "B2", end: "B2" },
+      { sheetId: "revenue", start: "B3", end: "B3" },
+      { sheetId: "revenue", start: "C4", end: "C5" },
+      { sheetId: "Sheet2", start: "D4", end: "D4" },
+    ]);
+  });
+
+  it("keeps subtraction apart from sheet prefixes and reads quoted sheet names", () => {
+    const { references } = parseFormulaReferences("=A1-Sheet2!B2+'Q4 Plan'!C3*'It''s'!D4", "revenue");
+    expect(references).toEqual([
+      { sheetId: "revenue", start: "A1", end: "A1" },
+      { sheetId: "Sheet2", start: "B2", end: "B2" },
+      { sheetId: "Q4 Plan", start: "C3", end: "C3" },
+      { sheetId: "It's", start: "D4", end: "D4" },
+    ]);
+  });
+
+  it("traces through ranges of any size without expanding them", () => {
+    const doc = createEmptyDocument("doc-big", "Big range");
+    doc.sheets["big"] = {
+      id: "big",
+      name: "Big",
+      cells: {
+        A1: { coord: "A1", kind: "literal", raw: "5", value: 5 },
+        A15000: { coord: "A15000", kind: "literal", raw: "7", value: 7 },
+        B1: { coord: "B1", kind: "formula", raw: "=SUM(A1:A1048576)", value: 12 },
+      },
+    };
+    expect(traceForward(doc, { sheetId: "big", coord: "A15000" }).dependentCells).toEqual([
+      { sheetId: "big", coord: "B1" },
+    ]);
+    const back = traceBackward(doc, { kind: "cell", ref: { sheetId: "big", coord: "B1" } });
+    expect(back.rootCells).toEqual([
+      { sheetId: "big", coord: "A1" },
+      { sheetId: "big", coord: "A15000" },
+    ]);
+    expect(back.missingTargets).toEqual([]);
+  });
+
+  it("reports out-of-grid references and ranges on missing sheets instead of hanging or dropping them", () => {
+    const doc = createEmptyDocument("doc-bad", "Bad refs");
+    doc.sheets["s"] = {
+      id: "s",
+      name: "S",
+      cells: {
+        A1: { coord: "A1", kind: "formula", raw: "=SUM(A1:A9007199254740992)+B0+SUM(Gone!A1:A3)", value: null },
+      },
+    };
+    const back = traceBackward(doc, { kind: "cell", ref: { sheetId: "s", coord: "A1" } });
+    expect(back.unresolvedReferences).toEqual([
+      { owner: { sheetId: "s", coord: "A1" }, text: "A1:A9007199254740992", reason: "invalid_coordinate" },
+      { owner: { sheetId: "s", coord: "A1" }, text: "B0", reason: "invalid_coordinate" },
+      { owner: { sheetId: "s", coord: "A1" }, text: "Gone!A1:A3", reason: "missing_sheet" },
+    ]);
+    expect(back.rootCells).toEqual([]);
+  });
+
+  it("walks a 20,000-cell dependency chain in both directions without overflowing the stack", () => {
+    const doc = createEmptyDocument("doc-chain", "Chain");
+    const cells: Record<string, { coord: string; kind: "literal" | "formula"; raw: string; value: number }> = {
+      C1: { coord: "C1", kind: "literal", raw: "1", value: 1 },
+    };
+    for (let r = 2; r <= 20_000; r++) {
+      cells[`C${r}`] = { coord: `C${r}`, kind: "formula", raw: `=C${r - 1}`, value: 1 };
+    }
+    doc.sheets["chain"] = { id: "chain", name: "Chain", cells };
+    const fwd = traceForward(doc, { sheetId: "chain", coord: "C1" });
+    expect(fwd.dependentCells).toHaveLength(19_999);
+    expect(fwd.dependentCells.at(-1)).toEqual({ sheetId: "chain", coord: "C20000" });
+    const back = traceBackward(doc, { kind: "cell", ref: { sheetId: "chain", coord: "C20000" } });
+    expect(back.rootCells).toEqual([{ sheetId: "chain", coord: "C1" }]);
+    expect(back.intermediateCells).toHaveLength(19_999);
   });
 });
 

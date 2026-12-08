@@ -157,11 +157,25 @@ export type BackwardTarget =
   | { kind: "slide_chart_series"; slideId: string; chartId: string; seriesId: string }
   | { kind: "slide_text_ref"; slideId: string; blockId: string; segmentId: string };
 
+/** A reference parsed from a formula; `start === end` for a single cell. Coordinates are uppercase without `$`. */
+export interface FormulaReference {
+  sheetId: string;
+  start: string;
+  end: string;
+}
+
+export interface UnresolvedReference {
+  owner: CellRef;
+  text: string;
+  reason: "invalid_coordinate" | "missing_sheet";
+}
+
 export interface BackwardTrace {
   target: BackwardTarget;
   rootCells: CellRef[];
   intermediateCells: CellRef[];
   missingTargets: CellRef[];
+  unresolvedReferences: UnresolvedReference[];
   cycles: CellRef[][];
 }
 
