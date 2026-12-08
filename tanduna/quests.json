@@ -33,11 +33,12 @@
       "acceptance_criteria": [
         "Fixtures under fixtures/conflicts/ include at least 3 scenarios: same-cell concurrent edit, stale-base agent proposal, and multi-actor selective undo.",
         "Each fixture states base revision, ordered or concurrent operations, expected conflict diagnostic or merge outcome, and untouched-node invariants.",
-        "Deliverable check fails before fixtures/README.md and conflict JSON files exist and passes once added."
+        "Deliverable check fails before fixtures/README.md and conflict JSON files exist and passes once added.",
+        "fixtures/README.md is the shared index of fixture sets owned by this quest: it documents the conflict fixtures and links every sibling fixture directory that exists when the PR opens (for example fixtures/formulas/); other quests keep their notes in their own directory README."
       ],
       "scope_paths": ["fixtures/conflicts/**", "fixtures/README.md"],
       "test_command": "node scripts/check-quest-deliverables.mjs FC-Q02 && node scripts/validate-repo.mjs && node scripts/validate-quests.mjs",
-      "expected_deliverable": "JSON conflict fixture suite under fixtures/conflicts/ with expected resolution contracts and fixtures/README.md.",
+      "expected_deliverable": "JSON conflict fixture suite under fixtures/conflicts/ with expected resolution contracts, plus fixtures/README.md as the shared fixture index.",
       "depends_on": []
     },
     {
@@ -51,11 +52,11 @@
       "acceptance_criteria": [
         "schemas/folio-package.v1.schema.json validates package version, sheets, memos, slides, typed references, pending proposals, revision history, and license metadata.",
         "Includes at least one valid sample package and two invalid sample packages (broken reference target and missing schema version) under fixtures/packages/.",
-        "Deliverable check fails before schema and samples exist and passes once added, alongside a schema-validation test script delivered by the PR."
+        "Deliverable check fails before schema and samples exist and passes once added. The PR also adds a dependency-free validation script at schemas/validate-package.mjs that exits 0 only when the valid sample passes the schema and each invalid sample fails it."
       ],
       "scope_paths": ["schemas/**", "fixtures/packages/**"],
-      "test_command": "node scripts/check-quest-deliverables.mjs FC-Q03 && node scripts/validate-repo.mjs && node scripts/validate-quests.mjs",
-      "expected_deliverable": "schemas/folio-package.v1.schema.json plus valid/invalid sample packages and verification script.",
+      "test_command": "node scripts/check-quest-deliverables.mjs FC-Q03 && node schemas/validate-package.mjs && node scripts/validate-repo.mjs && node scripts/validate-quests.mjs",
+      "expected_deliverable": "schemas/folio-package.v1.schema.json, valid and invalid sample packages under fixtures/packages/, and the schemas/validate-package.mjs verification script.",
       "depends_on": []
     },
     {
@@ -151,7 +152,7 @@
     },
     {
       "id": "FC-Q09",
-      "title": "Create complex Office (.xlsx, .docx, .pptx) compatibility matrix and sample fixtures",
+      "title": "Create the Office (.xlsx, .docx, .pptx) compatibility matrix and minimal sample fixtures",
       "milestone": "Q1 / M4",
       "readiness": "ready",
       "difficulty": "beginner",
@@ -159,12 +160,13 @@
       "objective": "Define the initial OOXML compatibility benchmark matrix and minimal real .xlsx/.docx/.pptx test fixtures specifying supported round-trip features and explicitly diagnosed unsupported features (macros, pivot tables, embedded SmartArt).",
       "acceptance_criteria": [
         "fixtures/office/compatibility-matrix.json documents supported, partially supported, and unsupported features across .xlsx, .docx, and .pptx.",
-        "Includes a reproducible generator script or minimal valid fixtures demonstrating both supported features (sheets, formulas, paragraphs, slide text/charts) and unsupported features (VBA macros, pivot tables).",
-        "Deliverable check fails before compatibility-matrix.json exists and passes once all three Office formats and unsupported diagnostic codes are documented."
+        "Includes a reproducible generator script or minimal valid fixtures under fixtures/office/ demonstrating supported features (sheets, formulas, paragraphs, slide text/charts) and unsupported features (VBA macros, pivot tables, embedded SmartArt).",
+        "compatibility-matrix.json has an unsupported_features array whose entries each name the feature, the affected formats and a non-empty diagnostic_code (for example OOXML_UNSUPPORTED_VBA_MACRO), with entries for VBA macros, pivot tables and embedded SmartArt.",
+        "Deliverable check fails before compatibility-matrix.json exists and passes once all three Office formats and the unsupported_features diagnostic codes are documented."
       ],
-      "scope_paths": ["fixtures/office/**", "packages/office-bridge/**"],
+      "scope_paths": ["fixtures/office/**"],
       "test_command": "node scripts/check-quest-deliverables.mjs FC-Q09 && node scripts/validate-repo.mjs && node scripts/validate-quests.mjs",
-      "expected_deliverable": "OOXML compatibility matrix JSON and fixture generator under fixtures/office/.",
+      "expected_deliverable": "OOXML compatibility matrix JSON plus a fixture generator script or minimal sample fixtures under fixtures/office/.",
       "depends_on": ["FC-Q03"]
     },
     {
