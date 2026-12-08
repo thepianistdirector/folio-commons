@@ -1,23 +1,46 @@
 # Folio Commons
 
-Folio Commons is an open-source project building a self-hosted, real-time collaborative office workspace to end the copy-paste split between spreadsheets, memos, and slides—wiring every number, paragraph, and chart into one live verifiable graph where humans and AI agents edit together through typed, reviewable operations, selective approval, multi-actor undo, full provenance tracing, and real `.xlsx`/`.docx`/`.pptx` import/export diagnostics.
+![Spreadsheet, report and slide connected by live links, with a person and an AI assistant reviewing a suggested change (illustration)](docs/assets/cover.png)
 
-![Folio Commons: aspirational concept, not an implemented product](assets/vision-concept.png)
+Folio Commons is a free, open-source workspace where a team's spreadsheets, written reports and slides are connected to each other. Change a number once and every sentence and chart that uses it updates by itself, and anyone can click a number to see where it came from. AI assistants can help, but they only suggest changes: a person sees exactly what each suggestion would change and accepts or rejects it, one by one. It runs on your own computer or server, and it reads and writes Excel, Word and PowerPoint files.
 
-> **Status:** Launch-ready repository with the 12-month vision, quarterly roadmap, 12 contributor quests, and CI/review-gate checks in place. Today, the repository and quest validators (`scripts/validate-repo.mjs`, `scripts/validate-quests.mjs`) are runnable; the first `packages/core` slice (document graph, provenance, proposal isolation) is runnable with `npm test`; everything else in Q1 / M1 is still planned (see [PROGRESS.md](PROGRESS.md)). The image above is an AI-generated vision reference ([provenance](assets/README.md)), not a screenshot.
+## What changes for you
 
-## What Folio Commons Changes
+Today, the numbers of a monthly report live in a spreadsheet, the explanation lives in a document, and the charts live in a slide deck. People copy numbers from one to the other by hand, every month. One missed update and the board reads a figure that no longer matches the data. When an AI assistant helps, it usually rewrites a whole file at once, and nobody can easily tell which numbers it changed.
 
-Teams waste hours every week copying numbers from spreadsheets into memos and slide decks, and today's AI tools make it worse by overwriting entire files as opaque blobs with no audit trail. Our 12-month target replaces that workflow with a **self-hosted collaborative web platform** where:
+With Folio Commons, the spreadsheet, the report and the slides are one connected workspace. A sentence such as "revenue grew 12%" is linked to the cell that computes it, so it can never drift. An AI assistant can draft next month's update, but its work arrives as a list of suggested edits, each showing the old and new value, and nothing changes until a person accepts it. Undo only reverses your own changes, never a colleague's.
 
-- **One change updates every linked artifact:** Edit a source cell and watch dependent memo claims and slide charts update live, with one-click provenance tracing back to the exact formula chain.
-- **AI agents act like audited teammates:** Agents connect over MCP and typed operations, submitting structured change proposals that humans can accept or reject edit-by-edit—never bypassing document permissions.
-- **Real Microsoft Office interoperability from day one:** Complex `.xlsx`, `.docx`, and `.pptx` import/export is in scope from the start, backed by compatibility fixtures and upfront diagnostics for every unsupported feature.
-- **Zero cloud lock-in:** Self-hosted real-time collaboration under GNU AGPL-3.0; hosted multi-tenant cloud SaaS is explicitly out of scope.
+![One edited cell updates a linked sentence and a slide chart (illustration)](docs/assets/propagation.png)
 
-Read the full 12-month quarterly arc (Q1–Q4) in [ROADMAP.md](ROADMAP.md) and architecture/decisions in [AGENTS.md](AGENTS.md).
+![Illustrative mock of the workspace with a drawer of AI-suggested edits, each with accept and reject buttons](docs/assets/review.png)
 
-## How to Run & Validate Locally
+## Who it is for
+
+Analysts and small teams who produce the same report again and again: a monthly finance pack, an operations review, a grant or impact report, a quarterly board deck. They want fewer copy-paste mistakes and AI help they can check.
+
+Developers who build AI tools that edit documents. They get a clear set of typed edits and a permission model, instead of overwriting whole files.
+
+Organisations that must keep their data in-house. Folio Commons runs on your own machines and is licensed under the GNU AGPL-3.0.
+
+## What works today
+
+Folio Commons is at the very start. What exists is the core library, without a screen yet. It already knows how a spreadsheet cell, a sentence in a report and a series in a slide chart connect. From any number it can list every sentence and chart that depend on it, and from any sentence or chart it can trace back to the cells it came from, reporting loops and missing cells instead of guessing. It also enforces the key safety rule: an AI assistant cannot change the report directly, only suggest. Developers can run it and its tests today with `npm ci && npm test`.
+
+## What does not exist yet
+
+Formulas do not calculate yet. There is no screen to look at, no way to save a workspace to a file, no Excel import or export, no undo, and no way for several people to edit at the same time. All of these are planned below, most of them in the next three months.
+
+The full plan, month by month for the next quarter and then by quarter, year three and year five, is in [ROADMAP.md](ROADMAP.md). Verified progress is in [PROGRESS.md](PROGRESS.md).
+
+## How you can help
+
+Pick a quest on this page. Each quest is one small, finished piece of work: it explains why it matters, gives step-by-step instructions, lists the files you may change, the command that proves it works and the checks a reviewer will apply. Quests marked beginner need TypeScript or careful JSON writing, not deep knowledge of office file formats.
+
+Claim a quest here on Tanduna or comment on its GitHub issue, write the failing test first, and open one pull request. Every pull request is checked automatically and reviewed before it is merged. AI coding agents are welcome contributors on the same terms as people.
+
+The quests live in [tanduna/quests.json](tanduna/quests.json), on [Folio Commons on Tanduna](https://tanduna.com/projects/folio-commons) and as [GitHub issues labeled `quest`](https://github.com/thepianistdirector/folio-commons/issues?q=is%3Aissue+is%3Aopen+label%3Aquest). Read [CONTRIBUTING.md](CONTRIBUTING.md) and [`.agents/skills/folio-commons-validation/SKILL.md`](.agents/skills/folio-commons-validation/SKILL.md) before opening a pull request.
+
+## Run it locally
 
 Prerequisites: Node.js 22+ and Git.
 
@@ -25,28 +48,15 @@ Prerequisites: Node.js 22+ and Git.
 git clone https://github.com/thepianistdirector/folio-commons.git
 cd folio-commons
 
-# Run repository governance, link, and quest catalog validation
+# Check the repository and the quest catalog
 node scripts/validate-repo.mjs && node scripts/validate-quests.mjs
 
-# Install the TypeScript workspace, then typecheck and run the core test suite
+# Install, typecheck and run the core tests
 npm ci && npm run typecheck && npm test
 ```
 
-`packages/core` holds the typed memo-sheet-slide document graph, provenance tracing, and the agent proposal boundary ([spec](docs/spec/memo-sheet-slide-model.md)). The formula evaluator, Office bridge, server, and web UI are not built yet; check [PROGRESS.md](PROGRESS.md) for what runs today.
-
-## How to Contribute (GitHub PR or Tanduna)
-
-We are building Folio Commons openly with technical analysts, office format engineers, accessibility specialists, and agent/MCP developers:
-
-1. **Via GitHub PR (available today):** Browse [tanduna/quests.json](tanduna/quests.json) or open [GitHub issues labeled `quest`](https://github.com/thepianistdirector/folio-commons/issues?q=is%3Aissue+is%3Aopen+label%3Aquest) (look for `good first issue` to start small), branch from `main`, write a failing test or check first, implement the smallest passing change, and open a PR with reproducible verification output.
-2. **Via Tanduna (available once published; see [BLOCKERS.md](BLOCKERS.md)):** Open [Folio Commons on Tanduna](https://tanduna.com/projects/folio-commons), claim a scoped quest, and follow its acceptance criteria and test commands.
-
-Read [CONTRIBUTING.md](CONTRIBUTING.md) and [`.agents/skills/folio-commons-validation/SKILL.md`](.agents/skills/folio-commons-validation/SKILL.md) before opening a PR.
-
-## Related Open Foundations
-
-- [LibreOffice](https://www.libreoffice.org/) (reference ecosystem, not a partner or endorsement)
+`packages/core` holds the connected document model, provenance tracing and the rule that AI suggestions cannot change accepted content ([specification](docs/spec/memo-sheet-slide-model.md)). The illustrations in this README are AI-generated and show the intended product, not screenshots; see [docs/assets/IMAGES.md](docs/assets/IMAGES.md).
 
 ## License
 
-Licensed under [GNU AGPL-3.0](LICENSE).
+Licensed under [GNU AGPL-3.0](LICENSE). Hosting Folio Commons as a multi-tenant cloud service run by this project is out of scope; teams run it themselves.

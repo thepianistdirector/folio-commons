@@ -16,6 +16,8 @@ This file tracks verified, merged repository state. Unmerged branches and planne
 
 - **2026-12-08 (T3 — Core Document Graph):** Added the TypeScript + Vitest workspace and `packages/core`: typed memo-sheet-slide graph ([spec](docs/spec/memo-sheet-slide-model.md)), forward/backward provenance across sheet, memo and slide with cycle and stale-reference reporting, the agent permission boundary (`PermissionError`), stale-revision rejection (`StaleRevisionError`), and proposal isolation. CI runs `npm ci`, `npm run typecheck`, and `npm test` on `ubuntu-latest`.
 
+- **2026-12-08 (Roadmap depth):** Rewrote README.md and ROADMAP.md in plain language with a 3-month, 12-month, 3-year and 5-year roadmap. Planned the next quarter in `tanduna/quests.json` as nine waves of 46 quests, each with step-by-step instructions, a size and a specific test command; `scripts/validate-quests.mjs` now checks waves, sizes, instructions, readiness against dependencies and wave order. Added four AI-generated illustrations under `docs/assets/` with their prompts in `docs/assets/IMAGES.md`, replacing the earlier concept image that had text baked in.
+
 ## Up Next
 
-- **T4–T8:** Build the `v0.1` TypeScript vertical slice (`packages/core`, `fixtures/`, `packages/office-bridge`, `packages/server`, `packages/web`) test-first via reviewed PRs.
+- The quarter's quests in [ROADMAP.md](ROADMAP.md), starting with the shared fixtures (FC-Q01 to FC-Q03) and the formula parser (FC-Q05).

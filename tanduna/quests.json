@@ -412,7 +412,7 @@
     },
     {
       "id": "FC-Q18",
-      "title": "Keep formula results stored in the document and on reload",
+      "title": "Recalculate dependent formulas when a person edits a cell",
       "wave": "W3",
       "milestone": "Q1 / M2",
       "size": "S",
