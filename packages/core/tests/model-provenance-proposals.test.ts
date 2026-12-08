@@ -200,6 +200,29 @@ describe("memo-sheet-slide provenance model (W1-T1)", () => {
     ]);
   });
 
+  it("does not let quotes inside a sheet name or a string literal hide references", () => {
+    const { references } = parseFormulaReferences(`='Q4 "Actual"'!B2+IF(C1="It's",D1,0)`, "revenue");
+    expect(references).toEqual([
+      { sheetId: 'Q4 "Actual"', start: "B2", end: "B2" },
+      { sheetId: "revenue", start: "C1", end: "C1" },
+      { sheetId: "revenue", start: "D1", end: "D1" },
+    ]);
+  });
+
+  it("traces backward through a densely populated 200,000-cell range", () => {
+    const doc = createEmptyDocument("doc-dense", "Dense range");
+    const cells: Record<string, { coord: string; kind: "literal" | "formula"; raw: string; value: number }> = {
+      B1: { coord: "B1", kind: "formula", raw: "=SUM(A1:A200000)", value: 200_000 },
+    };
+    for (let r = 1; r <= 200_000; r++) {
+      cells[`A${r}`] = { coord: `A${r}`, kind: "literal", raw: "1", value: 1 };
+    }
+    doc.sheets["dense"] = { id: "dense", name: "Dense", cells };
+    const back = traceBackward(doc, { kind: "cell", ref: { sheetId: "dense", coord: "B1" } });
+    expect(back.rootCells).toHaveLength(200_000);
+    expect(back.rootCells[199_999]).toEqual({ sheetId: "dense", coord: "A200000" });
+  });
+
   it("traces through ranges of any size without expanding them", () => {
     const doc = createEmptyDocument("doc-big", "Big range");
     doc.sheets["big"] = {
@@ -228,7 +251,12 @@ describe("memo-sheet-slide provenance model (W1-T1)", () => {
       id: "s",
       name: "S",
       cells: {
-        A1: { coord: "A1", kind: "formula", raw: "=SUM(A1:A9007199254740992)+B0+SUM(Gone!A1:A3)", value: null },
+        A1: {
+          coord: "A1",
+          kind: "formula",
+          raw: "=SUM(A1:A9007199254740992)+B0+SUM(Gone!A1:A3)+SUM(Gone!B1:B1)+Gone!C1",
+          value: null,
+        },
       },
     };
     const back = traceBackward(doc, { kind: "cell", ref: { sheetId: "s", coord: "A1" } });
@@ -236,8 +264,11 @@ describe("memo-sheet-slide provenance model (W1-T1)", () => {
       { owner: { sheetId: "s", coord: "A1" }, text: "A1:A9007199254740992", reason: "invalid_coordinate" },
       { owner: { sheetId: "s", coord: "A1" }, text: "B0", reason: "invalid_coordinate" },
       { owner: { sheetId: "s", coord: "A1" }, text: "Gone!A1:A3", reason: "missing_sheet" },
+      { owner: { sheetId: "s", coord: "A1" }, text: "Gone!B1", reason: "missing_sheet" },
+      { owner: { sheetId: "s", coord: "A1" }, text: "Gone!C1", reason: "missing_sheet" },
     ]);
     expect(back.rootCells).toEqual([]);
+    expect(back.missingTargets).toEqual([]);
   });
 
   it("walks a 20,000-cell dependency chain in both directions without overflowing the stack", () => {

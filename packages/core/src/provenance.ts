@@ -57,6 +57,38 @@ const REFERENCE_TOKEN = new RegExp(
   "g",
 );
 
+/**
+ * Replaces double-quoted string literals with spaces in one left-to-right pass that also skips
+ * single-quoted sheet names, so quotes inside one never confuse the other ('Q4 "Actual"'!B2, "It's").
+ */
+function blankStringLiterals(body: string): string {
+  let out = "";
+  let i = 0;
+  while (i < body.length) {
+    const quote = body[i];
+    if (quote !== "'" && quote !== '"') {
+      out += quote;
+      i++;
+      continue;
+    }
+    let j = i + 1;
+    while (j < body.length) {
+      if (body[j] === quote) {
+        if (body[j + 1] === quote) {
+          j += 2;
+          continue;
+        }
+        break;
+      }
+      j++;
+    }
+    const end = Math.min(j + 1, body.length);
+    out += quote === "'" ? body.slice(i, end) : " ".repeat(end - i);
+    i = end;
+  }
+  return out;
+}
+
 export interface ParsedFormulaReferences {
   references: FormulaReference[];
   /** Reference-shaped tokens outside the grid (e.g. `A0`, `A9999999`), kept so callers can report them. */
@@ -71,7 +103,7 @@ export interface ParsedFormulaReferences {
  */
 export function parseFormulaReferences(formula: string, defaultSheetId: string): ParsedFormulaReferences {
   if (!formula.startsWith("=")) return { references: [], invalid: [] };
-  const body = formula.slice(1).replace(/"(?:[^"]|"")*"/g, (lit) => " ".repeat(lit.length));
+  const body = blankStringLiterals(formula.slice(1));
   const references: FormulaReference[] = [];
   const invalid: string[] = [];
   const seen = new Set<string>();
@@ -308,7 +340,8 @@ export function traceBackward(doc: FolioDocument, target: BackwardTarget): Backw
   const active = new Set<string>();
   const stack: Frame[] = [];
 
-  // A single-cell reference to an absent cell is a missing target; a range only reads the cells that exist.
+  // A reference to an absent sheet is unresolved; a single cell absent from an existing sheet is a missing
+  // target; a range only reads the cells that exist.
   function precedentsOf(owner: CellRef, raw: string): CellRef[] {
     const parsed = parseFormulaReferences(raw, owner.sheetId);
     for (const text of parsed.invalid) {
@@ -316,13 +349,14 @@ export function traceBackward(doc: FolioDocument, target: BackwardTarget): Backw
     }
     const out: CellRef[] = [];
     for (const ref of parsed.references) {
-      if (ref.start === ref.end) {
-        out.push({ sheetId: ref.sheetId, coord: ref.start });
-        continue;
-      }
       const sheet = doc.sheets[ref.sheetId];
       if (!sheet) {
-        unresolvedReferences.push({ owner, text: `${ref.sheetId}!${ref.start}:${ref.end}`, reason: "missing_sheet" });
+        const text = ref.start === ref.end ? `${ref.sheetId}!${ref.start}` : `${ref.sheetId}!${ref.start}:${ref.end}`;
+        unresolvedReferences.push({ owner, text, reason: "missing_sheet" });
+        continue;
+      }
+      if (ref.start === ref.end) {
+        out.push({ sheetId: ref.sheetId, coord: ref.start });
         continue;
       }
       const bounds = toBounds(ref);
@@ -330,7 +364,8 @@ export function traceBackward(doc: FolioDocument, target: BackwardTarget): Backw
         .map((c): CellRef => ({ sheetId: sheet.id, coord: c.coord.toUpperCase() }))
         .filter((c) => contains(bounds, c))
         .sort(compareColumnMajor);
-      out.push(...inRange);
+      // Append one by one: spreading a large range into push() exceeds the engine's argument limit.
+      for (const c of inRange) out.push(c);
     }
     return out;
   }
