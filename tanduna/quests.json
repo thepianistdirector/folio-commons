@@ -1,0 +1,212 @@
+{
+  "project": "folio-commons",
+  "repo": "https://github.com/thepianistdirector/folio-commons",
+  "license": "AGPL-3.0",
+  "schema_version": "1.0",
+  "quests": [
+    {
+      "id": "FC-Q01",
+      "title": "Author canonical formula and error-case compatibility fixtures",
+      "milestone": "Q1 / M1",
+      "difficulty": "beginner",
+      "labels": ["quest", "good first issue", "documentation"],
+      "objective": "Create machine-readable JSON fixtures covering deterministic spreadsheet formulas (arithmetic, SUM, AVG, MIN, MAX, cell and range refs) plus explicit error cases (cycles, stale references, and unsupported formulas) that anchor the Q1 living report core.",
+      "acceptance_criteria": [
+        "Fixtures under fixtures/formulas/ cover valid arithmetic, SUM/AVG/MIN/MAX, cell/range references, circular dependency (#CYCLE!), stale reference (#REF!), and unsupported formula (#UNSUPPORTED!).",
+        "Every fixture declares input sheet state, edit action, expected evaluated values or typed error codes, and expected linked memo impact.",
+        "All fixture files parse as valid JSON and pass repository validation."
+      ],
+      "scope_paths": ["fixtures/formulas/**"],
+      "test_command": "node scripts/validate-repo.mjs && node scripts/validate-quests.mjs",
+      "expected_deliverable": "Versioned JSON fixture set under fixtures/formulas/ with a short README explaining each test case.",
+      "depends_on": []
+    },
+    {
+      "id": "FC-Q02",
+      "title": "Author concurrent human-and-agent conflict resolution fixtures",
+      "milestone": "Q1 / M1",
+      "difficulty": "beginner",
+      "labels": ["quest", "good first issue", "documentation"],
+      "objective": "Create structured fixtures specifying deterministic outcomes when human and AI agent edits collide on the same cell, when an agent submits a proposal against a stale revision, and when one actor undoes an edit after another actor edited an unrelated block.",
+      "acceptance_criteria": [
+        "Fixtures under fixtures/conflicts/ include at least 3 scenarios: same-cell concurrent edit, stale-base agent proposal, and multi-actor selective undo.",
+        "Each fixture states base revision, ordered or concurrent operations, expected conflict diagnostic or merge outcome, and untouched-node invariants.",
+        "All fixture files parse as valid JSON and link cleanly from fixtures/README.md."
+      ],
+      "scope_paths": ["fixtures/conflicts/**", "fixtures/README.md"],
+      "test_command": "node scripts/validate-repo.mjs && node scripts/validate-quests.mjs",
+      "expected_deliverable": "JSON conflict fixture suite under fixtures/conflicts/ with expected resolution contracts.",
+      "depends_on": []
+    },
+    {
+      "id": "FC-Q03",
+      "title": "Define JSON Schema for the .folio.json open package format",
+      "milestone": "Q1 / M1",
+      "difficulty": "beginner",
+      "labels": ["quest", "good first issue"],
+      "objective": "Publish a versioned JSON Schema for the native .folio.json open package format capturing sheets, memos, slides, cross-artifact links, provenance, pending agent proposals, revision metadata, and asset licensing.",
+      "acceptance_criteria": [
+        "schemas/folio-package.v1.schema.json validates package version, sheets, memos, slides, typed references, pending proposals, revision history, and license metadata.",
+        "Includes at least one valid sample package and two invalid sample packages (broken reference target and missing schema version) under fixtures/packages/.",
+        "Automated check verifies the valid sample passes and invalid samples fail schema validation."
+      ],
+      "scope_paths": ["schemas/**", "fixtures/packages/**"],
+      "test_command": "node scripts/validate-repo.mjs && node scripts/validate-quests.mjs",
+      "expected_deliverable": "schemas/folio-package.v1.schema.json plus valid/invalid sample packages and verification script.",
+      "depends_on": []
+    },
+    {
+      "id": "FC-Q04",
+      "title": "Implement bidirectional cell-to-memo and cell-to-slide provenance tracer",
+      "milestone": "Q1 / M2",
+      "difficulty": "intermediate",
+      "labels": ["quest", "enhancement"],
+      "objective": "Implement provenance tracing in packages/core so any source spreadsheet cell traces forward to every dependent formula cell, linked memo span, and linked slide chart series, and any memo or slide claim traces backward to its root input cells.",
+      "acceptance_criteria": [
+        "traceForward(graph, cellRef) returns all transitive formula cells, memo reference spans, and slide chart series impacted by a source cell.",
+        "traceBackward(graph, targetRef) returns the ordered provenance chain back to root input cells.",
+        "Unit tests prove provenance tracing handles multi-hop formulas and reports broken/stale targets explicitly."
+      ],
+      "scope_paths": ["packages/core/src/provenance/**", "packages/core/tests/**"],
+      "test_command": "npm test",
+      "expected_deliverable": "Typed provenance tracer module in packages/core with passing Vitest unit tests.",
+      "depends_on": ["FC-Q01"]
+    },
+    {
+      "id": "FC-Q05",
+      "title": "Implement bounded deterministic formula parser and incremental evaluator",
+      "milestone": "Q1 / M2",
+      "difficulty": "intermediate",
+      "labels": ["quest", "enhancement"],
+      "objective": "Build a safe, deterministic formula parser and dependency evaluator in packages/core supporting arithmetic, cell/range references, and SUM/AVG/MIN/MAX without eval, surfacing cycle, stale-reference, and unsupported-formula errors explicitly.",
+      "acceptance_criteria": [
+        "Evaluates arithmetic (+, -, *, /, parentheses), cell refs (A1), range refs (A1:B4), and SUM/AVG/MIN/MAX deterministically.",
+        "Detects dependency cycles (#CYCLE!), missing/stale references (#REF!), and unsupported functions (#UNSUPPORTED!) without inventing fallback numbers.",
+        "Editing one source cell recalculates only declared dependents and updates linked memo spans without mutating unrelated paragraphs."
+      ],
+      "scope_paths": ["packages/core/src/formula/**", "packages/core/src/engine/**", "packages/core/tests/**"],
+      "test_command": "npm test",
+      "expected_deliverable": "Formula parser, dependency evaluator, and passing Vitest suite against fixtures/formulas/.",
+      "depends_on": ["FC-Q01"]
+    },
+    {
+      "id": "FC-Q06",
+      "title": "Build linked slide chart projection isolated from source data mutations",
+      "milestone": "Q1 / M2",
+      "difficulty": "intermediate",
+      "labels": ["quest", "enhancement"],
+      "objective": "Implement the slide view projection in packages/core that computes chart data series and linked narrative blocks from source cells while enforcing that presentation changes never mutate underlying sheet values.",
+      "acceptance_criteria": [
+        "Every rendered chart series and data point carries explicit source cell provenance coordinates.",
+        "Updating chart title, palette, layout, or narrative phrasing leaves underlying sheet values and formulas unchanged.",
+        "Unit tests prove source cell updates refresh slide chart values and stale cell bindings report explicit diagnostics."
+      ],
+      "scope_paths": ["packages/core/src/slide/**", "packages/core/tests/**"],
+      "test_command": "npm test",
+      "expected_deliverable": "Linked slide projection module and unit test suite in packages/core.",
+      "depends_on": ["FC-Q04", "FC-Q05"]
+    },
+    {
+      "id": "FC-Q07",
+      "title": "Implement typed agent change proposals with selective accept and reject",
+      "milestone": "Q1 / M3",
+      "difficulty": "intermediate",
+      "labels": ["quest", "enhancement"],
+      "objective": "Implement the agent proposal workflow in packages/core where AI agents submit typed operations into a review queue, cannot mutate accepted document state directly, and humans can accept or reject each operation independently.",
+      "acceptance_criteria": [
+        "Direct mutation attempts by an actor with role 'agent' are rejected with a typed permission error.",
+        "A human reviewer can accept operation A and reject operation B from the same multi-operation agent proposal independently.",
+        "Accepted operations update dependent memo/slide views while unaffected nodes remain untouched and proposal audit metadata is preserved."
+      ],
+      "scope_paths": ["packages/core/src/proposals/**", "packages/core/tests/**"],
+      "test_command": "npm test",
+      "expected_deliverable": "Change proposal engine, permission guard, and Vitest test suite.",
+      "depends_on": ["FC-Q05", "FC-Q06"]
+    },
+    {
+      "id": "FC-Q08",
+      "title": "Implement multi-actor selective undo and concurrent conflict recovery",
+      "milestone": "Q1 / M3",
+      "difficulty": "advanced",
+      "labels": ["quest", "enhancement"],
+      "objective": "Build operation history and conflict detection in packages/core so undoing Actor A's edit preserves Actor B's unrelated edits, and reconnecting offline edits surfaces incompatible changes instead of silently overwriting them.",
+      "acceptance_criteria": [
+        "Undo by Actor A restores Actor A's target node to its prior value without reverting Actor B's later edit on a different cell or paragraph.",
+        "Concurrent edits targeting the same node from a stale base revision produce an explicit conflict record containing both candidate states.",
+        "Passes all scenarios in fixtures/conflicts/."
+      ],
+      "scope_paths": ["packages/core/src/history/**", "packages/core/tests/**"],
+      "test_command": "npm test",
+      "expected_deliverable": "Multi-actor history/undo module and conflict detection tests.",
+      "depends_on": ["FC-Q02", "FC-Q07"]
+    },
+    {
+      "id": "FC-Q09",
+      "title": "Create complex Office (.xlsx, .docx, .pptx) compatibility matrix and sample fixtures",
+      "milestone": "Q1 / M4",
+      "difficulty": "beginner",
+      "labels": ["quest", "good first issue", "enhancement"],
+      "objective": "Define the initial OOXML compatibility benchmark matrix and minimal real .xlsx/.docx/.pptx test fixtures specifying supported round-trip features and explicitly diagnosed unsupported features (macros, pivot tables, embedded SmartArt).",
+      "acceptance_criteria": [
+        "fixtures/office/compatibility-matrix.json documents supported, partially supported, and unsupported features across .xlsx, .docx, and .pptx.",
+        "Includes a reproducible generator script or minimal valid fixtures demonstrating both supported features (sheets, formulas, paragraphs, slide text/charts) and unsupported features (VBA macros, pivot tables).",
+        "Every unsupported feature has a documented pre-conversion diagnostic code."
+      ],
+      "scope_paths": ["fixtures/office/**", "packages/office-bridge/**"],
+      "test_command": "node scripts/validate-repo.mjs && node scripts/validate-quests.mjs",
+      "expected_deliverable": "OOXML compatibility matrix JSON and fixture generator under fixtures/office/.",
+      "depends_on": ["FC-Q03"]
+    },
+    {
+      "id": "FC-Q10",
+      "title": "Build scoped Folio MCP server exposing typed read and propose tools",
+      "milestone": "Q2 / M4",
+      "difficulty": "intermediate",
+      "labels": ["quest", "enhancement"],
+      "objective": "Expose Folio Commons workspace inspection, provenance queries, and typed change-proposal submission through a local Model Context Protocol (MCP) server so AI agents can collaborate safely without raw file access.",
+      "acceptance_criteria": [
+        "MCP server exposes read_graph, trace_provenance, and submit_change_proposal tools backed by packages/core.",
+        "All tool calls run under an explicit 'agent' role that cannot mutate accepted state directly and returns structured error codes on permission violations.",
+        "Integration tests verify an agent client submits a proposal and a human actor selectively accepts one edit and rejects another."
+      ],
+      "scope_paths": ["packages/mcp-server/**"],
+      "test_command": "npm test",
+      "expected_deliverable": "Runnable Folio MCP server package with protocol integration tests.",
+      "depends_on": ["FC-Q04", "FC-Q07"]
+    },
+    {
+      "id": "FC-Q11",
+      "title": "Implement self-hosted real-time multi-user sync room protocol",
+      "milestone": "Q2 / M5",
+      "difficulty": "advanced",
+      "labels": ["quest", "enhancement"],
+      "objective": "Build the WebSocket room sync engine in packages/server so multiple browser clients edit the same linked Sheet + Memo + Slide workspace simultaneously with live state convergence and explicit conflict surfacing on reconnect.",
+      "acceptance_criteria": [
+        "Two concurrent WebSocket clients editing distinct cells or memo paragraphs converge deterministically to the same document revision.",
+        "A disconnected client reconnecting with a conflicting cell edit receives an explicit conflict payload rather than silently overwriting the server state.",
+        "Integration tests verify multi-client convergence, proposal broadcast, and disconnect/reconnect recovery."
+      ],
+      "scope_paths": ["packages/server/**"],
+      "test_command": "npm test",
+      "expected_deliverable": "Self-hosted WebSocket room sync server module and multi-client integration tests.",
+      "depends_on": ["FC-Q08"]
+    },
+    {
+      "id": "FC-Q12",
+      "title": "Verify WCAG AA keyboard-only and screen-reader accessibility on edit-review-export",
+      "milestone": "Q3 / M5",
+      "difficulty": "advanced",
+      "labels": ["quest", "accessibility"],
+      "objective": "Build automated keyboard-only navigation and accessibility verification for the self-hosted web workspace covering source cell editing, agent proposal accept/reject review, undo, and package export.",
+      "acceptance_criteria": [
+        "Automated Playwright test completes cell edit -> inspect proposal -> accept/reject -> export package using keyboard controls only (no pointer clicks).",
+        "Proposed changes and error states expose text/ARIA labels and non-color visual indicators readable at 200% zoom.",
+        "Recorded audit report documents observed barriers, fixes applied, and retest evidence."
+      ],
+      "scope_paths": ["packages/web/tests/a11y/**", "docs/accessibility/**"],
+      "test_command": "npm run test:a11y",
+      "expected_deliverable": "Playwright keyboard/a11y test suite and verification report.",
+      "depends_on": ["FC-Q07", "FC-Q08"]
+    }
+  ]
+}

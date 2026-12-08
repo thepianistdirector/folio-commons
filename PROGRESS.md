@@ -12,8 +12,8 @@ This file tracks verified, merged repository state. Unmerged branches and planne
 
 - **2026-12-08 (Owner Interview):** Recorded project direction (`scope: project:folio-commons`) covering 12-month north star (self-hosted real-time collaborative web app), first users/contributors (technical teams/analysts + agent developers), `v0.1` vertical slice target, and out-of-scope boundary (hosted cloud SaaS out; complex Office `.xlsx`/`.docx`/`.pptx` import/export in from the start).
 - **2026-12-08 (T1 — Contributor Foundation):** Added `AGENTS.md`, updated `ROADMAP.md`, `README.md`, `CONTRIBUTING.md`, initialized `PROGRESS.md` and `BLOCKERS.md`, added `scripts/validate-repo.mjs`, `.github/review-models.json`, and `.github/workflows/ci.yml`.
+- **2026-12-08 (T2 — Ambitious Vision, Tanduna Quests & Review Gate):** Upgraded `ROADMAP.md`, `README.md`, and `AGENTS.md` to the full 12-month Q1–Q4 user-impact vision (`owner: 2026-12-08-folio-commons-folio-commons-ambition-directi-5cbe83`), published 12 contributor quests in `tanduna/quests.json`, added `scripts/validate-quests.mjs` to CI, and enabled `.github/workflows/review-bound.yml` enforcing two distinct cross-family `APPROVE` verdicts per head SHA.
 
 ## Up Next
 
-- **T2:** Publish `tanduna/quests.json` (10 scoped contributor quests) with validator in CI, add `.github/workflows/review-bound.yml`, and open matching GitHub issues labeled `quest` / `good first issue`.
 - **T3–T8:** Build the `v0.1` TypeScript vertical slice (`packages/core`, `fixtures/`, `packages/office-bridge`, `packages/server`, `packages/web`) test-first via reviewed PRs.
