@@ -36,7 +36,7 @@ All product, vision, and roadmap choices in this repository follow Lucas's recor
 - Write tests or validation checks first (red before fix/feature, green after). Never silence failing checks or loosen contracts to go green.
 - Never claim unbuilt functionality as working. Update `PROGRESS.md` when a PR changes repository capabilities.
 - Keep secrets, credentials, and private data out of prompts, fixtures, and commits.
-- Validation commands: `node scripts/validate-repo.mjs && node scripts/validate-quests.mjs` (plus `npm test` once the TypeScript workspace lands in T3).
+- Validation commands: `node scripts/validate-repo.mjs && node scripts/validate-quests.mjs` plus `npm ci && npm run typecheck && npm test` for `packages/core`.
 - Heavy builds, test suites, and browser checks run in GitHub Actions (`runs-on: ubuntu-latest`, free hosted runners for this public repo; `owner: 2026-12-08-folio-commons-folio-commons-ci-github-hosted-c47733`) or on an InstaBox Linux box, never on the maintainer's Mac.
 - Review policy: cross-family PR review (two distinct model families different from the PR author) verified by `.github/review-models.json` and `.github/workflows/review-bound.yml`. PR bodies carry `Built-by: <model-id>`.
 - Validation domain skill: [`.agents/skills/folio-commons-validation/SKILL.md`](.agents/skills/folio-commons-validation/SKILL.md).
