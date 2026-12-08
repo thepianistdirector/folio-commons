@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 
-const HORIZONS = ["5 years", "3 years", "12 months"];
+const HORIZONS = ["12 months", "3 years", "5 years"];
 const STATUSES = ["now", "next", "later"];
 
 function str(errors, where, value, max) {

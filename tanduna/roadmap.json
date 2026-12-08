@@ -2,15 +2,17 @@
   "vision": "The goal: every number a team publishes can be traced to its source and to the people and AI assistants who approved it. Today a monthly report is three disconnected files: the numbers in a spreadsheet, the explanation in a document, the charts in a slide deck, kept in step by copy and paste. An AI assistant that helps usually rewrites a whole file, and nobody can tell which figures it touched. Folio Commons will make the spreadsheet, the report and the slides one connected, open workspace that a team runs on its own machines. Change a cell and every sentence and chart that uses it will update. Click any figure and see where it came from. AI assistants from any vendor will work inside it, but only by proposing typed edits that a person previews and accepts or rejects one by one, and undo will only ever reverse your own work. Excel, Word and PowerPoint files will come in and go out, with an honest list of anything that does not survive the trip. Today it is a core library without a screen; the quarters below say what arrives when.",
   "horizons": [
     {
-      "label": "5 years",
-      "summary": "By 2031, copying numbers between files by hand is over for every team that adopts Folio Commons. Every figure in a published report links back to the data it came from and to the people and AI assistants who approved it, so readers, from a board member to a citizen reading public statistics, can check a claim themselves. A community-maintained commons of report templates, data connectors and Office compatibility tests improves in the open. Public institutions, non-profits and companies that must keep data at home run it on their own infrastructure, and no organisation has to choose between AI help and knowing exactly what changed.",
+      "label": "12 months",
+      "summary": "By November 2027, a team of five to fifty people runs Folio Commons on its own server and produces its monthly board pack or finance close in it end to end. Data flows in from a database or CSV feed with its trail intact, formulas recalculate a hundred-thousand-cell model in under a twentieth of a second, people and AI assistants edit the same report at the same time, and every approval is recorded and verifiable. Excel, Word and PowerPoint files come in and go out with a public compatibility score, and the .folio format is stable enough that later versions promise to keep reading it.",
       "goals": [
-        "Readers of a published report can click any figure and see its source data, its formula chain and who approved it, without an account or special software.",
-        "The open .folio format is an independent, versioned specification that other spreadsheet, document and BI tools read and write.",
-        "Statistics offices, auditors, non-profits and regulated companies run Folio Commons on their own infrastructure for reports they are legally accountable for.",
-        "A public commons of report templates, data connectors and Office compatibility tests is maintained by its users, not by one company.",
-        "AI assistants from any vendor draft whole recurring reports as reviewable proposals, and every accepted change remains reversible and attributable.",
-        "Teams that move a recurring report into Folio Commons spend at least 80% less time on manual copy, paste and cross-checking than before."
+        "v0.1 in February 2027: one person edits a cell in the browser and the linked memo and slide update, with AI proposals reviewed item by item, safe undo and Excel in and out.",
+        "v0.3 in May 2027: five to twenty people edit the same workspace at the same time on a self-hosted server, with roles, presence and an audit log.",
+        "v0.6 in August 2027: a real monthly board pack or finance close moves into Folio Commons, with 300+ Excel functions and signed approval trails.",
+        "v1.0 in November 2027: one-command install, company sign-in, live data connectors with provenance and a stable .folio v1 format.",
+        "Any MCP-capable AI assistant reads, traces and proposes edits within the limits a team sets, and never applies a change on its own.",
+        "A public Office compatibility scoreboard, generated from tests, shows which Excel, Word and PowerPoint features survive the round trip.",
+        "Everything works with a keyboard alone and with a screen reader, checked automatically on every change.",
+        "At least 25 outside contributors have merged quests, and at least five teams run Folio Commons for a real recurring report."
       ]
     },
     {
@@ -26,17 +28,15 @@
       ]
     },
     {
-      "label": "12 months",
-      "summary": "By November 2027, a team of five to fifty people runs Folio Commons on its own server and produces its monthly board pack or finance close in it end to end. Data flows in from a database or CSV feed with its trail intact, formulas recalculate a hundred-thousand-cell model in under a twentieth of a second, people and AI assistants edit the same report at the same time, and every approval is recorded and verifiable. Excel, Word and PowerPoint files come in and go out with a public compatibility score, and the .folio format is stable enough that later versions promise to keep reading it.",
+      "label": "5 years",
+      "summary": "By 2031, copying numbers between files by hand is over for every team that adopts Folio Commons. Every figure in a published report links back to the data it came from and to the people and AI assistants who approved it, so readers, from a board member to a citizen reading public statistics, can check a claim themselves. A community-maintained commons of report templates, data connectors and Office compatibility tests improves in the open. Public institutions, non-profits and companies that must keep data at home run it on their own infrastructure, and no organisation has to choose between AI help and knowing exactly what changed.",
       "goals": [
-        "v0.1 in February 2027: one person edits a cell in the browser and the linked memo and slide update, with AI proposals reviewed item by item, safe undo and Excel in and out.",
-        "v0.3 in May 2027: five to twenty people edit the same workspace at the same time on a self-hosted server, with roles, presence and an audit log.",
-        "v0.6 in August 2027: a real monthly board pack or finance close moves into Folio Commons, with 300+ Excel functions and signed approval trails.",
-        "v1.0 in November 2027: one-command install, company sign-in, live data connectors with provenance and a stable .folio v1 format.",
-        "Any MCP-capable AI assistant reads, traces and proposes edits within the limits a team sets, and never applies a change on its own.",
-        "A public Office compatibility scoreboard, generated from tests, shows which Excel, Word and PowerPoint features survive the round trip.",
-        "Everything works with a keyboard alone and with a screen reader, checked automatically on every change.",
-        "At least 25 outside contributors have merged quests, and at least five teams run Folio Commons for a real recurring report."
+        "Readers of a published report can click any figure and see its source data, its formula chain and who approved it, without an account or special software.",
+        "The open .folio format is an independent, versioned specification that other spreadsheet, document and BI tools read and write.",
+        "Statistics offices, auditors, non-profits and regulated companies run Folio Commons on their own infrastructure for reports they are legally accountable for.",
+        "A public commons of report templates, data connectors and Office compatibility tests is maintained by its users, not by one company.",
+        "AI assistants from any vendor draft whole recurring reports as reviewable proposals, and every accepted change remains reversible and attributable.",
+        "Teams that move a recurring report into Folio Commons spend at least 80% less time on manual copy, paste and cross-checking than before."
       ]
     }
   ],
