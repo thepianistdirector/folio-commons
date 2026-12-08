@@ -1,0 +1,19 @@
+{
+  "name": "folio-commons",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "Self-hosted collaborative office workspace where spreadsheets, memos, and slides share one verifiable document graph for humans and AI agents.",
+  "license": "AGPL-3.0-only",
+  "scripts": {
+    "validate:repo": "node scripts/validate-repo.mjs",
+    "validate:quests": "node scripts/validate-quests.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check": "npm run validate:repo && npm run validate:quests && npm run typecheck && npm test"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.5"
+  }
+}

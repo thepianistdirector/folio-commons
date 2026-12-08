@@ -4,7 +4,7 @@ Folio Commons is an open-source project building a self-hosted, real-time collab
 
 ![Folio Commons: aspirational concept, not an implemented product](assets/vision-concept.png)
 
-> **Status:** Launch-ready repository with the 12-month vision, quarterly roadmap, 12 contributor quests, and CI/review-gate checks in place. Today, the repository and quest validators (`scripts/validate-repo.mjs`, `scripts/validate-quests.mjs`) are runnable; core TypeScript implementation starts with Q1 / M1 (planned; see [PROGRESS.md](PROGRESS.md)). The image above is an AI-generated vision reference ([provenance](assets/README.md)), not a screenshot.
+> **Status:** Launch-ready repository with the 12-month vision, quarterly roadmap, 12 contributor quests, and CI/review-gate checks in place. Today, the repository and quest validators (`scripts/validate-repo.mjs`, `scripts/validate-quests.mjs`) are runnable; the first `packages/core` slice (document graph, provenance, proposal isolation) is runnable with `npm test`; everything else in Q1 / M1 is still planned (see [PROGRESS.md](PROGRESS.md)). The image above is an AI-generated vision reference ([provenance](assets/README.md)), not a screenshot.
 
 ## What Folio Commons Changes
 
@@ -27,9 +27,12 @@ cd folio-commons
 
 # Run repository governance, link, and quest catalog validation
 node scripts/validate-repo.mjs && node scripts/validate-quests.mjs
+
+# Install the TypeScript workspace, then typecheck and run the core test suite
+npm ci && npm run typecheck && npm test
 ```
 
-Once the TypeScript workspace lands in Q1 (`packages/core`), unit and integration tests will run via `npm test`. Check [PROGRESS.md](PROGRESS.md) for the latest runnable commands.
+`packages/core` holds the typed memo-sheet-slide document graph, provenance tracing, and the agent proposal boundary ([spec](docs/spec/memo-sheet-slide-model.md)). The formula evaluator, Office bridge, server, and web UI are not built yet; check [PROGRESS.md](PROGRESS.md) for what runs today.
 
 ## How to Contribute (GitHub PR or Tanduna)
 

@@ -30,7 +30,7 @@ if (!Array.isArray(data.quests) || data.quests.length < 6 || data.quests.length 
 }
 
 const validDifficulties = new Set(["beginner", "intermediate", "advanced"]);
-const validReadiness = new Set(["ready", "blocked_on_t3_workspace"]);
+const validReadiness = new Set(["ready", "blocked_on_dependencies"]);
 const requiredStringFields = [
   "id",
   "title",
