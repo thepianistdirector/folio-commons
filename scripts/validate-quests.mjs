@@ -26,14 +26,16 @@ if (data.license !== "AGPL-3.0") {
   errors.push('Top-level "license" must be "AGPL-3.0"');
 }
 if (!Array.isArray(data.quests) || data.quests.length < 6 || data.quests.length > 12) {
-  errors.push("Top-level \"quests\" must be an array of 6 to 12 quests");
+  errors.push('Top-level "quests" must be an array of 6 to 12 quests');
 }
 
 const validDifficulties = new Set(["beginner", "intermediate", "advanced"]);
+const validReadiness = new Set(["ready", "blocked_on_t3_workspace"]);
 const requiredStringFields = [
   "id",
   "title",
   "milestone",
+  "readiness",
   "objective",
   "test_command",
   "expected_deliverable",
@@ -65,6 +67,9 @@ for (const q of data.quests ?? []) {
   if (q?.difficulty && !validDifficulties.has(q.difficulty)) {
     errors.push(`${prefix}: invalid difficulty "${q.difficulty}"`);
   }
+  if (q?.readiness && !validReadiness.has(q.readiness)) {
+    errors.push(`${prefix}: invalid readiness "${q.readiness}"`);
+  }
   if (Array.isArray(q?.labels) && !q.labels.includes("quest")) {
     errors.push(`${prefix}: labels must include "quest"`);
   }
@@ -77,7 +82,6 @@ for (const q of data.quests ?? []) {
   }
 }
 
-// Validate dependencies exist and form a DAG
 for (const q of data.quests ?? []) {
   for (const dep of q?.depends_on ?? []) {
     if (!questMap.has(dep)) {
