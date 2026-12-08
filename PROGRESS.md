@@ -14,6 +14,8 @@ This file tracks verified, merged repository state. Unmerged branches and planne
 - **2026-12-08 (T1 — Contributor Foundation):** Added `AGENTS.md`, updated `ROADMAP.md`, `README.md`, `CONTRIBUTING.md`, initialized `PROGRESS.md` and `BLOCKERS.md`, added `scripts/validate-repo.mjs`, `.github/review-models.json`, and `.github/workflows/ci.yml`.
 - **2026-12-08 (T2 — Ambitious Vision, Tanduna Quests & Review Gate):** Upgraded `ROADMAP.md`, `README.md`, and `AGENTS.md` to the full 12-month Q1–Q4 user-impact vision (`owner: 2026-12-08-folio-commons-folio-commons-ambition-directi-5cbe83`), published 12 contributor quests in `tanduna/quests.json`, added `scripts/validate-quests.mjs` to CI, and enabled `.github/workflows/review-bound.yml` enforcing two distinct cross-family `APPROVE` verdicts per head SHA.
 
+- **2026-12-08 (T3 — Core Document Graph):** Added the TypeScript + Vitest workspace and `packages/core`: typed memo-sheet-slide graph ([spec](docs/spec/memo-sheet-slide-model.md)), forward/backward provenance across sheet, memo and slide with cycle and stale-reference reporting, the agent permission boundary (`PermissionError`), stale-revision rejection (`StaleRevisionError`), and proposal isolation. CI runs `npm ci`, `npm run typecheck`, and `npm test` on `ubuntu-latest`.
+
 ## Up Next
 
-- **T3–T8:** Build the `v0.1` TypeScript vertical slice (`packages/core`, `fixtures/`, `packages/office-bridge`, `packages/server`, `packages/web`) test-first via reviewed PRs.
+- **T4–T8:** Build the `v0.1` TypeScript vertical slice (`packages/core`, `fixtures/`, `packages/office-bridge`, `packages/server`, `packages/web`) test-first via reviewed PRs.
