@@ -841,19 +841,19 @@
       "instructions": [
         "Add an agentScopes map to the document type: agent id to allowed sheet, memo and slide ids.",
         "Check scopes in submitProposal and refuse out-of-scope operations with PermissionError code AGENT_SCOPE_DENIED naming the target.",
-        "Agents with no scope entry can propose nothing; document this in docs/spec/memo-sheet-slide-model.md, and grant the agents used by the existing tests in packages/core/tests/model-provenance-proposals.test.ts the scopes they need.",
+        "Agents with no scope entry can propose nothing; document this in docs/spec/memo-sheet-slide-model.md, and in every existing test under packages/core/tests/ that submits proposals as an agent (for example model-provenance-proposals.test.ts and proposal-validate.test.ts), grant that agent the scope it needs without changing what the test checks.",
         "Write packages/core/tests/agent-scopes.test.ts first."
       ],
       "acceptance_criteria": [
         "An agent scoped to one sheet can propose edits there and is refused with AGENT_SCOPE_DENIED on any other target.",
+        "Existing tests change only to grant scopes; none of their assertions is removed or weakened.",
         "An agent without a scope entry cannot submit any proposal.",
         "The specification documents agent scopes."
       ],
       "scope_paths": [
         "packages/core/src/types.ts",
         "packages/core/src/proposals.ts",
-        "packages/core/tests/agent-scopes.test.ts",
-        "packages/core/tests/model-provenance-proposals.test.ts",
+        "packages/core/tests/**",
         "docs/spec/memo-sheet-slide-model.md"
       ],
       "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/agent-scopes.test.ts && npm test",
