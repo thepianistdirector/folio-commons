@@ -15,6 +15,14 @@ import type {
 const MAX_COLUMN = 16_384;
 const MAX_ROW = 1_048_576;
 
+/**
+ * Reads an own property of an id-keyed record. Document records are plain objects, so a bare
+ * `record[id]` would return inherited members for ids such as "constructor" or "__proto__".
+ */
+export function getOwn<T>(record: Record<string, T>, id: string): T | undefined {
+  return Object.hasOwn(record, id) ? record[id] : undefined;
+}
+
 export function cellKey(ref: CellRef): string {
   return `${ref.sheetId}!${ref.coord.toUpperCase()}`;
 }
@@ -311,18 +319,18 @@ function resolveInitialCells(doc: FolioDocument, target: BackwardTarget): CellRe
     return [normalizeRef(target.ref)];
   }
   if (target.kind === "memo_ref") {
-    const memo = doc.memos[target.memoId];
+    const memo = getOwn(doc.memos, target.memoId);
     const para = memo?.paragraphs.find((p) => p.id === target.paragraphId);
     const seg = para?.segments.find((s) => s.kind === "cell_ref" && s.id === target.segmentId);
     return seg && seg.kind === "cell_ref" ? [normalizeRef(seg.target)] : [];
   }
   if (target.kind === "slide_chart_series") {
-    const slide = doc.slides[target.slideId];
+    const slide = getOwn(doc.slides, target.slideId);
     const chart = slide?.charts.find((c) => c.id === target.chartId);
     const series = chart?.series.find((s) => s.id === target.seriesId);
     return series ? series.sourceCells.map(normalizeRef) : [];
   }
-  const slide = doc.slides[target.slideId];
+  const slide = getOwn(doc.slides, target.slideId);
   const block = slide?.textBlocks.find((b) => b.id === target.blockId);
   const seg = block?.segments.find((s) => s.kind === "cell_ref" && s.id === target.segmentId);
   return seg && seg.kind === "cell_ref" ? [normalizeRef(seg.target)] : [];
@@ -349,7 +357,7 @@ export function traceBackward(doc: FolioDocument, target: BackwardTarget): Backw
     }
     const out: CellRef[] = [];
     for (const ref of parsed.references) {
-      const sheet = doc.sheets[ref.sheetId];
+      const sheet = getOwn(doc.sheets, ref.sheetId);
       if (!sheet) {
         const text = ref.start === ref.end ? `${ref.sheetId}!${ref.start}` : `${ref.sheetId}!${ref.start}:${ref.end}`;
         unresolvedReferences.push({ owner, text, reason: "missing_sheet" });
@@ -376,7 +384,8 @@ export function traceBackward(doc: FolioDocument, target: BackwardTarget): Backw
       cycles.push(cycleFrom(stack, k, ref));
       return;
     }
-    const cell = doc.sheets[ref.sheetId]?.cells[ref.coord];
+    const sheet = getOwn(doc.sheets, ref.sheetId);
+    const cell = sheet ? getOwn(sheet.cells, ref.coord) : undefined;
     if (!cell) {
       if (!missingSeen.has(k)) {
         missingSeen.add(k);

@@ -5,6 +5,7 @@ import type {
   OperationPayload,
   TypedOperation,
 } from "./types.js";
+import { getOwn } from "./provenance.js";
 
 export class PermissionError extends Error {
   readonly code: "AGENT_DIRECT_MUTATION_FORBIDDEN";
@@ -82,7 +83,7 @@ export function applyHumanOperation(doc: FolioDocument, op: TypedOperation): Fol
   const next = structuredClone(doc);
 
   if (op.kind === "set_cell") {
-    const sheet = next.sheets[op.target.sheetId];
+    const sheet = getOwn(next.sheets, op.target.sheetId);
     if (!sheet) {
       throw new Error(`Unknown sheet "${op.target.sheetId}"`);
     }
@@ -94,7 +95,7 @@ export function applyHumanOperation(doc: FolioDocument, op: TypedOperation): Fol
       value: op.nextValue,
     };
   } else if (op.kind === "update_slide_presentation") {
-    const slide = next.slides[op.slideId];
+    const slide = getOwn(next.slides, op.slideId);
     const chart = slide?.charts.find((c) => c.id === op.chartId);
     if (!chart) {
       throw new Error(`Unknown chart "${op.chartId}" on slide "${op.slideId}"`);

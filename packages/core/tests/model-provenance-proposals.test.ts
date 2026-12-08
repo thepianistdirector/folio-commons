@@ -271,6 +271,43 @@ describe("memo-sheet-slide provenance model (W1-T1)", () => {
     expect(back.missingTargets).toEqual([]);
   });
 
+  it("does not mistake inherited object members for sheets, memos or slides", () => {
+    const doc = buildQuarterlyReportFixture();
+    doc.sheets["revenue"]!.cells["D1"] = {
+      coord: "D1",
+      kind: "formula",
+      raw: "=SUM(constructor!A1:A2)+constructor!B1+toString!C1",
+      value: null,
+    };
+    const back = traceBackward(doc, { kind: "cell", ref: { sheetId: "revenue", coord: "D1" } });
+    expect(back.unresolvedReferences.map((u) => [u.text, u.reason])).toEqual([
+      ["constructor!A1:A2", "missing_sheet"],
+      ["constructor!B1", "missing_sheet"],
+      ["toString!C1", "missing_sheet"],
+    ]);
+    expect(traceBackward(doc, { kind: "cell", ref: { sheetId: "constructor", coord: "A1" } }).missingTargets).toEqual([
+      { sheetId: "constructor", coord: "A1" },
+    ]);
+    expect(
+      traceBackward(doc, { kind: "memo_ref", memoId: "constructor", paragraphId: "p1", segmentId: "x" }).rootCells,
+    ).toEqual([]);
+    expect(
+      traceBackward(doc, { kind: "slide_chart_series", slideId: "__proto__", chartId: "c", seriesId: "s" }).rootCells,
+    ).toEqual([]);
+    expect(() =>
+      applyHumanOperation(doc, {
+        opId: "op-proto",
+        actor: { id: "alice", role: "human" },
+        baseRevision: doc.revision,
+        kind: "set_cell",
+        target: { sheetId: "constructor", coord: "A1" },
+        nextKind: "literal",
+        nextRaw: "1",
+        nextValue: 1,
+      }),
+    ).toThrow(/Unknown sheet/);
+  });
+
   it("walks a 20,000-cell dependency chain in both directions without overflowing the stack", () => {
     const doc = createEmptyDocument("doc-chain", "Chain");
     const cells: Record<string, { coord: string; kind: "literal" | "formula"; raw: string; value: number }> = {
