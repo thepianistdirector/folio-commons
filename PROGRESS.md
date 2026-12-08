@@ -21,3 +21,5 @@ This file tracks verified, merged repository state. Unmerged branches and planne
 ## Up Next
 
 - The quarter's quests in [ROADMAP.md](ROADMAP.md), starting with the shared fixtures (FC-Q01 to FC-Q03) and the formula parser (FC-Q05).
+
+- **2026-12-08 (Quarter in six waves):** Regrouped the quarter in `tanduna/quests.json` into six two-week waves (Dec 8 to Mar 1) of 59 quests, adding eleven new quests (more formula functions, row and column moves, agent snapshots, proposal summaries, Word and PowerPoint import and export, a compatibility scoreboard, browser undo, open and Excel import) and bringing the MCP server (FC-Q10) and keyboard and screen-reader checks (FC-Q12) into this quarter. Added `tanduna/roadmap.json` (vision, 5-year, 3-year and 12-month horizons, four quarters) with `scripts/validate-roadmap.mjs`, run by `scripts/validate-repo.mjs`, and regenerated README.md and ROADMAP.md from the same source.

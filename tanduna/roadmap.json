@@ -1,0 +1,102 @@
+{
+  "vision": "Every number a team publishes can be traced to its source and to the people and AI assistants who approved it. Today a monthly report is three disconnected files: the numbers in a spreadsheet, the explanation in a document, the charts in a slide deck, kept in step by copy and paste. An AI assistant that helps usually rewrites a whole file, and nobody can tell which figures it touched. Folio Commons makes the spreadsheet, the report and the slides one connected, open workspace that a team runs on its own machines. Change a cell and every sentence and chart that uses it updates. Click any figure and see where it came from. AI assistants from any vendor work inside it, but only by proposing typed edits that a person previews and accepts or rejects one by one, and undo only ever reverses your own work. Excel, Word and PowerPoint files come in and go out, with an honest list of anything that does not survive the trip.",
+  "horizons": [
+    {
+      "label": "5 years",
+      "summary": "By 2031, copying numbers between files by hand is over for every team that adopts Folio Commons. Every figure in a published report links back to the data it came from and to the people and AI assistants who approved it, so readers, from a board member to a citizen reading public statistics, can check a claim themselves. A community-maintained commons of report templates, data connectors and Office compatibility tests improves in the open. Public institutions, non-profits and companies that must keep data at home run it on their own infrastructure, and no organisation has to choose between AI help and knowing exactly what changed.",
+      "goals": [
+        "Readers of a published report can click any figure and see its source data, its formula chain and who approved it, without an account or special software.",
+        "The open .folio format is an independent, versioned specification that other spreadsheet, document and BI tools read and write.",
+        "Statistics offices, auditors, non-profits and regulated companies run Folio Commons on their own infrastructure for reports they are legally accountable for.",
+        "A public commons of report templates, data connectors and Office compatibility tests is maintained by its users, not by one company.",
+        "AI assistants from any vendor draft whole recurring reports as reviewable proposals, and every accepted change remains reversible and attributable.",
+        "Teams that move a recurring report into Folio Commons spend at least 80% less time on manual copy, paste and cross-checking than before."
+      ]
+    },
+    {
+      "label": "3 years",
+      "summary": "By the end of 2029, Folio Commons is the open standard for living reports. Other tools read and write the open .folio format, so a report is no longer trapped in one product. AI assistants from any vendor work on the same documents through one permission-checked interface, and every edit they make is visible and reversible. Teams that publish recurring reports, from finance packs to grant reports and public statistics, generate them from source data and check them before anyone reads them: a published number that no longer matches its source is flagged, not printed. Auditors verify a report by following its trail instead of re-checking samples. It works offline and syncs when people reconnect.",
+      "goals": [
+        "At least three independent tools read and write .folio packages, verified by a public conformance test suite.",
+        "A published number that no longer matches its source is flagged before release, with the exact cells and sentences involved.",
+        "Auditors and reviewers verify a report by following its signed approval trail instead of re-checking samples by hand.",
+        "Teams work offline on a laptop or plane and reconnect without losing anyone's work, with conflicts shown side by side.",
+        "Excel, Word and PowerPoint files used in real reporting round-trip with a published compatibility score above 95% of report features.",
+        "Hundreds of organisations run Folio Commons self-hosted, supported by a contributor community across several countries and sectors."
+      ]
+    },
+    {
+      "label": "12 months",
+      "summary": "By November 2027, a team of five to fifty people runs Folio Commons on its own server and produces its monthly board pack or finance close in it end to end. Data flows in from a database or CSV feed with its trail intact, formulas recalculate a hundred-thousand-cell model in under a twentieth of a second, people and AI assistants edit the same report at the same time, and every approval is recorded and verifiable. Excel, Word and PowerPoint files come in and go out with a public compatibility score, and the .folio format is stable enough that later versions promise to keep reading it.",
+      "goals": [
+        "v0.1 in February 2027: one person edits a cell in the browser and the linked memo and slide update, with AI proposals reviewed item by item, safe undo and Excel in and out.",
+        "v0.3 in May 2027: five to twenty people edit the same workspace at the same time on a self-hosted server, with roles, presence and an audit log.",
+        "v0.6 in August 2027: a real monthly board pack or finance close moves into Folio Commons, with 300+ Excel functions and signed approval trails.",
+        "v1.0 in November 2027: one-command install, company sign-in, live data connectors with provenance and a stable .folio v1 format.",
+        "Any MCP-capable AI assistant reads, traces and proposes edits within the limits a team sets, and never applies a change on its own.",
+        "A public Office compatibility scoreboard, generated from tests, shows which Excel, Word and PowerPoint features survive the round trip.",
+        "Everything works with a keyboard alone and with a screen reader, checked automatically on every change.",
+        "At least 25 outside contributors have merged quests, and at least five teams run Folio Commons for a real recurring report."
+      ]
+    }
+  ],
+  "quarters": [
+    {
+      "label": "Q1 · Dec 2026–Feb 2027",
+      "status": "now",
+      "theme": "The living report works for one person, in the browser, on their own machine",
+      "summary": "In six two-week waves, Folio Commons goes from a core library to a first release you can run. Formulas calculate and recalculate only what an edit touches. Memo sentences and slide charts follow the numbers, and any figure explains where it came from. AI assistants propose edits that a person previews, reads in plain words and accepts or rejects one by one, within limits the team sets. Undo never erases a colleague's work. A workspace saves to one open .folio.json file that reopens exactly. Excel workbooks come in and go out, Word memos and PowerPoint slides export, agents connect through MCP, and the whole loop runs in the browser, keyboard included.",
+      "goals": [
+        "Change one cell in the browser and every linked memo sentence and slide chart updates, with the change highlighted.",
+        "Click any number in a memo or chart and see its source cells and formula chain in plain words.",
+        "Review an AI assistant's proposal item by item with a preview and a plain-words summary; nothing changes until a person accepts.",
+        "Undo only your own changes; when a teammate edited the same cell since, both values are shown instead of one being lost.",
+        "Save to one open .folio.json file that reopens exactly, and bring an Excel workbook in and back out with a list of anything unsupported.",
+        "Export memos to Word and slides to PowerPoint with editable charts, and publish a test-backed compatibility scoreboard.",
+        "Connect any MCP-capable agent to read, trace and propose within its scope, and run the whole journey with a keyboard alone."
+      ]
+    },
+    {
+      "label": "Q2 · Mar–May 2027",
+      "status": "next",
+      "theme": "A team edits the same report at the same time on its own server",
+      "summary": "Folio Commons becomes a team workspace. A self-hosted server keeps workspaces in Postgres with versioned migrations and syncs edits between browsers in real time, so five to twenty people and their AI assistants work on one report at once and see each other's cursors. People sign in, get a role (owner, editor, reviewer, viewer) and each AI assistant gets its own capabilities. Every edit, proposal and decision lands in an audit log. Someone who drops offline reconnects without losing work, with conflicts shown side by side. Teams back up and restore a workspace with one command, and Word memos and PowerPoint decks also come in, not only go out.",
+      "goals": [
+        "Five to twenty people edit the same workspace at once in the browser and see each other's presence and edits within a second.",
+        "A person who goes offline and reconnects keeps their work, and any collision is shown side by side for a person to resolve.",
+        "Owners give people roles and give each AI assistant a capability set, enforced by the server on every operation.",
+        "Every edit, proposal and decision is written to an append-only audit log that a reviewer can filter and export.",
+        "Workspaces live in Postgres with versioned migrations, and back up and restore with one command, proved by a restore drill in CI.",
+        "Word memos and PowerPoint decks import with their text, tables and charts, with diagnostics for anything left behind."
+      ]
+    },
+    {
+      "label": "Q3 · Jun–Aug 2027",
+      "status": "later",
+      "theme": "A real monthly board pack or finance close runs end to end",
+      "summary": "Folio Commons becomes ready for real recurring reporting. The formula engine covers the 300+ Excel functions that reports actually use, including lookups, dates and financial functions, and recalculates a hundred-thousand-cell model in under a twentieth of a second. Report templates turn last month's pack into this month's draft, and an AI assistant fills it as proposals for the team to review. Approvals become signed and verifiable, so anyone can check who approved each published number. The public compatibility score covers the features found in real board packs, and accessibility is checked against WCAG 2.2 AA on every change.",
+      "goals": [
+        "The engine supports the 300+ Excel functions found in a public corpus of real report workbooks, each checked against shared fixtures.",
+        "A hundred-thousand-cell model recalculates after a one-cell edit in under 50 ms on a mid-range laptop, measured in CI.",
+        "A report template rolls last month's pack forward, and an AI assistant drafts the new period's numbers and sentences as proposals.",
+        "Each approval is signed, and anyone with the file can verify who approved every published number and when.",
+        "The compatibility scoreboard covers the features of at least 50 real anonymised board-pack workbooks, decks and memos.",
+        "Every view meets WCAG 2.2 AA, checked automatically, and is tested with screen-reader users before the release."
+      ]
+    },
+    {
+      "label": "Q4 · Sep–Nov 2027",
+      "status": "later",
+      "theme": "Version 1.0: install in one command, connect live data, trust the format",
+      "summary": "Folio Commons reaches 1.0, the self-hosted platform. Teams install it with one command or a Helm chart, sign in with their company account through OIDC, and connect live data from Postgres, CSV feeds or a REST API without losing the trail from published sentence back to source row. Scheduled report runs refresh the data, let an AI assistant draft the update and flag any published number that drifted from its source. The .folio v1 format is frozen with a public specification, a conformance suite and a promise that later versions keep reading it. A plugin API lets the community add functions, connectors and views.",
+      "goals": [
+        "Install with one command (container image or Helm chart) and upgrade between versions with automatic, tested migrations.",
+        "Sign in with a company account through OIDC, with roles mapped from the identity provider.",
+        "Connect Postgres, CSV feeds and REST sources with provenance kept from each published sentence back to the source row.",
+        "Scheduled runs refresh data, draft the update as proposals and flag every published number that no longer matches its source.",
+        "The .folio v1 format is frozen, with a public specification, a conformance suite and a compatibility promise for later versions.",
+        "A documented plugin API lets contributors add functions, data connectors and views without forking the project."
+      ]
+    }
+  ]
+}

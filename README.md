@@ -2,7 +2,7 @@
 
 ![Spreadsheet, report and slide connected by live links, with a person and an AI assistant reviewing a suggested change (illustration)](docs/assets/cover.png)
 
-Folio Commons is a free, open-source workspace, in early development, where a team's spreadsheets, written reports and slides will be connected to each other. Change a number once and every sentence and chart that uses it will update by itself, and anyone will be able to click a number to see where it came from. AI assistants will help, but only by suggesting changes: a person sees exactly what each suggestion would change and accepts or rejects it, one by one. It is built to run on your own computer or server and to read and write Excel, Word and PowerPoint files. Today it is a core library without a screen; the roadmap says what arrives when.
+Folio Commons is a free, open-source workspace where a team's spreadsheet, written report and slides are connected. Change a number once and every sentence and chart that uses it updates, and anyone can click a figure to see where it came from. AI assistants can only suggest edits: a person sees exactly what each one would change and accepts or rejects it, one by one. It runs on your own computer or server and reads and writes Excel, Word and PowerPoint files. It is in early development: today it is a core library without a screen, and the roadmap says what arrives when.
 
 ## What changes for you
 
@@ -30,7 +30,7 @@ Folio Commons is at the very start. What exists is the core library, without a s
 
 Formulas do not calculate yet. There is no screen to look at, no way to save a workspace to a file, no Excel import or export, no undo, and no way for several people to edit at the same time. All of these are planned below, most of them in the next three months.
 
-The full plan, month by month for the next quarter and then by quarter, year three and year five, is in [ROADMAP.md](ROADMAP.md). Verified progress is in [PROGRESS.md](PROGRESS.md).
+The full plan, month by month for the next quarter, then quarter by quarter for the year, then year three and year five, is in [ROADMAP.md](ROADMAP.md). Verified progress is in [PROGRESS.md](PROGRESS.md).
 
 ## How you can help
 

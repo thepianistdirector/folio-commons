@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import fs from "node:fs";
 import path from "node:path";
+import { checkRoadmap } from "./validate-roadmap.mjs";
 
 const root = process.cwd();
 const errors = [];
@@ -16,6 +17,7 @@ const requiredFiles = [
   "project-plan.json",
   "task-contracts.json",
   ".github/review-models.json",
+  "tanduna/roadmap.json",
 ];
 
 for (const rel of requiredFiles) {
@@ -38,6 +40,7 @@ const jsonFiles = [
   "task-contracts.json",
   ".github/review-models.json",
   "tanduna/quests.json",
+  "tanduna/roadmap.json",
 ];
 
 for (const rel of jsonFiles) {
@@ -47,6 +50,15 @@ for (const rel of jsonFiles) {
     JSON.parse(fs.readFileSync(full, "utf8"));
   } catch (err) {
     errors.push(`Invalid JSON in ${rel}: ${err.message}`);
+  }
+}
+
+const roadmapPath = path.join(root, "tanduna/roadmap.json");
+if (fs.existsSync(roadmapPath)) {
+  try {
+    for (const e of checkRoadmap(JSON.parse(fs.readFileSync(roadmapPath, "utf8")))) errors.push(`tanduna/roadmap.json: ${e}`);
+  } catch {
+    // Invalid JSON is already reported above.
   }
 }
 
@@ -89,4 +101,4 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-console.log(`Repository validation PASSED (${requiredFiles.length} required files, JSON, AGPL-3.0 header, local links).`);
+console.log(`Repository validation PASSED (${requiredFiles.length} required files, JSON, roadmap shape, AGPL-3.0 header, local links).`);
