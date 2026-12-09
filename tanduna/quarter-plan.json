@@ -2,27 +2,23 @@
   "schema_version": 1,
   "project": "folio-commons",
   "quarter": "2026-12-08/2027-03-01",
-  "note": "The quarter's six two-week waves. FC-Q01, FC-Q02, FC-Q03 and FC-Q09 are published on Tanduna in an earlier two-wave plan; the other 55 quests are published in the six-wave plan (tandunaPublication). Quest details live in tanduna/quests.json.",
+  "note": "The quarter's six two-week waves. FC-Q01, FC-Q02, FC-Q03 and FC-Q09 are published on Tanduna in an earlier two-wave plan; the other 40 quests are published in the consolidated plan (tandunaPublication), which replaced the six-wave plan of 55 smaller quests (supersededPublication). Quest details live in tanduna/quests.json.",
   "waves": [
     {
       "id": "W1",
       "name": "Wave 1 · Dec 8–21: Formulas calculate",
       "start": "2026-12-08",
       "end": "2026-12-21",
-      "outcome": "Everyone builds against the same agreed examples, and a sheet's formulas calculate, recalculate after an edit and explain their errors.",
+      "outcome": "Everyone builds against the same agreed examples, a sheet's formulas calculate and explain their errors, memos show live formatted numbers, and any number can be traced back to its sources.",
       "quests": [
         "FC-Q01",
         "FC-Q02",
         "FC-Q03",
         "FC-Q09",
         "FC-Q05",
-        "FC-Q13",
-        "FC-Q14",
-        "FC-Q15",
-        "FC-Q16",
-        "FC-Q17",
-        "FC-Q19",
-        "FC-Q04"
+        "FC-Q20",
+        "FC-Q22",
+        "FC-Q23"
       ]
     },
     {
@@ -32,16 +28,12 @@
       "end": "2027-01-04",
       "outcome": "Change one cell and every linked sentence and chart updates, with each number traceable to its source in plain words.",
       "quests": [
-        "FC-Q18",
-        "FC-Q20",
         "FC-Q06",
+        "FC-Q14",
+        "FC-Q16",
         "FC-Q21",
-        "FC-Q22",
-        "FC-Q23",
-        "FC-Q24",
-        "FC-Q36",
-        "FC-Q50",
-        "FC-Q51"
+        "FC-Q51",
+        "FC-Q67"
       ]
     },
     {
@@ -51,16 +43,10 @@
       "end": "2027-01-18",
       "outcome": "An agent's edits arrive as a proposal a person can preview, read in plain words and accept or reject item by item, within the limits the team set.",
       "quests": [
-        "FC-Q25",
         "FC-Q07",
+        "FC-Q25",
         "FC-Q26",
-        "FC-Q27",
-        "FC-Q28",
-        "FC-Q29",
-        "FC-Q37",
-        "FC-Q39",
-        "FC-Q52",
-        "FC-Q53"
+        "FC-Q27"
       ]
     },
     {
@@ -71,13 +57,9 @@
       "outcome": "Undo never erases a teammate's work, a workspace saves to one open file that reopens exactly, and Excel formulas and Word memos come in.",
       "quests": [
         "FC-Q08",
-        "FC-Q30",
-        "FC-Q31",
         "FC-Q32",
-        "FC-Q33",
-        "FC-Q34",
-        "FC-Q35",
-        "FC-Q38",
+        "FC-Q37",
+        "FC-Q39",
         "FC-Q54"
       ]
     },
@@ -88,15 +70,16 @@
       "end": "2027-02-15",
       "outcome": "Workbooks, memos and slides go back out to Excel, Word and PowerPoint, a team serves its workspace locally, and agents connect through MCP.",
       "quests": [
-        "FC-Q40",
-        "FC-Q41",
-        "FC-Q42",
-        "FC-Q43",
-        "FC-Q49",
         "FC-Q10",
+        "FC-Q40",
+        "FC-Q42",
+        "FC-Q49",
         "FC-Q55",
         "FC-Q56",
-        "FC-Q57"
+        "FC-Q63",
+        "FC-Q65",
+        "FC-Q66",
+        "FC-Q70"
       ]
     },
     {
@@ -106,19 +89,67 @@
       "end": "2027-03-01",
       "outcome": "A small team runs Folio Commons on its own machine and does the whole edit, review, undo, import and save loop in a browser, keyboard included.",
       "quests": [
+        "FC-Q11",
+        "FC-Q12",
         "FC-Q44",
-        "FC-Q45",
         "FC-Q46",
         "FC-Q47",
-        "FC-Q58",
-        "FC-Q48",
-        "FC-Q12",
         "FC-Q59",
-        "FC-Q60"
+        "FC-Q61",
+        "FC-Q62",
+        "FC-Q64",
+        "FC-Q68",
+        "FC-Q69"
       ]
     }
   ],
   "tandunaPublication": {
+    "publicationId": "tpub_58ae760133b91828d4103a40cda11a07",
+    "proposalId": "prp_515a83a93bbe573cec10c1626502d935",
+    "taskIds": {
+      "FC-Q05": "tsk_d6e872253fddb9d18cec54ac99e41083",
+      "FC-Q20": "tsk_992dafc58e3b5a3dbbb73dec4a935b94",
+      "FC-Q22": "tsk_22c4b8b5ae183628d62992b76886cd52",
+      "FC-Q23": "tsk_899f4d689b6748bb562fa83b636aee1d",
+      "FC-Q06": "tsk_457fe6556cc6403527f21ddf88dd2448",
+      "FC-Q14": "tsk_21fd321afadecabdd91dcac07d16f98e",
+      "FC-Q16": "tsk_5cf531cee9a538edfce7c75c6e20fe9b",
+      "FC-Q21": "tsk_20b1546277b4d6d96a28f9ba376985c4",
+      "FC-Q51": "tsk_50f9f9094c44991a8ff0f246282f95bc",
+      "FC-Q67": "tsk_a6567d0448c92b0578ddbf9b3752f6ce",
+      "FC-Q07": "tsk_9c2b92caab874a5661163a58db2bb09d",
+      "FC-Q25": "tsk_2d464ade4dad86d7e2abc4fccad5cdce",
+      "FC-Q26": "tsk_3e1e2b023250c2a5df05a1519db1d525",
+      "FC-Q27": "tsk_d6ff776160af09fa3312acce875df176",
+      "FC-Q08": "tsk_b00ce2057342af30eeaff5bd9a27a9d8",
+      "FC-Q32": "tsk_6dcfdc458e877c1775e7c4f66c544203",
+      "FC-Q37": "tsk_e6160ff266f391a6bc17f690c97bb4e4",
+      "FC-Q39": "tsk_3d11d88fb407709576d51fddaea7d577",
+      "FC-Q54": "tsk_e19b873a200d809f58feee7b2421ab0a",
+      "FC-Q10": "tsk_b23cd2b2037b28a36aeb845083eb53ab",
+      "FC-Q40": "tsk_a236af1158fc60b6123d8177d8be7a4e",
+      "FC-Q42": "tsk_073851f60aa6028a4311bd3bbda00cfc",
+      "FC-Q49": "tsk_e0f7001c7793065c788370172efe7a9a",
+      "FC-Q55": "tsk_e34afa997e2aac63c7a6d32271094c30",
+      "FC-Q56": "tsk_3fe9ab4a06a0cfa0ced09eaffd796471",
+      "FC-Q63": "tsk_6103ead26424987fb47f23d5877454fa",
+      "FC-Q65": "tsk_cac56b71ab7f6dc92494d5767629714c",
+      "FC-Q66": "tsk_19507a34d12050874ef7e0052cf28adc",
+      "FC-Q70": "tsk_447ea2e52fe2751310f5c5808d127b9d",
+      "FC-Q11": "tsk_b82e7f180170f5600674932dab0874c8",
+      "FC-Q12": "tsk_caecd749b7688155f2148f8a5e648a34",
+      "FC-Q44": "tsk_f964e7821529b1f0ebafc41f8bf3c57a",
+      "FC-Q46": "tsk_ec7a6eb472a6ebef854e18ca1a9fb07b",
+      "FC-Q47": "tsk_c7d30d56c28bcdb4bf3ae115654bf08b",
+      "FC-Q59": "tsk_1a2a6cc93f1bb7a2929058350f19e236",
+      "FC-Q61": "tsk_8c6f501e296ec818057ada133697e62e",
+      "FC-Q62": "tsk_00bfeb51a53fb60ff473eaa19c9bb201",
+      "FC-Q64": "tsk_eb758d46b2297a5b5136e0da9bfde27b",
+      "FC-Q68": "tsk_9593e677057c380686bd6e915de75fe1",
+      "FC-Q69": "tsk_6dddd8d3772cdd8dc1c1f66d16c0187d"
+    }
+  },
+  "supersededPublication": {
     "publicationId": "tpub_e7f5287221c3075a676398cd85109472",
     "proposalId": "prp_4a47d3cbcf5a3892e14196274346b800",
     "taskIds": {
@@ -177,6 +208,7 @@
       "FC-Q58": "tsk_a873699930e0e9d013f31f3373fde9ac",
       "FC-Q59": "tsk_faf0a4d53c42d7f5db28cda884b63c3f",
       "FC-Q60": "tsk_4a12f861ca046437d13bc8f959d8f49c"
-    }
+    },
+    "note": "Every quest of this plan was superseded on 2026-12-09 by a quest of the consolidated plan."
   }
 }
