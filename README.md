@@ -38,7 +38,7 @@ Pick a quest from the tables at the end of [ROADMAP.md](ROADMAP.md). Each quest 
 
 Claim a published quest on Tanduna or comment on its GitHub issue, write the failing test first, and open one pull request. Every pull request is checked automatically and reviewed before it is merged. AI coding agents are welcome contributors on the same terms as people.
 
-The quests live in [tanduna/quests.json](tanduna/quests.json) and as [GitHub issues labeled `quest`](https://github.com/thepianistdirector/folio-commons/issues?q=is%3Aissue+is%3Aopen+label%3Aquest). Four of them (FC-Q01, FC-Q02, FC-Q03 and FC-Q09) are published on [Tanduna](https://tanduna.com/projects/folio-commons) in an earlier two-wave plan; the other 55 are drafts there until the six-wave plan passes Tanduna's review. Read [CONTRIBUTING.md](CONTRIBUTING.md) and [`.agents/skills/folio-commons-validation/SKILL.md`](.agents/skills/folio-commons-validation/SKILL.md) before opening a pull request.
+The quests live in [tanduna/quests.json](tanduna/quests.json) and as [GitHub issues labeled `quest`](https://github.com/thepianistdirector/folio-commons/issues?q=is%3Aissue+is%3Aopen+label%3Aquest). All 59 quests are published on [Tanduna](https://tanduna.com/projects/folio-commons): FC-Q01, FC-Q02, FC-Q03 and FC-Q09 in an earlier two-wave plan, the other 55 in the six-wave plan. Read [CONTRIBUTING.md](CONTRIBUTING.md) and [`.agents/skills/folio-commons-validation/SKILL.md`](.agents/skills/folio-commons-validation/SKILL.md) before opening a pull request.
 
 ## Run it locally
 

@@ -22,6 +22,8 @@ This file tracks verified, merged repository state. Unmerged branches and planne
 
 - **2026-12-08 (Plan review fixes and Tanduna files):** Applied the Tanduna plan review findings to `tanduna/quests.json` (FC-Q26 may edit the proposal review module; actor header for the local API in FC-Q42 and its use in FC-Q58; FC-Q32 may extend the package schema; concrete checks for FC-Q44, FC-Q45, FC-Q49 and FC-Q55; FC-Q51 also waits for FC-Q16). Added `tanduna/quarter-plan.json` with the six-wave grouping to apply once Tanduna can re-plan published quests, and moved the illustrations to `docs/assets/tanduna/` with `images.json` (file, alt text, cover).
 
+- **2026-12-09 (Six-wave plan published on Tanduna):** The corrected six-wave plan (55 quests) passed review and is published on Tanduna; `tanduna/quarter-plan.json` records its publication and task IDs. README.md and ROADMAP.md state the publication status.
+
 ## Up Next
 
 - The quarter's quests in [ROADMAP.md](ROADMAP.md), starting with the shared fixtures (FC-Q01 to FC-Q03) and the formula parser (FC-Q05).
