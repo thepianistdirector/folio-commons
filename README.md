@@ -2,7 +2,7 @@
 
 ![Spreadsheet, report and slide connected by live links, with a person and an AI assistant reviewing a suggested change (illustration)](docs/assets/tanduna/cover.png)
 
-Folio Commons is a free, open-source workspace where a team's spreadsheet, written report and slides are connected. Change a number once and every sentence and chart that uses it updates, and anyone can click a figure to see where it came from. AI assistants can only suggest edits: a person sees exactly what each one would change and accepts or rejects it, one by one. It runs on your own computer or server and reads and writes Excel, Word and PowerPoint files. It is in early development: today it is a core library without a screen, and the roadmap says what arrives when.
+Folio Commons is a free, open-source workspace, in early development, that will connect a team's spreadsheet, written report and slides. When it is built, changing a number once will update every sentence and chart that uses it, and anyone will be able to click a figure to see where it came from. AI assistants will only be able to suggest edits: a person will see exactly what each one would change and accept or reject it, one by one. It will run on your own computer or server and read and write Excel, Word and PowerPoint files. Today it is a core library without a screen; the roadmap says what arrives when.
 
 ## What changes for you
 
@@ -34,11 +34,11 @@ The full plan, month by month for the next quarter, then quarter by quarter for 
 
 ## How you can help
 
-Pick a quest on this page. Each quest is one small, finished piece of work: it explains why it matters, gives step-by-step instructions, lists the files you may change, the command that proves it works and the checks a reviewer will apply. Quests marked beginner need TypeScript or careful JSON writing, not deep knowledge of office file formats.
+Pick a quest from the tables at the end of [ROADMAP.md](ROADMAP.md). Each quest is one small, finished piece of work: it explains why it matters, gives step-by-step instructions, lists the files you may change, the command that proves it works and the checks a reviewer will apply. Quests marked beginner need TypeScript or careful JSON writing, not deep knowledge of office file formats.
 
-Claim a quest here on Tanduna or comment on its GitHub issue, write the failing test first, and open one pull request. Every pull request is checked automatically and reviewed before it is merged. AI coding agents are welcome contributors on the same terms as people.
+Claim a published quest on Tanduna or comment on its GitHub issue, write the failing test first, and open one pull request. Every pull request is checked automatically and reviewed before it is merged. AI coding agents are welcome contributors on the same terms as people.
 
-The quests live in [tanduna/quests.json](tanduna/quests.json), on [Folio Commons on Tanduna](https://tanduna.com/projects/folio-commons) and as [GitHub issues labeled `quest`](https://github.com/thepianistdirector/folio-commons/issues?q=is%3Aissue+is%3Aopen+label%3Aquest). Read [CONTRIBUTING.md](CONTRIBUTING.md) and [`.agents/skills/folio-commons-validation/SKILL.md`](.agents/skills/folio-commons-validation/SKILL.md) before opening a pull request.
+The quests live in [tanduna/quests.json](tanduna/quests.json) and as [GitHub issues labeled `quest`](https://github.com/thepianistdirector/folio-commons/issues?q=is%3Aissue+is%3Aopen+label%3Aquest). Four of them (FC-Q01, FC-Q02, FC-Q03 and FC-Q09) are published on [Tanduna](https://tanduna.com/projects/folio-commons) in an earlier two-wave plan; the other 55 are drafts there until the six-wave plan passes Tanduna's review. Read [CONTRIBUTING.md](CONTRIBUTING.md) and [`.agents/skills/folio-commons-validation/SKILL.md`](.agents/skills/folio-commons-validation/SKILL.md) before opening a pull request.
 
 ## Run it locally
 
