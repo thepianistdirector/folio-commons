@@ -6,63 +6,45 @@
   "waves": [
     {
       "id": "W1",
-      "name": "Shared fixtures and package schema",
+      "name": "Wave 1 · Dec 8–21: Formulas calculate",
       "window": "2026-12-08/2026-12-21",
-      "outcome": "Everyone builds against the same agreed examples of formulas, edit conflicts and saved packages."
+      "outcome": "Everyone builds against the same agreed examples, and a sheet's formulas calculate, recalculate after an edit and explain their errors."
     },
     {
       "id": "W2",
-      "name": "Office compatibility matrix",
-      "window": "2026-12-15/2026-12-28",
-      "outcome": "Anyone can see which Excel, Word and PowerPoint features Folio Commons will support, partly support or refuse, and why."
+      "name": "Wave 2 · Dec 22–Jan 4: Memos and slides follow the numbers",
+      "window": "2026-12-22/2027-01-04",
+      "outcome": "Change one cell and every linked sentence and chart updates, with each number traceable to its source in plain words."
     },
     {
       "id": "W3",
-      "name": "Formulas calculate",
-      "window": "2026-12-15/2026-12-28",
-      "outcome": "A workbook's formulas compute real values, and a broken formula shows a clear typed error instead of a wrong number."
+      "name": "Wave 3 · Jan 5–18: Agents propose, people decide",
+      "window": "2027-01-05/2027-01-18",
+      "outcome": "An agent's edits arrive as a proposal a person can preview, read in plain words and accept or reject item by item, within the limits the team set."
     },
     {
       "id": "W4",
-      "name": "Memos and slides follow the numbers",
-      "window": "2026-12-29/2027-01-11",
-      "outcome": "Changing one number updates every sentence and chart that uses it, and anyone can see where a number came from."
+      "name": "Wave 4 · Jan 19–Feb 1: Undo and save are safe",
+      "window": "2027-01-19/2027-02-01",
+      "outcome": "Undo never erases a teammate's work, a workspace saves to one open file that reopens exactly, and Excel formulas and Word memos come in."
     },
     {
       "id": "W5",
-      "name": "Agents propose, people decide",
-      "window": "2027-01-12/2027-01-25",
-      "outcome": "An AI agent can suggest edits that a person previews and accepts or rejects one by one, and nothing changes until they do."
+      "name": "Wave 5 · Feb 2–15: Office files and agents plug in",
+      "window": "2027-02-02/2027-02-15",
+      "outcome": "Workbooks, memos and slides go back out to Excel, Word and PowerPoint, a team serves its workspace locally, and agents connect through MCP."
     },
     {
       "id": "W6",
-      "name": "Undo never erases a teammate's work",
-      "window": "2027-01-26/2027-02-08",
-      "outcome": "Each person can undo their own changes without wiping out what others did, and real conflicts are shown instead of hidden."
-    },
-    {
-      "id": "W7",
-      "name": "Save and reopen a workspace",
-      "window": "2027-02-09/2027-02-15",
-      "outcome": "A workspace saves to one open file and reopens exactly as it was, on any machine."
-    },
-    {
-      "id": "W8",
-      "name": "Excel files come in and go out",
+      "name": "Wave 6 · Feb 16–Mar 1: Open it in the browser",
       "window": "2027-02-16/2027-03-01",
-      "outcome": "A real .xlsx workbook imports with its values and formulas, lists anything unsupported before conversion, and exports back."
-    },
-    {
-      "id": "W9",
-      "name": "Open it in the browser",
-      "window": "2027-03-02/2027-03-15",
-      "outcome": "A small team can run Folio Commons on their own machine and do the whole edit, review and save loop in a browser."
+      "outcome": "A small team runs Folio Commons on its own machine and does the whole edit, review, undo, import and save loop in a browser, keyboard included."
     },
     {
       "id": "LATER",
       "name": "Later quarters",
-      "window": "2027-03-16/2027-12-31",
-      "outcome": "Real-time multi-user rooms, the MCP agent server and accessibility verification, planned for Q2 and Q3."
+      "window": "2027-03-02/2027-11-30",
+      "outcome": "Real-time multi-user rooms on a self-hosted server, planned for Q2."
     }
   ],
   "quests": [
@@ -70,7 +52,7 @@
       "id": "FC-Q01",
       "title": "Author canonical formula and error-case compatibility fixtures",
       "wave": "W1",
-      "milestone": "Q1 / M1",
+      "milestone": "Q1 / W1",
       "size": "S",
       "readiness": "ready",
       "difficulty": "beginner",
@@ -102,7 +84,7 @@
       "id": "FC-Q02",
       "title": "Author concurrent human-and-agent conflict resolution fixtures",
       "wave": "W1",
-      "milestone": "Q1 / M1",
+      "milestone": "Q1 / W1",
       "size": "S",
       "readiness": "ready",
       "difficulty": "beginner",
@@ -136,7 +118,7 @@
       "id": "FC-Q03",
       "title": "Define JSON Schema for the .folio.json open package format",
       "wave": "W1",
-      "milestone": "Q1 / M1",
+      "milestone": "Q1 / W1",
       "size": "S",
       "readiness": "ready",
       "difficulty": "beginner",
@@ -167,8 +149,8 @@
     {
       "id": "FC-Q09",
       "title": "Create the Office (.xlsx, .docx, .pptx) compatibility matrix and minimal sample fixtures",
-      "wave": "W2",
-      "milestone": "Q1 / M4",
+      "wave": "W1",
+      "milestone": "Q1 / W1",
       "size": "S",
       "readiness": "blocked_on_dependencies",
       "difficulty": "beginner",
@@ -202,8 +184,8 @@
     {
       "id": "FC-Q05",
       "title": "Turn formula text into a syntax tree the engine can evaluate",
-      "wave": "W3",
-      "milestone": "Q1 / M2",
+      "wave": "W1",
+      "milestone": "Q1 / W1",
       "size": "M",
       "readiness": "ready",
       "difficulty": "intermediate",
@@ -211,7 +193,7 @@
         "quest",
         "enhancement"
       ],
-      "objective": "Folio Commons needs to read a formula such as =SUM(B2:B4)*1.2 the same way every time before it can calculate anything. This quest builds the tokenizer and parser that turn formula text into a typed syntax tree, so every later engine feature works from one shared representation.",
+      "objective": "Your formulas are read the same way every time, so the numbers you see never depend on how a formula happened to be typed. Folio Commons needs to read a formula such as =SUM(B2:B4)*1.2 the same way every time before it can calculate anything. This quest builds the tokenizer and parser that turn formula text into a typed syntax tree, so every later engine feature works from one shared representation.",
       "instructions": [
         "Create packages/core/src/formula/tokenizer.ts: numbers, strings, booleans, cell and range references (reuse the reference rules of parseFormulaReferences in provenance.ts), operators + - * / ^ & = <> < > <= >=, parentheses, commas and function names.",
         "Create packages/core/src/formula/parser.ts: a precedence-climbing parser producing the node types in packages/core/src/formula/ast.ts (number, string, boolean, reference, range, unary, binary, call).",
@@ -238,8 +220,8 @@
     {
       "id": "FC-Q13",
       "title": "Evaluate arithmetic and comparisons with clear typed errors",
-      "wave": "W3",
-      "milestone": "Q1 / M2",
+      "wave": "W1",
+      "milestone": "Q1 / W1",
       "size": "S",
       "readiness": "blocked_on_dependencies",
       "difficulty": "beginner",
@@ -273,8 +255,8 @@
     {
       "id": "FC-Q14",
       "title": "Add SUM, AVERAGE, MIN, MAX and COUNT over ranges",
-      "wave": "W3",
-      "milestone": "Q1 / M2",
+      "wave": "W1",
+      "milestone": "Q1 / W1",
       "size": "S",
       "readiness": "blocked_on_dependencies",
       "difficulty": "beginner",
@@ -283,7 +265,7 @@
         "enhancement",
         "good first issue"
       ],
-      "objective": "Most recurring reports are built from a handful of aggregate functions. This quest adds a function registry with the five functions the first release needs, and makes any other function name return #UNSUPPORTED! so users never see an invented result.",
+      "objective": "You can total, average and count a column of numbers, and a function Folio Commons does not know yet says so instead of guessing. Most recurring reports are built from a handful of aggregate functions. This quest adds a function registry with the five functions the first release needs, and makes any other function name return #UNSUPPORTED! so users never see an invented result.",
       "instructions": [
         "Create packages/core/src/engine/functions.ts with a registry mapping upper-case names to implementations that receive evaluated arguments, ranges expanded to value lists.",
         "Implement SUM, AVERAGE (alias AVG), MIN, MAX and COUNT with spreadsheet rules: text and empty cells in ranges are skipped, errors propagate, AVERAGE of no numbers is #DIV/0!.",
@@ -309,8 +291,8 @@
     {
       "id": "FC-Q15",
       "title": "Build the workbook dependency graph and detect circular formulas",
-      "wave": "W3",
-      "milestone": "Q1 / M2",
+      "wave": "W1",
+      "milestone": "Q1 / W1",
       "size": "S",
       "readiness": "blocked_on_dependencies",
       "difficulty": "intermediate",
@@ -318,7 +300,7 @@
         "quest",
         "enhancement"
       ],
-      "objective": "To recalculate correctly, Folio Commons has to know which cells feed which, and must stop on loops instead of hanging. This quest builds the dependency graph for a whole document and marks every cell in a loop with #CYCLE!.",
+      "objective": "A formula that refers back to itself shows a clear circular-reference error instead of freezing your workspace. To recalculate correctly, Folio Commons has to know which cells feed which, and must stop on loops instead of hanging. This quest builds the dependency graph for a whole document and marks every cell in a loop with #CYCLE!.",
       "instructions": [
         "Create packages/core/src/engine/graph.ts with buildDependencyGraph(doc) returning, for every formula cell, the cells it reads (ranges expanded within the sheet's existing cells) and the reverse edges.",
         "Find strongly connected components iteratively (no recursion) and return every cycle.",
@@ -342,8 +324,8 @@
     {
       "id": "FC-Q16",
       "title": "Recalculate only the cells affected by an edit",
-      "wave": "W3",
-      "milestone": "Q1 / M2",
+      "wave": "W1",
+      "milestone": "Q1 / W1",
       "size": "M",
       "readiness": "blocked_on_dependencies",
       "difficulty": "intermediate",
@@ -379,8 +361,8 @@
     {
       "id": "FC-Q17",
       "title": "Check the engine against the shared formula fixtures",
-      "wave": "W3",
-      "milestone": "Q1 / M2",
+      "wave": "W1",
+      "milestone": "Q1 / W1",
       "size": "S",
       "readiness": "blocked_on_dependencies",
       "difficulty": "beginner",
@@ -389,7 +371,7 @@
         "testing",
         "good first issue"
       ],
-      "objective": "The shared formula fixtures describe what users should see for each case. This quest runs every fixture through the real engine, so any contributor change that breaks an agreed result fails CI.",
+      "objective": "You can rely on the formula engine because it is checked against the same published examples everyone else uses. The shared formula fixtures describe what users should see for each case. This quest runs every fixture through the real engine, so any contributor change that breaks an agreed result fails CI.",
       "instructions": [
         "Write packages/core/tests/formula-fixtures.test.ts that loads every JSON file under fixtures/formulas/, builds the document, applies the edit with applyCellEdit and compares values and error codes.",
         "Generate one test per fixture file so a failure names the fixture.",
@@ -411,10 +393,76 @@
       ]
     },
     {
+      "id": "FC-Q19",
+      "title": "Format linked numbers the way readers expect",
+      "wave": "W1",
+      "milestone": "Q1 / W1",
+      "size": "S",
+      "readiness": "ready",
+      "difficulty": "beginner",
+      "labels": [
+        "quest",
+        "enhancement",
+        "good first issue"
+      ],
+      "objective": "A memo should say 12.5% or $1,204.00, not 0.125 or 1204. This quest adds number formats for linked values, so sentences and slides read like a finished report.",
+      "instructions": [
+        "Create packages/core/src/views/format.ts with formatValue(value, format) supporting 0, 0.0, #,##0, #,##0.00, 0%, 0.0%, $#,##0 and $#,##0.00.",
+        "Errors format as their code; unknown format strings fall back to the plain value and are reported.",
+        "Write packages/core/tests/views-format.test.ts first with at least 15 cases including negatives and rounding."
+      ],
+      "acceptance_criteria": [
+        "Each supported format renders the expected text for at least 15 cases, including negatives and half-way rounding.",
+        "An error value renders as its code, and an unknown format returns the plain value with a warning flag.",
+        "packages/core/tests/views-format.test.ts passes."
+      ],
+      "scope_paths": [
+        "packages/core/src/views/format.ts",
+        "packages/core/tests/views-format.test.ts"
+      ],
+      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/views-format.test.ts && npm test",
+      "expected_deliverable": "Number formatting for linked values with tests.",
+      "depends_on": []
+    },
+    {
+      "id": "FC-Q04",
+      "title": "Trace whole-column references, named ranges and ordered chains",
+      "wave": "W1",
+      "milestone": "Q1 / W1",
+      "size": "S",
+      "readiness": "ready",
+      "difficulty": "intermediate",
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "objective": "Formulas that use whole columns like B:B or names like Revenue still trace back to their sources, so you can follow any number's history. Real workbooks use references like B:B and names like Revenue, and people want to read a number's history in order. This quest extends provenance tracing to those references and returns each chain from the claim down to its sources.",
+      "instructions": [
+        "Extend parseFormulaReferences in packages/core/src/provenance.ts to whole-column and whole-row references (B:B, 2:2, Sheet2!B:D) without expanding them.",
+        "Add a document-level names table to packages/core/src/types.ts and resolve names in traceForward and traceBackward; an undefined name is reported in unresolvedReferences.",
+        "Return from traceBackward the ordered hops from the target to each root cell.",
+        "Write packages/core/tests/provenance-extended.test.ts first and update docs/spec/memo-sheet-slide-model.md."
+      ],
+      "acceptance_criteria": [
+        "Whole-column and whole-row references are parsed and traced in both directions without expanding them.",
+        "=SUM(Revenue) resolves through the names table, and an undefined name appears in unresolvedReferences.",
+        "traceBackward returns the ordered chain target, formula cells, root for a two-level example, and the existing provenance tests still pass."
+      ],
+      "scope_paths": [
+        "packages/core/src/provenance.ts",
+        "packages/core/src/types.ts",
+        "packages/core/tests/provenance-extended.test.ts",
+        "docs/spec/memo-sheet-slide-model.md"
+      ],
+      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/provenance-extended.test.ts && npm test",
+      "expected_deliverable": "Extended provenance tracing with tests and spec update.",
+      "depends_on": []
+    },
+    {
       "id": "FC-Q18",
       "title": "Recalculate dependent formulas when a person edits a cell",
-      "wave": "W3",
-      "milestone": "Q1 / M2",
+      "wave": "W2",
+      "milestone": "Q1 / W2",
       "size": "S",
       "readiness": "blocked_on_dependencies",
       "difficulty": "beginner",
@@ -444,42 +492,10 @@
       ]
     },
     {
-      "id": "FC-Q19",
-      "title": "Format linked numbers the way readers expect",
-      "wave": "W4",
-      "milestone": "Q1 / M2",
-      "size": "S",
-      "readiness": "ready",
-      "difficulty": "beginner",
-      "labels": [
-        "quest",
-        "enhancement",
-        "good first issue"
-      ],
-      "objective": "A memo should say 12.5% or $1,204.00, not 0.125 or 1204. This quest adds number formats for linked values, so sentences and slides read like a finished report.",
-      "instructions": [
-        "Create packages/core/src/views/format.ts with formatValue(value, format) supporting 0, 0.0, #,##0, #,##0.00, 0%, 0.0%, $#,##0 and $#,##0.00.",
-        "Errors format as their code; unknown format strings fall back to the plain value and are reported.",
-        "Write packages/core/tests/views-format.test.ts first with at least 15 cases including negatives and rounding."
-      ],
-      "acceptance_criteria": [
-        "Each supported format renders the expected text for at least 15 cases, including negatives and half-way rounding.",
-        "An error value renders as its code, and an unknown format returns the plain value with a warning flag.",
-        "packages/core/tests/views-format.test.ts passes."
-      ],
-      "scope_paths": [
-        "packages/core/src/views/format.ts",
-        "packages/core/tests/views-format.test.ts"
-      ],
-      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/views-format.test.ts && npm test",
-      "expected_deliverable": "Number formatting for linked values with tests.",
-      "depends_on": []
-    },
-    {
       "id": "FC-Q20",
       "title": "Render a memo with its live numbers",
-      "wave": "W4",
-      "milestone": "Q1 / M2",
+      "wave": "W2",
+      "milestone": "Q1 / W2",
       "size": "S",
       "readiness": "blocked_on_dependencies",
       "difficulty": "beginner",
@@ -511,8 +527,8 @@
     {
       "id": "FC-Q06",
       "title": "Project slide charts from live sheet data",
-      "wave": "W4",
-      "milestone": "Q1 / M2",
+      "wave": "W2",
+      "milestone": "Q1 / W2",
       "size": "S",
       "readiness": "blocked_on_dependencies",
       "difficulty": "intermediate",
@@ -546,8 +562,8 @@
     {
       "id": "FC-Q21",
       "title": "Show what changed after an edit, across memos and slides",
-      "wave": "W4",
-      "milestone": "Q1 / M2",
+      "wave": "W2",
+      "milestone": "Q1 / W2",
       "size": "S",
       "readiness": "blocked_on_dependencies",
       "difficulty": "intermediate",
@@ -579,44 +595,10 @@
       ]
     },
     {
-      "id": "FC-Q04",
-      "title": "Trace whole-column references, named ranges and ordered chains",
-      "wave": "W4",
-      "milestone": "Q1 / M2",
-      "size": "S",
-      "readiness": "ready",
-      "difficulty": "intermediate",
-      "labels": [
-        "quest",
-        "enhancement"
-      ],
-      "objective": "Real workbooks use references like B:B and names like Revenue, and people want to read a number's history in order. This quest extends provenance tracing to those references and returns each chain from the claim down to its sources.",
-      "instructions": [
-        "Extend parseFormulaReferences in packages/core/src/provenance.ts to whole-column and whole-row references (B:B, 2:2, Sheet2!B:D) without expanding them.",
-        "Add a document-level names table to packages/core/src/types.ts and resolve names in traceForward and traceBackward; an undefined name is reported in unresolvedReferences.",
-        "Return from traceBackward the ordered hops from the target to each root cell.",
-        "Write packages/core/tests/provenance-extended.test.ts first and update docs/spec/memo-sheet-slide-model.md."
-      ],
-      "acceptance_criteria": [
-        "Whole-column and whole-row references are parsed and traced in both directions without expanding them.",
-        "=SUM(Revenue) resolves through the names table, and an undefined name appears in unresolvedReferences.",
-        "traceBackward returns the ordered chain target, formula cells, root for a two-level example, and the existing provenance tests still pass."
-      ],
-      "scope_paths": [
-        "packages/core/src/provenance.ts",
-        "packages/core/src/types.ts",
-        "packages/core/tests/provenance-extended.test.ts",
-        "docs/spec/memo-sheet-slide-model.md"
-      ],
-      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/provenance-extended.test.ts && npm test",
-      "expected_deliverable": "Extended provenance tracing with tests and spec update.",
-      "depends_on": []
-    },
-    {
       "id": "FC-Q22",
       "title": "Explain where a number came from in plain words",
-      "wave": "W4",
-      "milestone": "Q1 / M2",
+      "wave": "W2",
+      "milestone": "Q1 / W2",
       "size": "S",
       "readiness": "blocked_on_dependencies",
       "difficulty": "beginner",
@@ -649,8 +631,8 @@
     {
       "id": "FC-Q23",
       "title": "Let edits change memo text without breaking linked numbers",
-      "wave": "W5",
-      "milestone": "Q1 / M3",
+      "wave": "W2",
+      "milestone": "Q1 / W2",
       "size": "S",
       "readiness": "ready",
       "difficulty": "intermediate",
@@ -684,8 +666,8 @@
     {
       "id": "FC-Q24",
       "title": "Reject malformed agent edits before anyone has to review them",
-      "wave": "W5",
-      "milestone": "Q1 / M3",
+      "wave": "W2",
+      "milestone": "Q1 / W2",
       "size": "S",
       "readiness": "blocked_on_dependencies",
       "difficulty": "beginner",
@@ -719,10 +701,117 @@
       ]
     },
     {
+      "id": "FC-Q36",
+      "title": "Read and write the zip container inside Office files",
+      "wave": "W2",
+      "milestone": "Q1 / W2",
+      "size": "S",
+      "readiness": "ready",
+      "difficulty": "intermediate",
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "objective": "Folio Commons can safely open and write the Excel, Word and PowerPoint files your team already has. Every .xlsx, .docx and .pptx file is a zip archive of XML parts. This quest adds a small dependency-free reader and writer for that container, so the Office bridge has no third-party runtime code.",
+      "instructions": [
+        "Create packages/office-bridge/src/zip.ts using node:zlib (inflateRaw and deflateRaw) to list, read and write stored and deflated entries, with CRC-32 checks.",
+        "Reject archives with entries larger than 50 MB or more than 10,000 entries.",
+        "Write packages/office-bridge/tests/zip.test.ts first, round-tripping an archive and reading one of the binary fixtures in fixtures/office/ when present."
+      ],
+      "acceptance_criteria": [
+        "An archive written by the writer is read back with identical entry names and bytes.",
+        "A corrupted entry fails its CRC check with a typed error, and oversized archives are refused.",
+        "No new dependencies are added to package.json."
+      ],
+      "scope_paths": [
+        "packages/office-bridge/src/zip.ts",
+        "packages/office-bridge/tests/zip.test.ts"
+      ],
+      "test_command": "npm ci && npm run typecheck && npx vitest run packages/office-bridge/tests/zip.test.ts && npm test",
+      "expected_deliverable": "Dependency-free zip reader and writer with tests.",
+      "depends_on": []
+    },
+    {
+      "id": "FC-Q50",
+      "title": "Add IF, AND, OR, ROUND, IFERROR and basic text functions",
+      "wave": "W2",
+      "milestone": "Q1 / W2",
+      "size": "S",
+      "readiness": "blocked_on_dependencies",
+      "difficulty": "beginner",
+      "labels": [
+        "quest",
+        "enhancement",
+        "good first issue"
+      ],
+      "objective": "You can write the everyday logic a report needs, such as showing 'n/a' when a division fails or rounding a growth rate, and get the same answer Excel gives. This quest adds the most used logical, rounding and text functions to the engine's function registry.",
+      "instructions": [
+        "Extend packages/core/src/engine/functions.ts (from FC-Q14) with IF, AND, OR, NOT, IFERROR, ROUND, ABS, CONCAT, LEN, UPPER and LOWER.",
+        "Make IF and IFERROR lazy in packages/core/src/engine/evaluate.ts: only the branch that is chosen is evaluated, so =IF(B1=0,0,A1/B1) never reports #DIV/0!.",
+        "Use spreadsheet coercion rules (TRUE is 1 in arithmetic, text compared case-insensitively) and propagate errors from evaluated arguments.",
+        "Write packages/core/tests/engine-functions-logic.test.ts first with a table of at least 25 cases, including the IF branch that would divide by zero."
+      ],
+      "acceptance_criteria": [
+        "=IF(B1=0,0,A1/B1) with B1 empty returns 0 and never #DIV/0!.",
+        "=IFERROR(1/0,\"n/a\") returns \"n/a\"; =ROUND(2.345,2) returns 2.35 and =ROUND(-2.5,0) returns -3.",
+        "A wrong argument count returns #VALUE! instead of throwing.",
+        "packages/core/tests/engine-functions-logic.test.ts passes with at least 25 cases."
+      ],
+      "scope_paths": [
+        "packages/core/src/engine/functions.ts",
+        "packages/core/src/engine/evaluate.ts",
+        "packages/core/tests/engine-functions-logic.test.ts"
+      ],
+      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/engine-functions-logic.test.ts && npm test",
+      "expected_deliverable": "Logical, rounding and text functions with lazy IF and a table-driven test.",
+      "depends_on": [
+        "FC-Q14"
+      ]
+    },
+    {
+      "id": "FC-Q51",
+      "title": "Keep formulas and memo links pointing at the right cells when rows or columns move",
+      "wave": "W2",
+      "milestone": "Q1 / W2",
+      "size": "M",
+      "readiness": "blocked_on_dependencies",
+      "difficulty": "intermediate",
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "objective": "When you insert a row above your totals, every formula, memo number and chart keeps pointing at the same data, and a deleted cell shows #REF! instead of a wrong value. This quest adds row and column insert and delete operations that rewrite references across the sheet, the memo and the slide.",
+      "instructions": [
+        "Add packages/core/src/formula/print.ts that turns a syntax tree from FC-Q05 back into formula text, so rewritten formulas stay readable.",
+        "Add packages/core/src/engine/structure.ts with insertRows, deleteRows, insertColumns and deleteColumns that shift cell contents and rewrite every reference in formulas, memo segment refs and slide series refs.",
+        "References into deleted cells become #REF!; ranges shrink or grow the way spreadsheets do (=SUM(B2:B10) becomes =SUM(B2:B11) after a row is inserted at row 5).",
+        "Export the operations from packages/core/src/index.ts.",
+        "Write packages/core/tests/structure-edits.test.ts first with insert and delete cases inside, before and after ranges, and across sheets."
+      ],
+      "acceptance_criteria": [
+        "Inserting a row inside a summed range grows the range and the total still matches the visible cells.",
+        "Deleting the only row a memo number points at turns that number into #REF! with its old reference kept for the reader.",
+        "Slide chart series follow inserted columns and shrink when a column inside them is deleted.",
+        "Printing and re-parsing every rewritten formula gives the same syntax tree; packages/core/tests/structure-edits.test.ts passes."
+      ],
+      "scope_paths": [
+        "packages/core/src/formula/print.ts",
+        "packages/core/src/engine/structure.ts",
+        "packages/core/src/index.ts",
+        "packages/core/tests/structure-edits.test.ts"
+      ],
+      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/structure-edits.test.ts && npm test",
+      "expected_deliverable": "Row and column insert/delete operations that keep every reference correct.",
+      "depends_on": [
+        "FC-Q15",
+        "FC-Q16"
+      ]
+    },
+    {
       "id": "FC-Q25",
       "title": "Preview what an agent's proposal would change before accepting it",
-      "wave": "W5",
-      "milestone": "Q1 / M3",
+      "wave": "W3",
+      "milestone": "Q1 / W3",
       "size": "M",
       "readiness": "blocked_on_dependencies",
       "difficulty": "intermediate",
@@ -755,8 +844,8 @@
     {
       "id": "FC-Q07",
       "title": "Accept or reject each agent edit on its own",
-      "wave": "W5",
-      "milestone": "Q1 / M3",
+      "wave": "W3",
+      "milestone": "Q1 / W3",
       "size": "S",
       "readiness": "blocked_on_dependencies",
       "difficulty": "intermediate",
@@ -792,8 +881,8 @@
     {
       "id": "FC-Q26",
       "title": "Detect stale agent proposals and bring them up to date",
-      "wave": "W5",
-      "milestone": "Q1 / M3",
+      "wave": "W3",
+      "milestone": "Q1 / W3",
       "size": "S",
       "readiness": "blocked_on_dependencies",
       "difficulty": "intermediate",
@@ -806,6 +895,7 @@
         "Create packages/core/src/proposals/rebase.ts with rebaseProposal(doc, proposalId) that compares each pending item's targets with cells and segments changed since its baseRevision.",
         "Items whose targets did not change move to the current revision; items whose targets changed become status conflicted with the competing values.",
         "Record, in applyHumanOperation (packages/core/src/proposals.ts), which targets each revision changed, so the comparison is exact even when a value is changed and then restored.",
+        "Make reviewProposalItem (packages/core/src/proposals/review.ts) refuse to accept an item whose status is conflicted, with a clear error, until it is rebased or resolved.",
         "Write packages/core/tests/proposal-rebase.test.ts first."
       ],
       "acceptance_criteria": [
@@ -816,6 +906,7 @@
       "scope_paths": [
         "packages/core/src/proposals/rebase.ts",
         "packages/core/src/proposals.ts",
+        "packages/core/src/proposals/review.ts",
         "packages/core/src/types.ts",
         "packages/core/tests/proposal-rebase.test.ts"
       ],
@@ -828,8 +919,8 @@
     {
       "id": "FC-Q27",
       "title": "Limit what each agent is allowed to propose",
-      "wave": "W5",
-      "milestone": "Q1 / M3",
+      "wave": "W3",
+      "milestone": "Q1 / W3",
       "size": "S",
       "readiness": "blocked_on_dependencies",
       "difficulty": "intermediate",
@@ -865,8 +956,8 @@
     {
       "id": "FC-Q28",
       "title": "Keep a permanent record of every review decision",
-      "wave": "W5",
-      "milestone": "Q1 / M3",
+      "wave": "W3",
+      "milestone": "Q1 / W3",
       "size": "S",
       "readiness": "blocked_on_dependencies",
       "difficulty": "beginner",
@@ -901,8 +992,8 @@
     {
       "id": "FC-Q29",
       "title": "Record every change with a way to reverse it",
-      "wave": "W6",
-      "milestone": "Q1 / M3",
+      "wave": "W3",
+      "milestone": "Q1 / W3",
       "size": "S",
       "readiness": "blocked_on_dependencies",
       "difficulty": "intermediate",
@@ -910,7 +1001,7 @@
         "quest",
         "enhancement"
       ],
-      "objective": "Undo is only safe if every change knows exactly how to reverse itself. This quest records each applied operation with its actor, revision and inverse operation.",
+      "objective": "Every change you or an agent make can be reversed exactly, which is what makes undo safe in a shared report. Undo is only safe if every change knows exactly how to reverse itself. This quest records each applied operation with its actor, revision and inverse operation.",
       "instructions": [
         "Create packages/core/src/history/log.ts with an append-only operation log on the document and inverseOf(doc, op) for set_cell, update_slide_presentation and update_memo_text.",
         "Append an entry from applyHumanOperation and from accepted proposal items.",
@@ -935,280 +1026,10 @@
       ]
     },
     {
-      "id": "FC-Q08",
-      "title": "Undo your own last change without touching anyone else's",
-      "wave": "W6",
-      "milestone": "Q1 / M3",
-      "size": "M",
-      "readiness": "blocked_on_dependencies",
-      "difficulty": "intermediate",
-      "labels": [
-        "quest",
-        "enhancement"
-      ],
-      "objective": "In a shared report, undo must mean undo my change, not the last change anyone made. This quest adds per-person undo that reverses only that person's most recent change and records the undo itself.",
-      "instructions": [
-        "Create packages/core/src/history/undo.ts with undoLast(doc, actor) that finds the actor's most recent undoable log entry and applies its inverse as a new revision.",
-        "Never change other actors' entries; record the undo in the operation log so it can be redone later.",
-        "Write packages/core/tests/history-undo.test.ts first, with two actors editing different cells and a memo."
-      ],
-      "acceptance_criteria": [
-        "Undo by actor A restores A's last change while actor B's later edit on another cell stays.",
-        "Undoing twice reverses A's two most recent changes in order.",
-        "The undo appears in the operation log as a new entry, and packages/core/tests/history-undo.test.ts passes."
-      ],
-      "scope_paths": [
-        "packages/core/src/history/**",
-        "packages/core/tests/history-undo.test.ts"
-      ],
-      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/history-undo.test.ts && npm test",
-      "expected_deliverable": "Per-actor undo with tests.",
-      "depends_on": [
-        "FC-Q29"
-      ]
-    },
-    {
-      "id": "FC-Q30",
-      "title": "Show a conflict when undo would overwrite someone else's later edit",
-      "wave": "W6",
-      "milestone": "Q1 / M3",
-      "size": "S",
-      "readiness": "blocked_on_dependencies",
-      "difficulty": "intermediate",
-      "labels": [
-        "quest",
-        "enhancement"
-      ],
-      "objective": "If a teammate changed the same cell after you, undoing your edit must not silently erase theirs. This quest detects that case and returns a conflict the interface can show.",
-      "instructions": [
-        "In packages/core/src/history/conflicts.ts, check before an undo whether any later entry by another actor touched the same target.",
-        "Return a typed UndoConflict listing the other actor, revision and current value, and leave the document unchanged.",
-        "Write packages/core/tests/undo-conflicts.test.ts first."
-      ],
-      "acceptance_criteria": [
-        "Undoing an edit whose target was changed later by another actor returns an UndoConflict and changes nothing.",
-        "Undoing an edit whose target nobody else changed still succeeds.",
-        "packages/core/tests/undo-conflicts.test.ts passes."
-      ],
-      "scope_paths": [
-        "packages/core/src/history/conflicts.ts",
-        "packages/core/src/history/undo.ts",
-        "packages/core/tests/undo-conflicts.test.ts"
-      ],
-      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/undo-conflicts.test.ts && npm test",
-      "expected_deliverable": "Undo conflict detection with tests.",
-      "depends_on": [
-        "FC-Q08"
-      ]
-    },
-    {
-      "id": "FC-Q31",
-      "title": "Check proposals and undo against the shared conflict fixtures",
-      "wave": "W6",
-      "milestone": "Q1 / M3",
-      "size": "S",
-      "readiness": "blocked_on_dependencies",
-      "difficulty": "beginner",
-      "labels": [
-        "quest",
-        "testing",
-        "good first issue"
-      ],
-      "objective": "The shared conflict fixtures describe how collisions between people and agents must resolve. This quest runs each scenario through the real proposal and undo code, so regressions fail CI.",
-      "instructions": [
-        "Write packages/core/tests/conflict-fixtures.test.ts that loads every JSON file under fixtures/conflicts/, replays its operations and compares the outcome with expected.",
-        "Generate one test per fixture file.",
-        "If a fixture disagrees with the code, open an issue with both outcomes instead of changing the fixture here."
-      ],
-      "acceptance_criteria": [
-        "One test runs per fixture file in fixtures/conflicts/.",
-        "All scenarios pass, or each disagreement is listed in the PR with a linked issue.",
-        "Changing a fixture's expected outcome makes its test fail, shown in the PR."
-      ],
-      "scope_paths": [
-        "packages/core/tests/conflict-fixtures.test.ts"
-      ],
-      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/conflict-fixtures.test.ts && npm test",
-      "expected_deliverable": "Fixture-driven conflict test suite.",
-      "depends_on": [
-        "FC-Q02",
-        "FC-Q26",
-        "FC-Q30"
-      ]
-    },
-    {
-      "id": "FC-Q32",
-      "title": "Save a workspace as one readable .folio.json file",
-      "wave": "W7",
-      "milestone": "Q1 / M4",
-      "size": "S",
-      "readiness": "blocked_on_dependencies",
-      "difficulty": "beginner",
-      "labels": [
-        "quest",
-        "enhancement",
-        "good first issue"
-      ],
-      "objective": "A team's report should live in one open file they own, readable without Folio Commons. This quest writes a document to .folio.json with a stable layout, so the same workspace always saves to the same bytes.",
-      "instructions": [
-        "Create packages/core/src/package/serialize.ts with toFolioJson(doc) producing the package layout of schemas/folio-package.v1.schema.json with sorted keys and two-space indentation.",
-        "Include proposals, the operation log and the decision log.",
-        "Write packages/core/tests/package-serialize.test.ts first, checking that saving twice gives identical text."
-      ],
-      "acceptance_criteria": [
-        "Saving the same document twice gives byte-identical output.",
-        "The output passes node schemas/validate-package.mjs when written to a file.",
-        "packages/core/tests/package-serialize.test.ts passes."
-      ],
-      "scope_paths": [
-        "packages/core/src/package/serialize.ts",
-        "packages/core/tests/package-serialize.test.ts"
-      ],
-      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/package-serialize.test.ts && npm test",
-      "expected_deliverable": "Deterministic .folio.json serializer with tests.",
-      "depends_on": [
-        "FC-Q03",
-        "FC-Q28",
-        "FC-Q29"
-      ]
-    },
-    {
-      "id": "FC-Q33",
-      "title": "Open a .folio.json file with errors that name the broken field",
-      "wave": "W7",
-      "milestone": "Q1 / M4",
-      "size": "S",
-      "readiness": "blocked_on_dependencies",
-      "difficulty": "beginner",
-      "labels": [
-        "quest",
-        "enhancement"
-      ],
-      "objective": "When a file is damaged or hand-edited, users need to know exactly what is wrong. This quest loads a package, checks it and reports each problem with the path of the bad field.",
-      "instructions": [
-        "Create packages/core/src/package/load.ts with fromFolioJson(text) returning { doc } or { errors: [{ path, message }] }.",
-        "Check required fields, types and reference integrity (memo and slide cell_refs point to existing sheets).",
-        "Recalculate formulas on load and report cells whose stored value disagrees.",
-        "Write packages/core/tests/package-load.test.ts first using fixtures/packages/."
-      ],
-      "acceptance_criteria": [
-        "The valid sample in fixtures/packages/ loads without errors.",
-        "Each invalid sample returns at least one error whose path names the broken field.",
-        "Stored formula values that disagree with recalculation are reported."
-      ],
-      "scope_paths": [
-        "packages/core/src/package/load.ts",
-        "packages/core/tests/package-load.test.ts"
-      ],
-      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/package-load.test.ts && npm test",
-      "expected_deliverable": "Package loader with path-named errors and tests.",
-      "depends_on": [
-        "FC-Q32"
-      ]
-    },
-    {
-      "id": "FC-Q34",
-      "title": "Prove a saved workspace reopens exactly as it was",
-      "wave": "W7",
-      "milestone": "Q1 / M4",
-      "size": "S",
-      "readiness": "blocked_on_dependencies",
-      "difficulty": "beginner",
-      "labels": [
-        "quest",
-        "testing"
-      ],
-      "objective": "Users must be able to trust that save and reopen never loses or changes anything. This quest adds a round-trip test over every sample package and over a document built through edits, proposals and undo.",
-      "instructions": [
-        "Write packages/core/tests/package-roundtrip.test.ts: save, load and save again for each valid file in fixtures/packages/ and for a document built through edits, a reviewed proposal and an undo.",
-        "Compare documents structurally and saved text byte for byte."
-      ],
-      "acceptance_criteria": [
-        "Every valid sample and the built document round-trip with identical saved text.",
-        "Proposals, decisions and operation history survive the round trip.",
-        "packages/core/tests/package-roundtrip.test.ts passes."
-      ],
-      "scope_paths": [
-        "packages/core/tests/package-roundtrip.test.ts"
-      ],
-      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/package-roundtrip.test.ts && npm test",
-      "expected_deliverable": "Package round-trip test suite.",
-      "depends_on": [
-        "FC-Q33",
-        "FC-Q08"
-      ]
-    },
-    {
-      "id": "FC-Q35",
-      "title": "Refuse packages from a newer version with a clear message",
-      "wave": "W7",
-      "milestone": "Q1 / M4",
-      "size": "S",
-      "readiness": "blocked_on_dependencies",
-      "difficulty": "beginner",
-      "labels": [
-        "quest",
-        "enhancement",
-        "good first issue"
-      ],
-      "objective": "Files will outlive versions of the software. This quest makes the loader refuse a package written by a newer version with a clear message, and adds the migration table later versions will use to upgrade old files.",
-      "instructions": [
-        "Create packages/core/src/package/version.ts with checkVersion(text, migrations), where migrations maps a source version to a function returning the next version's package; the current version is 1.0.",
-        "A package newer than 1.0 (for example 1.1 or 2.0) returns an error naming both versions; a version with a registered migration is migrated step by step to 1.0 before validation.",
-        "Write packages/core/tests/package-version.test.ts first, registering a test-only migration from 0.9 to 1.0 that renames one field."
-      ],
-      "acceptance_criteria": [
-        "Packages with schemaVersion 1.1 and 2.0 are refused with a message naming their version and 1.0.",
-        "A 0.9 package with the test-only migration registered is migrated to 1.0 and loads, with the renamed field under its new name.",
-        "An older version with no registered migration is refused with a clear message."
-      ],
-      "scope_paths": [
-        "packages/core/src/package/version.ts",
-        "packages/core/src/package/load.ts",
-        "packages/core/tests/package-version.test.ts"
-      ],
-      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/package-version.test.ts && npm test",
-      "expected_deliverable": "Package version guard and migrations with tests.",
-      "depends_on": [
-        "FC-Q33"
-      ]
-    },
-    {
-      "id": "FC-Q36",
-      "title": "Read and write the zip container inside Office files",
-      "wave": "W8",
-      "milestone": "Q1 / M4",
-      "size": "S",
-      "readiness": "ready",
-      "difficulty": "intermediate",
-      "labels": [
-        "quest",
-        "enhancement"
-      ],
-      "objective": "Every .xlsx, .docx and .pptx file is a zip archive of XML parts. This quest adds a small dependency-free reader and writer for that container, so the Office bridge has no third-party runtime code.",
-      "instructions": [
-        "Create packages/office-bridge/src/zip.ts using node:zlib (inflateRaw and deflateRaw) to list, read and write stored and deflated entries, with CRC-32 checks.",
-        "Reject archives with entries larger than 50 MB or more than 10,000 entries.",
-        "Write packages/office-bridge/tests/zip.test.ts first, round-tripping an archive and reading one of the binary fixtures in fixtures/office/ when present."
-      ],
-      "acceptance_criteria": [
-        "An archive written by the writer is read back with identical entry names and bytes.",
-        "A corrupted entry fails its CRC check with a typed error, and oversized archives are refused.",
-        "No new dependencies are added to package.json."
-      ],
-      "scope_paths": [
-        "packages/office-bridge/src/zip.ts",
-        "packages/office-bridge/tests/zip.test.ts"
-      ],
-      "test_command": "npm ci && npm run typecheck && npx vitest run packages/office-bridge/tests/zip.test.ts && npm test",
-      "expected_deliverable": "Dependency-free zip reader and writer with tests.",
-      "depends_on": []
-    },
-    {
       "id": "FC-Q37",
       "title": "Import cell values and text from an .xlsx workbook",
-      "wave": "W8",
-      "milestone": "Q1 / M4",
+      "wave": "W3",
+      "milestone": "Q1 / W3",
       "size": "M",
       "readiness": "blocked_on_dependencies",
       "difficulty": "intermediate",
@@ -1217,7 +1038,7 @@
         "enhancement",
         "office-interop"
       ],
-      "objective": "Most teams start from an existing Excel workbook. This quest imports every sheet's cell values and shared text into a Folio document, so a real file becomes a live workspace.",
+      "objective": "You can start from the Excel workbook you already have instead of retyping it. Most teams start from an existing Excel workbook. This quest imports every sheet's cell values and shared text into a Folio document, so a real file becomes a live workspace.",
       "instructions": [
         "Create packages/office-bridge/src/xlsx-read.ts reading workbook.xml, sheet relationships, sharedStrings.xml and each worksheet's cells (numbers, shared and inline strings, booleans).",
         "Use a small streaming XML tokenizer in packages/office-bridge/src/xml.ts; no new dependencies.",
@@ -1241,45 +1062,10 @@
       ]
     },
     {
-      "id": "FC-Q38",
-      "title": "Import formulas from .xlsx and flag the ones Folio cannot run yet",
-      "wave": "W8",
-      "milestone": "Q1 / M4",
-      "size": "S",
-      "readiness": "blocked_on_dependencies",
-      "difficulty": "intermediate",
-      "labels": [
-        "quest",
-        "enhancement",
-        "office-interop"
-      ],
-      "objective": "A workbook's value comes from its formulas, not only its numbers. This quest imports formulas, keeps the cached value, and marks any formula the engine does not support so users see it instead of a wrong result.",
-      "instructions": [
-        "Extend xlsx-read.ts to read <f> formulas, including shared formulas, into formula cells.",
-        "Parse each formula with the core parser; cells whose functions are not in the registry keep their cached value and get a diagnostic with code XLSX_UNSUPPORTED_FUNCTION.",
-        "Write packages/office-bridge/tests/xlsx-formulas.test.ts first."
-      ],
-      "acceptance_criteria": [
-        "Supported formulas import as formula cells and recalculate to the cached values.",
-        "A cell using an unsupported function keeps its cached value and appears in the diagnostics with XLSX_UNSUPPORTED_FUNCTION.",
-        "Shared formulas expand to the right relative references."
-      ],
-      "scope_paths": [
-        "packages/office-bridge/src/xlsx-read.ts",
-        "packages/office-bridge/tests/xlsx-formulas.test.ts"
-      ],
-      "test_command": "npm ci && npm run typecheck && npx vitest run packages/office-bridge/tests/xlsx-formulas.test.ts && npm test",
-      "expected_deliverable": ".xlsx formula import with diagnostics and tests.",
-      "depends_on": [
-        "FC-Q37",
-        "FC-Q16"
-      ]
-    },
-    {
       "id": "FC-Q39",
       "title": "List unsupported Office features before converting a file",
-      "wave": "W8",
-      "milestone": "Q1 / M4",
+      "wave": "W3",
+      "milestone": "Q1 / W3",
       "size": "S",
       "readiness": "blocked_on_dependencies",
       "difficulty": "beginner",
@@ -1312,10 +1098,360 @@
       ]
     },
     {
-      "id": "FC-Q40",
-      "title": "Export a Folio workspace's sheets to .xlsx",
-      "wave": "W8",
-      "milestone": "Q1 / M4",
+      "id": "FC-Q52",
+      "title": "Give agents a typed, read-only snapshot of the workspace",
+      "wave": "W3",
+      "milestone": "Q1 / W3",
+      "size": "S",
+      "readiness": "blocked_on_dependencies",
+      "difficulty": "intermediate",
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "objective": "An agent helping you can see exactly the cells, sentences and slides it is allowed to see, with stable ids, instead of scraping a file. This quest builds the typed read model that the MCP server and other agent tools will serve.",
+      "instructions": [
+        "Create packages/core/src/agent/snapshot.ts with readWorkspace(doc, scope) returning the revision, sheets (address, value, formula), memo segments (text or bound cell ref with formatted value) and slides (series with refs), each with a stable id.",
+        "Filter the result with the agent scopes from FC-Q27: anything outside the scope is left out, and the snapshot says how many items were hidden.",
+        "Include for each bound number its plain-words explanation from FC-Q22.",
+        "Export readWorkspace from packages/core/src/index.ts.",
+        "Write packages/core/tests/agent-snapshot.test.ts first."
+      ],
+      "acceptance_criteria": [
+        "An agent scoped to the actuals sheet gets that sheet only, plus a hiddenCount for the rest.",
+        "Every item carries an id that stays the same across two snapshots of an unchanged workspace.",
+        "The snapshot is JSON-serialisable and matches a TypeScript type exported from the package.",
+        "packages/core/tests/agent-snapshot.test.ts passes."
+      ],
+      "scope_paths": [
+        "packages/core/src/agent/**",
+        "packages/core/src/index.ts",
+        "packages/core/tests/agent-snapshot.test.ts"
+      ],
+      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/agent-snapshot.test.ts && npm test",
+      "expected_deliverable": "Typed, scope-filtered workspace snapshot for agents.",
+      "depends_on": [
+        "FC-Q22",
+        "FC-Q27"
+      ]
+    },
+    {
+      "id": "FC-Q53",
+      "title": "Summarise each agent proposal in plain words",
+      "wave": "W3",
+      "milestone": "Q1 / W3",
+      "size": "S",
+      "readiness": "blocked_on_dependencies",
+      "difficulty": "beginner",
+      "labels": [
+        "quest",
+        "enhancement",
+        "good first issue"
+      ],
+      "objective": "Before you open the details, you can read in two or three lines what an agent wants to change, for example 'Revenue for March goes from 120 to 135; the memo's growth sentence and the board chart move with it.' This quest turns a proposal preview into a short, deterministic summary with no AI call.",
+      "instructions": [
+        "Create packages/core/src/proposal-summary.ts with summarizeProposal(preview) using the preview from FC-Q25.",
+        "Name cells by their sheet and header labels when present (Revenue, March) and fall back to the address (Actuals!C4).",
+        "Group effects: direct edits first, then memo sentences and slide charts that would change, with counts when there are more than five.",
+        "Write packages/core/tests/proposal-summary.test.ts first with fixed expected strings."
+      ],
+      "acceptance_criteria": [
+        "A one-cell proposal produces one line naming the cell, old value and new value with the cell's number format.",
+        "A proposal touching 12 cells produces at most five lines plus a count of the rest.",
+        "The same preview always produces the same text; packages/core/tests/proposal-summary.test.ts passes."
+      ],
+      "scope_paths": [
+        "packages/core/src/proposal-summary.ts",
+        "packages/core/src/index.ts",
+        "packages/core/tests/proposal-summary.test.ts"
+      ],
+      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/proposal-summary.test.ts && npm test",
+      "expected_deliverable": "Deterministic plain-words proposal summaries.",
+      "depends_on": [
+        "FC-Q25"
+      ]
+    },
+    {
+      "id": "FC-Q08",
+      "title": "Undo your own last change without touching anyone else's",
+      "wave": "W4",
+      "milestone": "Q1 / W4",
+      "size": "M",
+      "readiness": "blocked_on_dependencies",
+      "difficulty": "intermediate",
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "objective": "In a shared report, undo must mean undo my change, not the last change anyone made. This quest adds per-person undo that reverses only that person's most recent change and records the undo itself.",
+      "instructions": [
+        "Create packages/core/src/history/undo.ts with undoLast(doc, actor) that finds the actor's most recent undoable log entry and applies its inverse as a new revision.",
+        "Never change other actors' entries; record the undo in the operation log so it can be redone later.",
+        "Write packages/core/tests/history-undo.test.ts first, with two actors editing different cells and a memo."
+      ],
+      "acceptance_criteria": [
+        "Undo by actor A restores A's last change while actor B's later edit on another cell stays.",
+        "Undoing twice reverses A's two most recent changes in order.",
+        "The undo appears in the operation log as a new entry, and packages/core/tests/history-undo.test.ts passes."
+      ],
+      "scope_paths": [
+        "packages/core/src/history/**",
+        "packages/core/tests/history-undo.test.ts"
+      ],
+      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/history-undo.test.ts && npm test",
+      "expected_deliverable": "Per-actor undo with tests.",
+      "depends_on": [
+        "FC-Q29"
+      ]
+    },
+    {
+      "id": "FC-Q30",
+      "title": "Show a conflict when undo would overwrite someone else's later edit",
+      "wave": "W4",
+      "milestone": "Q1 / W4",
+      "size": "S",
+      "readiness": "blocked_on_dependencies",
+      "difficulty": "intermediate",
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "objective": "If a teammate changed the same cell after you, undoing your edit must not silently erase theirs. This quest detects that case and returns a conflict the interface can show.",
+      "instructions": [
+        "In packages/core/src/history/conflicts.ts, check before an undo whether any later entry by another actor touched the same target.",
+        "Return a typed UndoConflict listing the other actor, revision and current value, and leave the document unchanged.",
+        "Write packages/core/tests/undo-conflicts.test.ts first."
+      ],
+      "acceptance_criteria": [
+        "Undoing an edit whose target was changed later by another actor returns an UndoConflict and changes nothing.",
+        "Undoing an edit whose target nobody else changed still succeeds.",
+        "packages/core/tests/undo-conflicts.test.ts passes."
+      ],
+      "scope_paths": [
+        "packages/core/src/history/conflicts.ts",
+        "packages/core/src/history/undo.ts",
+        "packages/core/tests/undo-conflicts.test.ts"
+      ],
+      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/undo-conflicts.test.ts && npm test",
+      "expected_deliverable": "Undo conflict detection with tests.",
+      "depends_on": [
+        "FC-Q08"
+      ]
+    },
+    {
+      "id": "FC-Q31",
+      "title": "Check proposals and undo against the shared conflict fixtures",
+      "wave": "W4",
+      "milestone": "Q1 / W4",
+      "size": "S",
+      "readiness": "blocked_on_dependencies",
+      "difficulty": "beginner",
+      "labels": [
+        "quest",
+        "testing",
+        "good first issue"
+      ],
+      "objective": "When you, a teammate and an agent edit the same report, collisions always resolve the same documented way. The shared conflict fixtures describe how collisions between people and agents must resolve. This quest runs each scenario through the real proposal and undo code, so regressions fail CI.",
+      "instructions": [
+        "Write packages/core/tests/conflict-fixtures.test.ts that loads every JSON file under fixtures/conflicts/, replays its operations and compares the outcome with expected.",
+        "Generate one test per fixture file.",
+        "If a fixture disagrees with the code, open an issue with both outcomes instead of changing the fixture here."
+      ],
+      "acceptance_criteria": [
+        "One test runs per fixture file in fixtures/conflicts/.",
+        "All scenarios pass, or each disagreement is listed in the PR with a linked issue.",
+        "Changing a fixture's expected outcome makes its test fail, shown in the PR."
+      ],
+      "scope_paths": [
+        "packages/core/tests/conflict-fixtures.test.ts"
+      ],
+      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/conflict-fixtures.test.ts && npm test",
+      "expected_deliverable": "Fixture-driven conflict test suite.",
+      "depends_on": [
+        "FC-Q02",
+        "FC-Q26",
+        "FC-Q30"
+      ]
+    },
+    {
+      "id": "FC-Q32",
+      "title": "Save a workspace as one readable .folio.json file",
+      "wave": "W4",
+      "milestone": "Q1 / W4",
+      "size": "S",
+      "readiness": "blocked_on_dependencies",
+      "difficulty": "beginner",
+      "labels": [
+        "quest",
+        "enhancement",
+        "good first issue"
+      ],
+      "objective": "A team's report should live in one open file they own, readable without Folio Commons. This quest writes a document to .folio.json with a stable layout, so the same workspace always saves to the same bytes.",
+      "instructions": [
+        "Create packages/core/src/package/serialize.ts with toFolioJson(doc) producing the package layout of schemas/folio-package.v1.schema.json with sorted keys and two-space indentation.",
+        "Include proposals, the operation log and the decision log.",
+        "If schemas/folio-package.v1.schema.json (from FC-Q03) does not yet allow proposals, the operation log or the decision log, extend it in this PR as optional properties, without removing or renaming anything.",
+        "Write packages/core/tests/package-serialize.test.ts first, checking that saving twice gives identical text."
+      ],
+      "acceptance_criteria": [
+        "Saving the same document twice gives byte-identical output.",
+        "The output passes node schemas/validate-package.mjs when written to a file.",
+        "packages/core/tests/package-serialize.test.ts passes."
+      ],
+      "scope_paths": [
+        "packages/core/src/package/serialize.ts",
+        "packages/core/tests/package-serialize.test.ts",
+        "schemas/folio-package.v1.schema.json"
+      ],
+      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/package-serialize.test.ts && npm test",
+      "expected_deliverable": "Deterministic .folio.json serializer with tests.",
+      "depends_on": [
+        "FC-Q03",
+        "FC-Q28",
+        "FC-Q29"
+      ]
+    },
+    {
+      "id": "FC-Q33",
+      "title": "Open a .folio.json file with errors that name the broken field",
+      "wave": "W4",
+      "milestone": "Q1 / W4",
+      "size": "S",
+      "readiness": "blocked_on_dependencies",
+      "difficulty": "beginner",
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "objective": "When a file is damaged or hand-edited, users need to know exactly what is wrong. This quest loads a package, checks it and reports each problem with the path of the bad field.",
+      "instructions": [
+        "Create packages/core/src/package/load.ts with fromFolioJson(text) returning { doc } or { errors: [{ path, message }] }.",
+        "Check required fields, types and reference integrity (memo and slide cell_refs point to existing sheets).",
+        "Recalculate formulas on load and report cells whose stored value disagrees.",
+        "Write packages/core/tests/package-load.test.ts first using fixtures/packages/."
+      ],
+      "acceptance_criteria": [
+        "The valid sample in fixtures/packages/ loads without errors.",
+        "Each invalid sample returns at least one error whose path names the broken field.",
+        "Stored formula values that disagree with recalculation are reported."
+      ],
+      "scope_paths": [
+        "packages/core/src/package/load.ts",
+        "packages/core/tests/package-load.test.ts"
+      ],
+      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/package-load.test.ts && npm test",
+      "expected_deliverable": "Package loader with path-named errors and tests.",
+      "depends_on": [
+        "FC-Q32"
+      ]
+    },
+    {
+      "id": "FC-Q34",
+      "title": "Prove a saved workspace reopens exactly as it was",
+      "wave": "W4",
+      "milestone": "Q1 / W4",
+      "size": "S",
+      "readiness": "blocked_on_dependencies",
+      "difficulty": "beginner",
+      "labels": [
+        "quest",
+        "testing"
+      ],
+      "objective": "Users must be able to trust that save and reopen never loses or changes anything. This quest adds a round-trip test over every sample package and over a document built through edits, proposals and undo.",
+      "instructions": [
+        "Write packages/core/tests/package-roundtrip.test.ts: save, load and save again for each valid file in fixtures/packages/ and for a document built through edits, a reviewed proposal and an undo.",
+        "Compare documents structurally and saved text byte for byte."
+      ],
+      "acceptance_criteria": [
+        "Every valid sample and the built document round-trip with identical saved text.",
+        "Proposals, decisions and operation history survive the round trip.",
+        "packages/core/tests/package-roundtrip.test.ts passes."
+      ],
+      "scope_paths": [
+        "packages/core/tests/package-roundtrip.test.ts"
+      ],
+      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/package-roundtrip.test.ts && npm test",
+      "expected_deliverable": "Package round-trip test suite.",
+      "depends_on": [
+        "FC-Q33",
+        "FC-Q08"
+      ]
+    },
+    {
+      "id": "FC-Q35",
+      "title": "Refuse packages from a newer version with a clear message",
+      "wave": "W4",
+      "milestone": "Q1 / W4",
+      "size": "S",
+      "readiness": "blocked_on_dependencies",
+      "difficulty": "beginner",
+      "labels": [
+        "quest",
+        "enhancement",
+        "good first issue"
+      ],
+      "objective": "If someone sends you a file made by a newer Folio Commons, you get a clear message instead of a half-loaded workspace. Files will outlive versions of the software. This quest makes the loader refuse a package written by a newer version with a clear message, and adds the migration table later versions will use to upgrade old files.",
+      "instructions": [
+        "Create packages/core/src/package/version.ts with checkVersion(text, migrations), where migrations maps a source version to a function returning the next version's package; the current version is 1.0.",
+        "A package newer than 1.0 (for example 1.1 or 2.0) returns an error naming both versions; a version with a registered migration is migrated step by step to 1.0 before validation.",
+        "Write packages/core/tests/package-version.test.ts first, registering a test-only migration from 0.9 to 1.0 that renames one field."
+      ],
+      "acceptance_criteria": [
+        "Packages with schemaVersion 1.1 and 2.0 are refused with a message naming their version and 1.0.",
+        "A 0.9 package with the test-only migration registered is migrated to 1.0 and loads, with the renamed field under its new name.",
+        "An older version with no registered migration is refused with a clear message."
+      ],
+      "scope_paths": [
+        "packages/core/src/package/version.ts",
+        "packages/core/src/package/load.ts",
+        "packages/core/tests/package-version.test.ts"
+      ],
+      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/package-version.test.ts && npm test",
+      "expected_deliverable": "Package version guard and migrations with tests.",
+      "depends_on": [
+        "FC-Q33"
+      ]
+    },
+    {
+      "id": "FC-Q38",
+      "title": "Import formulas from .xlsx and flag the ones Folio cannot run yet",
+      "wave": "W4",
+      "milestone": "Q1 / W4",
+      "size": "S",
+      "readiness": "blocked_on_dependencies",
+      "difficulty": "intermediate",
+      "labels": [
+        "quest",
+        "enhancement",
+        "office-interop"
+      ],
+      "objective": "Your Excel formulas arrive as working formulas, and you are told which ones Folio Commons cannot calculate yet. A workbook's value comes from its formulas, not only its numbers. This quest imports formulas, keeps the cached value, and marks any formula the engine does not support so users see it instead of a wrong result.",
+      "instructions": [
+        "Extend xlsx-read.ts to read <f> formulas, including shared formulas, into formula cells.",
+        "Parse each formula with the core parser; cells whose functions are not in the registry keep their cached value and get a diagnostic with code XLSX_UNSUPPORTED_FUNCTION.",
+        "Write packages/office-bridge/tests/xlsx-formulas.test.ts first."
+      ],
+      "acceptance_criteria": [
+        "Supported formulas import as formula cells and recalculate to the cached values.",
+        "A cell using an unsupported function keeps its cached value and appears in the diagnostics with XLSX_UNSUPPORTED_FUNCTION.",
+        "Shared formulas expand to the right relative references."
+      ],
+      "scope_paths": [
+        "packages/office-bridge/src/xlsx-read.ts",
+        "packages/office-bridge/tests/xlsx-formulas.test.ts"
+      ],
+      "test_command": "npm ci && npm run typecheck && npx vitest run packages/office-bridge/tests/xlsx-formulas.test.ts && npm test",
+      "expected_deliverable": ".xlsx formula import with diagnostics and tests.",
+      "depends_on": [
+        "FC-Q37",
+        "FC-Q16"
+      ]
+    },
+    {
+      "id": "FC-Q54",
+      "title": "Import a Word memo's text and say what was left behind",
+      "wave": "W4",
+      "milestone": "Q1 / W4",
       "size": "M",
       "readiness": "blocked_on_dependencies",
       "difficulty": "intermediate",
@@ -1324,7 +1460,48 @@
         "enhancement",
         "office-interop"
       ],
-      "objective": "Boards and customers still open Excel. This quest writes a Folio document's sheets to a valid .xlsx with values, formulas and cached results, so the work leaves Folio Commons without retyping.",
+      "objective": "You can bring an existing Word memo into Folio Commons and keep its headings and paragraphs, and you are told exactly which tables, images, comments or tracked changes did not come across. This quest reads .docx files into memo blocks with diagnostics.",
+      "instructions": [
+        "Create packages/office-bridge/src/docx-import.ts using the zip reader from FC-Q36: read word/document.xml into headings, paragraphs and bold or italic runs.",
+        "In packages/core/src/types.ts add an optional heading level (1 to 3) on MemoParagraph and optional bold and italic flags on text segments, and allow them as optional properties in schemas/folio-package.v1.schema.json, so the formatting survives a save.",
+        "Report every skipped element (tables, images, comments, tracked changes, fields) with its diagnostic_code from fixtures/office/compatibility-matrix.json and its position.",
+        "Never execute or keep macros; a .docm returns a diagnostic and no content.",
+        "Write packages/office-bridge/tests/docx-import.test.ts first using a small generated .docx built in the test; save the imported memo with the package writer from FC-Q32, reopen it with the reader from FC-Q33 and compare."
+      ],
+      "acceptance_criteria": [
+        "A memo with two headings and four paragraphs imports with the same text and order.",
+        "Heading levels and bold or italic runs are kept after import, save and reopen.",
+        "A file containing a table and a comment imports its paragraphs and returns two diagnostics with codes from the matrix.",
+        "packages/office-bridge/tests/docx-import.test.ts passes."
+      ],
+      "scope_paths": [
+        "packages/office-bridge/src/docx-import.ts",
+        "packages/office-bridge/tests/docx-import.test.ts",
+        "packages/core/src/types.ts",
+        "schemas/folio-package.v1.schema.json"
+      ],
+      "test_command": "npm ci && npm run typecheck && npx vitest run packages/office-bridge/tests/docx-import.test.ts && npm test",
+      "expected_deliverable": "Word memo importer with diagnostics for unsupported content.",
+      "depends_on": [
+        "FC-Q33",
+        "FC-Q36",
+        "FC-Q39"
+      ]
+    },
+    {
+      "id": "FC-Q40",
+      "title": "Export a Folio workspace's sheets to .xlsx",
+      "wave": "W5",
+      "milestone": "Q1 / W5",
+      "size": "M",
+      "readiness": "blocked_on_dependencies",
+      "difficulty": "intermediate",
+      "labels": [
+        "quest",
+        "enhancement",
+        "office-interop"
+      ],
+      "objective": "You can hand an Excel file to anyone who still works in Excel, straight from your Folio Commons workspace. Boards and customers still open Excel. This quest writes a Folio document's sheets to a valid .xlsx with values, formulas and cached results, so the work leaves Folio Commons without retyping.",
       "instructions": [
         "Create packages/office-bridge/src/xlsx-write.ts producing the minimal parts: [Content_Types].xml, workbook, relationships, one worksheet per sheet and sharedStrings.",
         "Write formulas with their cached values and escape XML special characters.",
@@ -1348,8 +1525,8 @@
     {
       "id": "FC-Q41",
       "title": "Prove Excel files survive import and export",
-      "wave": "W8",
-      "milestone": "Q1 / M4",
+      "wave": "W5",
+      "milestone": "Q1 / W5",
       "size": "S",
       "readiness": "blocked_on_dependencies",
       "difficulty": "beginner",
@@ -1384,8 +1561,8 @@
     {
       "id": "FC-Q42",
       "title": "Serve a workspace from your own machine over a local API",
-      "wave": "W9",
-      "milestone": "Q1 / M4",
+      "wave": "W5",
+      "milestone": "Q1 / W5",
       "size": "M",
       "readiness": "blocked_on_dependencies",
       "difficulty": "intermediate",
@@ -1396,6 +1573,7 @@
       "objective": "A team should be able to run Folio Commons on their own computer with one command and no cloud. This quest adds a small HTTP server that opens a .folio.json file and serves it through a JSON API.",
       "instructions": [
         "Create packages/server/src/server.ts with node:http (no framework): GET /api/document, POST /api/operations (human edits), POST /api/proposals, GET /api/trace/forward and /api/trace/backward.",
+        "Identify the caller on every write with the header X-Folio-Actor: human:<id> or agent:<id>; reject a missing or malformed header with HTTP 400 ACTOR_REQUIRED. Document this in packages/server/README.md; later quests (FC-Q43, FC-Q58) use the same header.",
         "Load and save the workspace with the package functions; write to disk after each accepted change.",
         "Add an npm script start:server that takes the file path and port.",
         "Write packages/server/tests/api.test.ts first, starting the server on port 0."
@@ -1403,11 +1581,14 @@
       "acceptance_criteria": [
         "Each endpoint returns the documented JSON for a sample workspace.",
         "A human edit through the API is saved to the file and visible on the next GET.",
-        "An agent calling POST /api/operations gets HTTP 403 with AGENT_DIRECT_MUTATION_FORBIDDEN."
+        "A request to POST /api/operations with X-Folio-Actor: agent:<id> gets HTTP 403 with AGENT_DIRECT_MUTATION_FORBIDDEN, and a write without the header gets HTTP 400 ACTOR_REQUIRED."
       ],
       "scope_paths": [
         "packages/server/src/**",
         "packages/server/tests/api.test.ts",
+        "packages/server/package.json",
+        "packages/server/tsconfig.json",
+        "packages/server/README.md",
         "package.json"
       ],
       "test_command": "npm ci && npm run typecheck && npx vitest run packages/server/tests/api.test.ts && npm test",
@@ -1420,8 +1601,8 @@
     {
       "id": "FC-Q43",
       "title": "Review agent proposals through the local API",
-      "wave": "W9",
-      "milestone": "Q1 / M4",
+      "wave": "W5",
+      "milestone": "Q1 / W5",
       "size": "S",
       "readiness": "blocked_on_dependencies",
       "difficulty": "intermediate",
@@ -1429,7 +1610,7 @@
         "quest",
         "enhancement"
       ],
-      "objective": "The browser and future agent tools need the same review actions people use. This quest adds API endpoints to preview a proposal, accept or reject items, rebase, and undo.",
+      "objective": "You can accept, reject, refresh and undo agent edits through your local server, the same way the browser and agents will. The browser and future agent tools need the same review actions people use. This quest adds API endpoints to preview a proposal, accept or reject items, rebase, and undo.",
       "instructions": [
         "Add GET /api/proposals/:id/preview, POST /api/proposals/:id/items/:n/decision, POST /api/proposals/:id/rebase and POST /api/undo to packages/server/src/.",
         "Reject decisions from agent actors with HTTP 403 and return conflicts as HTTP 409 with the conflict payload.",
@@ -1454,10 +1635,197 @@
       ]
     },
     {
+      "id": "FC-Q49",
+      "title": "Ship a sample quarterly report people can try in five minutes",
+      "wave": "W5",
+      "milestone": "Q1 / W5",
+      "size": "S",
+      "readiness": "blocked_on_dependencies",
+      "difficulty": "beginner",
+      "labels": [
+        "quest",
+        "documentation",
+        "good first issue"
+      ],
+      "objective": "A newcomer should see the idea working before reading any code. This quest adds a realistic sample workspace (revenue sheet, variance memo, board slide) and a five-minute quickstart.",
+      "instructions": [
+        "Create examples/quarterly-report.folio.json with one sheet of monthly revenue and costs, a memo with at least four linked values and a slide with a two-series chart.",
+        "Add a Try it section to README.md with the exact commands to start the server on the example.",
+        "Add packages/core/tests/example-package.test.ts that loads the example and checks it recalculates cleanly.",
+        "Add packages/server/tests/example-start.test.ts that starts the server through the same entry point the README's start:server command uses, on the example and port 0, and checks that GET /api/document returns the example."
+      ],
+      "acceptance_criteria": [
+        "The example loads with no errors and recalculates to its stored values.",
+        "README.md's Try it section uses npm run start:server on examples/quarterly-report.folio.json, and packages/server/tests/example-start.test.ts proves that entry point serves the example.",
+        "packages/core/tests/example-package.test.ts passes."
+      ],
+      "scope_paths": [
+        "examples/**",
+        "README.md",
+        "packages/core/tests/example-package.test.ts",
+        "packages/server/tests/example-start.test.ts"
+      ],
+      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/example-package.test.ts packages/server/tests/example-start.test.ts && npm test",
+      "expected_deliverable": "Sample workspace and quickstart.",
+      "depends_on": [
+        "FC-Q34",
+        "FC-Q42"
+      ]
+    },
+    {
+      "id": "FC-Q10",
+      "title": "Let AI agents read and propose edits through a scoped MCP server",
+      "wave": "W5",
+      "milestone": "Q1 / W5",
+      "size": "M",
+      "readiness": "blocked_on_dependencies",
+      "difficulty": "intermediate",
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "objective": "Any MCP-capable agent, such as Claude, Codex or an in-house tool, can read your report and propose edits through typed tools, without ever overwriting a file or seeing more than you allowed. This quest builds the first Folio Commons MCP server on top of the agent snapshot, proposals and scopes.",
+      "instructions": [
+        "Create packages/mcp-server/src/ with @modelcontextprotocol/sdk over stdio exposing four tools: folio_read_workspace (FC-Q52), folio_trace (FC-Q22), folio_propose_edits (typed operations from FC-Q24) and folio_proposal_status.",
+        "Load the agent's scope from a config file and pass it to every call; nothing outside the scope is returned or accepted (FC-Q27).",
+        "Proposals are only created, never applied: there is no tool that accepts a proposal.",
+        "Write packages/mcp-server/tests/mcp.test.ts first using the SDK's in-memory client transport.",
+        "Document setup for Claude Code and Codex in packages/mcp-server/README.md."
+      ],
+      "acceptance_criteria": [
+        "The four tools are listed with JSON schemas and each round-trips in the test.",
+        "A proposal outside the agent's scope is refused with a typed error and nothing is stored.",
+        "No tool can accept, reject or apply a proposal.",
+        "packages/mcp-server/tests/mcp.test.ts passes."
+      ],
+      "scope_paths": [
+        "packages/mcp-server/**",
+        "package.json",
+        "package-lock.json"
+      ],
+      "test_command": "npm ci && npm run typecheck && npx vitest run packages/mcp-server/tests/mcp.test.ts && npm test",
+      "expected_deliverable": "Scoped stdio MCP server with read, trace and propose tools.",
+      "depends_on": [
+        "FC-Q52",
+        "FC-Q27",
+        "FC-Q07"
+      ]
+    },
+    {
+      "id": "FC-Q55",
+      "title": "Export a memo to Word with its numbers as they stand",
+      "wave": "W5",
+      "milestone": "Q1 / W5",
+      "size": "M",
+      "readiness": "blocked_on_dependencies",
+      "difficulty": "intermediate",
+      "labels": [
+        "quest",
+        "enhancement",
+        "office-interop"
+      ],
+      "objective": "You can send a memo to someone who uses Word, with every live number written in as it stands at export time and a note of which revision it came from. This quest writes .docx files from memo blocks.",
+      "instructions": [
+        "Create packages/office-bridge/src/docx-export.ts that writes a minimal valid .docx (content types, relationships, document.xml, core properties) with the zip writer from FC-Q36.",
+        "Write each bound number as its formatted text (from FC-Q20) and record the workspace revision and export time in docProps/custom.xml.",
+        "Keep headings as Word heading styles and bold or italic runs as run properties.",
+        "Write packages/office-bridge/tests/docx-export.test.ts first: export a memo, re-import it with FC-Q54 and compare the text."
+      ],
+      "acceptance_criteria": [
+        "Exporting then importing a memo gives the same headings, paragraphs and formatted numbers.",
+        "docProps/custom.xml carries the revision number.",
+        "The test checks the package structure: [Content_Types].xml declares every part, every relationship target exists in the zip, and document.xml and custom.xml parse as well-formed XML in their Office namespaces."
+      ],
+      "scope_paths": [
+        "packages/office-bridge/src/docx-export.ts",
+        "packages/office-bridge/tests/docx-export.test.ts"
+      ],
+      "test_command": "npm ci && npm run typecheck && npx vitest run packages/office-bridge/tests/docx-export.test.ts && npm test",
+      "expected_deliverable": "Word exporter for memos with numbers frozen at export.",
+      "depends_on": [
+        "FC-Q20",
+        "FC-Q54"
+      ]
+    },
+    {
+      "id": "FC-Q56",
+      "title": "Export a slide to PowerPoint with a chart people can still edit",
+      "wave": "W5",
+      "milestone": "Q1 / W5",
+      "size": "M",
+      "readiness": "blocked_on_dependencies",
+      "difficulty": "advanced",
+      "labels": [
+        "quest",
+        "enhancement",
+        "office-interop"
+      ],
+      "objective": "You can drop a Folio Commons slide into a PowerPoint deck and the chart is a real, editable chart with the current numbers, not a picture. This quest writes .pptx files with native charts.",
+      "instructions": [
+        "Create packages/office-bridge/src/pptx-export.ts writing one slide per Folio slide with its title and a native bar or line chart part (ppt/charts/chartN.xml) holding cached values.",
+        "Embed the chart's data as a small workbook written with FC-Q40's .xlsx writer so PowerPoint's Edit Data works.",
+        "Write packages/office-bridge/tests/pptx-export.test.ts first: export the slide, follow the slide-to-chart and chart-to-workbook relationships, open the embedded workbook with the .xlsx reader from FC-Q37, and compare its cells with both cached series names and values."
+      ],
+      "acceptance_criteria": [
+        "A two-series chart exports with both series, their category labels and values.",
+        "The workbook reached through the chart's relationship holds the same numbers as both cached series; a chart whose workbook is missing or unlinked fails the test.",
+        "packages/office-bridge/tests/pptx-export.test.ts passes."
+      ],
+      "scope_paths": [
+        "packages/office-bridge/src/pptx-export.ts",
+        "packages/office-bridge/tests/pptx-export.test.ts"
+      ],
+      "test_command": "npm ci && npm run typecheck && npx vitest run packages/office-bridge/tests/pptx-export.test.ts && npm test",
+      "expected_deliverable": "PowerPoint exporter with native, editable charts.",
+      "depends_on": [
+        "FC-Q06",
+        "FC-Q36",
+        "FC-Q40"
+      ]
+    },
+    {
+      "id": "FC-Q57",
+      "title": "Publish an Office compatibility scoreboard anyone can read",
+      "wave": "W5",
+      "milestone": "Q1 / W5",
+      "size": "S",
+      "readiness": "blocked_on_dependencies",
+      "difficulty": "beginner",
+      "labels": [
+        "quest",
+        "documentation",
+        "office-interop",
+        "good first issue"
+      ],
+      "objective": "Before you move a workbook in, you can read one page that says which Excel, Word and PowerPoint features work today, which partly work and which are refused, each backed by a test. This quest generates that page from the fixtures and keeps it honest.",
+      "instructions": [
+        "Write scripts/compat-report.mjs that reads fixtures/office/compatibility-matrix.json and the round-trip and diagnostics results, and writes docs/compatibility.md as one table (feature, format, status, evidence test).",
+        "Add packages/office-bridge/tests/compat-report.test.ts that regenerates the page in memory and fails if docs/compatibility.md differs, so the page cannot drift.",
+        "Link docs/compatibility.md from README.md."
+      ],
+      "acceptance_criteria": [
+        "docs/compatibility.md lists every feature in the matrix with a status and the test that proves it.",
+        "Changing a status in the matrix without regenerating the page makes the test fail.",
+        "packages/office-bridge/tests/compat-report.test.ts passes."
+      ],
+      "scope_paths": [
+        "scripts/compat-report.mjs",
+        "docs/compatibility.md",
+        "README.md",
+        "packages/office-bridge/tests/compat-report.test.ts"
+      ],
+      "test_command": "npm ci && npm run typecheck && npx vitest run packages/office-bridge/tests/compat-report.test.ts && npm test",
+      "expected_deliverable": "Generated, test-checked compatibility scoreboard.",
+      "depends_on": [
+        "FC-Q39",
+        "FC-Q41"
+      ]
+    },
+    {
       "id": "FC-Q44",
       "title": "Show the sheet, memo and slide side by side in the browser",
-      "wave": "W9",
-      "milestone": "Q1 / M4",
+      "wave": "W6",
+      "milestone": "Q1 / W6",
       "size": "M",
       "readiness": "blocked_on_dependencies",
       "difficulty": "intermediate",
@@ -1471,10 +1839,10 @@
         "Create packages/web/src/ with plain TypeScript modules that render the sheet grid, the memo (renderMemo) and the slide projection to HTML strings, plus packages/web/static/index.html.",
         "Add packages/web/tsconfig.build.json and an npm script build:web that compiles to packages/web/dist (git-ignored); the server serves static/ and dist/.",
         "Use semantic HTML (table, headings, buttons) so later accessibility work starts from a sound base.",
-        "Write packages/web/tests/render.test.ts first for the rendering functions."
+        "Write packages/web/tests/render.test.ts first for the rendering functions, plus one test that writes a small workspace (one sheet, one memo with a linked value, one slide) to a temporary .folio.json, starts the FC-Q42 server on port 0 and fetches GET /."
       ],
       "acceptance_criteria": [
-        "Opening the server's root URL shows the grid, memo and slide of the sample workspace.",
+        "In packages/web/tests/render.test.ts, GET / on a server started with the test's temporary workspace returns HTML containing the sheet's table, the memo's linked value and the slide's title.",
         "The rendering functions are covered by packages/web/tests/render.test.ts, including escaping of cell text.",
         "No new runtime dependencies are added."
       ],
@@ -1498,8 +1866,8 @@
     {
       "id": "FC-Q45",
       "title": "Edit a cell in the browser and watch the memo and slide update",
-      "wave": "W9",
-      "milestone": "Q1 / M4",
+      "wave": "W6",
+      "milestone": "Q1 / W6",
       "size": "S",
       "readiness": "blocked_on_dependencies",
       "difficulty": "intermediate",
@@ -1511,7 +1879,7 @@
       "objective": "The core promise is that one edit updates the whole report. This quest lets a person edit a grid cell in the browser and highlights every memo value and chart bar that changed.",
       "instructions": [
         "Make grid cells editable in packages/web/src/; on commit, POST the edit and re-render from the response.",
-        "Highlight changed memo values and chart points for a few seconds using the propagation report.",
+        "Work out what changed on the client: compare the memo values and chart points rendered before the edit with those in the response, and highlight only the ones that differ for a few seconds. Do not change the server.",
         "Write packages/web/tests/edit-flow.test.ts first for the state update logic."
       ],
       "acceptance_criteria": [
@@ -1533,8 +1901,8 @@
     {
       "id": "FC-Q46",
       "title": "Review agent edits in a side drawer",
-      "wave": "W9",
-      "milestone": "Q1 / M4",
+      "wave": "W6",
+      "milestone": "Q1 / W6",
       "size": "M",
       "readiness": "blocked_on_dependencies",
       "difficulty": "intermediate",
@@ -1568,8 +1936,8 @@
     {
       "id": "FC-Q47",
       "title": "Click a number in a memo to see where it came from",
-      "wave": "W9",
-      "milestone": "Q1 / M4",
+      "wave": "W6",
+      "milestone": "Q1 / W6",
       "size": "S",
       "readiness": "blocked_on_dependencies",
       "difficulty": "beginner",
@@ -1605,8 +1973,8 @@
     {
       "id": "FC-Q48",
       "title": "Test the whole edit, review and save journey in a real browser",
-      "wave": "W9",
-      "milestone": "Q1 / M4",
+      "wave": "W6",
+      "milestone": "Q1 / W6",
       "size": "M",
       "readiness": "blocked_on_dependencies",
       "difficulty": "intermediate",
@@ -1640,81 +2008,165 @@
         "FC-Q45",
         "FC-Q46",
         "FC-Q47",
-        "FC-Q49"
+        "FC-Q49",
+        "FC-Q58"
       ]
     },
     {
-      "id": "FC-Q49",
-      "title": "Ship a sample quarterly report people can try in five minutes",
-      "wave": "W9",
-      "milestone": "Q1 / M4",
+      "id": "FC-Q12",
+      "title": "Use the whole workspace with only a keyboard or a screen reader",
+      "wave": "W6",
+      "milestone": "Q1 / W6",
+      "size": "M",
+      "readiness": "blocked_on_dependencies",
+      "difficulty": "advanced",
+      "labels": [
+        "quest",
+        "enhancement",
+        "frontend",
+        "testing"
+      ],
+      "objective": "You can edit a cell, review an agent's proposal and undo using only the keyboard or a screen reader, and the app proves it on every change. This quest adds keyboard and accessibility checks to the browser journey and fixes what they find.",
+      "instructions": [
+        "Add packages/web/e2e/a11y.spec.ts that runs @axe-core/playwright on the sheet, memo, slide and review drawer and fails on any serious or critical violation.",
+        "Cover keyboard-only paths: move between cells with arrow keys, edit with Enter, open the review drawer, accept and reject items, and undo, with visible focus at each step.",
+        "Fix the violations in packages/web/src/ (labels, roles, focus order, contrast) and list known gaps in docs/accessibility/README.md.",
+        "It runs in the CI e2e job from FC-Q48; do not run browsers on a maintainer's laptop."
+      ],
+      "acceptance_criteria": [
+        "axe reports no serious or critical violations on the four views.",
+        "The keyboard-only journey completes without a mouse.",
+        "docs/accessibility/README.md lists what is tested and the known gaps."
+      ],
+      "scope_paths": [
+        "packages/web/e2e/a11y.spec.ts",
+        "packages/web/src/**",
+        "docs/accessibility/**",
+        "package.json",
+        "package-lock.json"
+      ],
+      "test_command": "npm ci && npx playwright install --with-deps chromium && npx playwright test packages/web/e2e/a11y.spec.ts",
+      "expected_deliverable": "Accessibility and keyboard-only browser checks running in CI.",
+      "depends_on": [
+        "FC-Q46",
+        "FC-Q48"
+      ]
+    },
+    {
+      "id": "FC-Q58",
+      "title": "Undo from the browser and see clearly when it would overwrite a teammate",
+      "wave": "W6",
+      "milestone": "Q1 / W6",
+      "size": "S",
+      "readiness": "blocked_on_dependencies",
+      "difficulty": "intermediate",
+      "labels": [
+        "quest",
+        "enhancement",
+        "frontend"
+      ],
+      "objective": "You can press Undo or Ctrl/Cmd+Z in the browser to reverse your own last change, and if a teammate edited the same cell since, you see both values and choose instead of losing their work. This quest adds undo to the web workspace.",
+      "instructions": [
+        "Add an Undo button and the Ctrl/Cmd+Z shortcut in packages/web/src/ that call POST /api/undo from FC-Q43, identifying the current user with the X-Folio-Actor: human:<id> header defined in FC-Q42.",
+        "On HTTP 409 show a dialog with your value, the teammate's later value and two actions: keep theirs (changes nothing) or undo anyway, which sends a new human set_cell through POST /api/operations restoring your earlier value, so it is recorded as a new change and can itself be undone.",
+        "Write packages/web/tests/undo-ui.test.ts first against the server with a seeded two-user history."
+      ],
+      "acceptance_criteria": [
+        "Undo reverses only the current user's last change and the memo and slide update.",
+        "A conflicting undo opens the dialog and changes nothing until the user chooses.",
+        "packages/web/tests/undo-ui.test.ts passes."
+      ],
+      "scope_paths": [
+        "packages/web/src/**",
+        "packages/web/tests/undo-ui.test.ts"
+      ],
+      "test_command": "npm ci && npm run typecheck && npx vitest run packages/web/tests/undo-ui.test.ts && npm test",
+      "expected_deliverable": "Browser undo with a conflict dialog.",
+      "depends_on": [
+        "FC-Q44",
+        "FC-Q43"
+      ]
+    },
+    {
+      "id": "FC-Q59",
+      "title": "Open, save and download a .folio.json file from the browser",
+      "wave": "W6",
+      "milestone": "Q1 / W6",
       "size": "S",
       "readiness": "blocked_on_dependencies",
       "difficulty": "beginner",
       "labels": [
         "quest",
-        "documentation",
+        "enhancement",
+        "frontend",
         "good first issue"
       ],
-      "objective": "A newcomer should see the idea working before reading any code. This quest adds a realistic sample workspace (revenue sheet, variance memo, board slide) and a five-minute quickstart.",
+      "objective": "You can download your whole workspace as one .folio.json file and open a file a colleague sent you, with clear errors if it is damaged. This quest adds open and download to the web workspace.",
       "instructions": [
-        "Create examples/quarterly-report.folio.json with one sheet of monthly revenue and costs, a memo with at least four linked values and a slide with a two-series chart.",
-        "Add a Try it section to README.md with the exact commands to start the server on the example.",
-        "Add packages/core/tests/example-package.test.ts that loads the example and checks it recalculates cleanly."
+        "Add GET /api/package (download) and POST /api/package (open) to packages/server/src/ using the save and load functions from FC-Q32 and FC-Q33.",
+        "Add Open and Download buttons in packages/web/src/; show load errors with the broken field path from FC-Q33.",
+        "Write packages/web/tests/package-ui.test.ts first: download, open the same file and compare; open a broken file and see the field path."
       ],
       "acceptance_criteria": [
-        "The example loads with no errors and recalculates to its stored values.",
-        "README.md's Try it commands start the server on the example.",
-        "packages/core/tests/example-package.test.ts passes."
+        "A downloaded file opens again with identical content.",
+        "A file with a broken cell reference shows the error and keeps the current workspace unchanged.",
+        "packages/web/tests/package-ui.test.ts passes."
       ],
       "scope_paths": [
-        "examples/**",
-        "README.md",
-        "packages/core/tests/example-package.test.ts"
+        "packages/web/src/**",
+        "packages/server/src/**",
+        "packages/web/tests/package-ui.test.ts"
       ],
-      "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/example-package.test.ts && npm test",
-      "expected_deliverable": "Sample workspace and quickstart.",
+      "test_command": "npm ci && npm run typecheck && npx vitest run packages/web/tests/package-ui.test.ts && npm test",
+      "expected_deliverable": "Open and download of .folio.json packages in the browser.",
       "depends_on": [
-        "FC-Q34",
-        "FC-Q42"
+        "FC-Q44",
+        "FC-Q34"
       ]
     },
     {
-      "id": "FC-Q10",
-      "title": "Build scoped Folio MCP server exposing typed read and propose tools",
-      "wave": "LATER",
-      "milestone": "Q2 / M4",
+      "id": "FC-Q60",
+      "title": "Bring in an Excel workbook from the browser and see what will not convert first",
+      "wave": "W6",
+      "milestone": "Q1 / W6",
       "size": "M",
       "readiness": "blocked_on_dependencies",
       "difficulty": "intermediate",
       "labels": [
         "quest",
-        "enhancement"
+        "enhancement",
+        "frontend",
+        "office-interop"
       ],
-      "objective": "Expose Folio Commons workspace inspection, provenance queries, and typed change-proposal submission through a local Model Context Protocol (MCP) server so AI agents can collaborate safely without raw file access.",
+      "objective": "You can drop an .xlsx file into the browser, read the list of features that will not convert, and only then decide to import it. This quest connects the Excel importer and diagnostics to the web workspace.",
       "instructions": [
-        "Planned for a later quarter; the full work instructions are written when its quarter is planned."
+        "Add POST /api/import/xlsx/check (diagnostics from FC-Q39) and POST /api/import/xlsx (import with FC-Q37 and FC-Q38) to packages/server/src/, with a 20 MB upload limit.",
+        "Add a drop zone in packages/web/src/ that shows the diagnostics and the count of unsupported formulas, with Import and Cancel.",
+        "Write packages/web/tests/xlsx-upload.test.ts first with a generated workbook containing one unsupported formula."
       ],
       "acceptance_criteria": [
-        "MCP server exposes read_graph, trace_provenance, and submit_change_proposal tools backed by packages/core.",
-        "All tool calls run under an explicit 'agent' role that cannot mutate accepted state directly and returns structured error codes on permission violations.",
-        "Integration tests verify an agent client submits a proposal and a human actor selectively accepts one edit and rejects another."
+        "The check step lists diagnostics and changes nothing.",
+        "Import after confirmation creates the sheet with its values and marks the unsupported formula.",
+        "Uploads over 20 MB are refused with HTTP 413; packages/web/tests/xlsx-upload.test.ts passes."
       ],
       "scope_paths": [
-        "packages/mcp-server/**"
+        "packages/web/src/**",
+        "packages/server/src/**",
+        "packages/web/tests/xlsx-upload.test.ts"
       ],
-      "test_command": "npm test",
-      "expected_deliverable": "Runnable Folio MCP server package with protocol integration tests.",
+      "test_command": "npm ci && npm run typecheck && npx vitest run packages/web/tests/xlsx-upload.test.ts && npm test",
+      "expected_deliverable": "Browser .xlsx import with a diagnostics step.",
       "depends_on": [
-        "FC-Q04",
-        "FC-Q07"
+        "FC-Q44",
+        "FC-Q38",
+        "FC-Q39"
       ]
     },
     {
       "id": "FC-Q11",
       "title": "Implement self-hosted real-time multi-user sync room protocol",
       "wave": "LATER",
-      "milestone": "Q2 / M5",
+      "milestone": "Q2",
       "size": "M",
       "readiness": "blocked_on_dependencies",
       "difficulty": "advanced",
@@ -1737,38 +2189,6 @@
       "test_command": "npm test",
       "expected_deliverable": "Self-hosted WebSocket room sync server module and multi-client integration tests.",
       "depends_on": [
-        "FC-Q08"
-      ]
-    },
-    {
-      "id": "FC-Q12",
-      "title": "Verify WCAG AA keyboard-only and screen-reader accessibility on edit-review-export",
-      "wave": "LATER",
-      "milestone": "Q3 / M5",
-      "size": "M",
-      "readiness": "blocked_on_dependencies",
-      "difficulty": "advanced",
-      "labels": [
-        "quest",
-        "accessibility"
-      ],
-      "objective": "Build automated keyboard-only navigation and accessibility verification for the self-hosted web workspace covering source cell editing, agent proposal accept/reject review, undo, and package export.",
-      "instructions": [
-        "Planned for a later quarter; the full work instructions are written when its quarter is planned."
-      ],
-      "acceptance_criteria": [
-        "Automated Playwright test completes cell edit -> inspect proposal -> accept/reject -> export package using keyboard controls only (no pointer clicks).",
-        "Proposed changes and error states expose text/ARIA labels and non-color visual indicators readable at 200% zoom.",
-        "Recorded audit report documents observed barriers, fixes applied, and retest evidence."
-      ],
-      "scope_paths": [
-        "packages/web/tests/a11y/**",
-        "docs/accessibility/**"
-      ],
-      "test_command": "npm run test:a11y",
-      "expected_deliverable": "Playwright keyboard/a11y test suite and verification report.",
-      "depends_on": [
-        "FC-Q07",
         "FC-Q08"
       ]
     }
