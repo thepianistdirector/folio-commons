@@ -176,7 +176,7 @@ Undo never erases a teammate's work, a workspace saves to one open file that reo
 | FC-Q34 Prove a saved workspace reopens exactly as it was | S | FC-Q33, FC-Q08 |
 | FC-Q35 Refuse packages from a newer version with a clear message | S | FC-Q33 |
 | FC-Q38 Import formulas from .xlsx and flag the ones Folio cannot run yet | S | FC-Q37, FC-Q16 |
-| FC-Q54 Import a Word memo's text and say what was left behind | M | FC-Q36, FC-Q39 |
+| FC-Q54 Import a Word memo's text and say what was left behind | M | FC-Q33, FC-Q36, FC-Q39 |
 
 ### Wave 5 · Feb 2–15: Office files and agents plug in (2027-02-02 to 2027-02-15)
 
@@ -204,7 +204,7 @@ A small team runs Folio Commons on its own machine and does the whole edit, revi
 | FC-Q45 Edit a cell in the browser and watch the memo and slide update | S | FC-Q44, FC-Q21 |
 | FC-Q46 Review agent edits in a side drawer | M | FC-Q44, FC-Q43 |
 | FC-Q47 Click a number in a memo to see where it came from | S | FC-Q44, FC-Q22 |
-| FC-Q48 Test the whole edit, review and save journey in a real browser | M | FC-Q45, FC-Q46, FC-Q47, FC-Q49 |
+| FC-Q48 Test the whole edit, review and save journey in a real browser | M | FC-Q45, FC-Q46, FC-Q47, FC-Q49, FC-Q58 |
 | FC-Q12 Use the whole workspace with only a keyboard or a screen reader | M | FC-Q46, FC-Q48 |
 | FC-Q58 Undo from the browser and see clearly when it would overwrite a teammate | S | FC-Q44, FC-Q43 |
 | FC-Q59 Open, save and download a .folio.json file from the browser | S | FC-Q44, FC-Q34 |

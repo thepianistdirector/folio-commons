@@ -1463,22 +1463,27 @@
       "objective": "You can bring an existing Word memo into Folio Commons and keep its headings and paragraphs, and you are told exactly which tables, images, comments or tracked changes did not come across. This quest reads .docx files into memo blocks with diagnostics.",
       "instructions": [
         "Create packages/office-bridge/src/docx-import.ts using the zip reader from FC-Q36: read word/document.xml into headings, paragraphs and bold or italic runs.",
+        "In packages/core/src/types.ts add an optional heading level (1 to 3) on MemoParagraph and optional bold and italic flags on text segments, and allow them as optional properties in schemas/folio-package.v1.schema.json, so the formatting survives a save.",
         "Report every skipped element (tables, images, comments, tracked changes, fields) with its diagnostic_code from fixtures/office/compatibility-matrix.json and its position.",
         "Never execute or keep macros; a .docm returns a diagnostic and no content.",
-        "Write packages/office-bridge/tests/docx-import.test.ts first using a small generated .docx built in the test."
+        "Write packages/office-bridge/tests/docx-import.test.ts first using a small generated .docx built in the test; save the imported memo with the package writer from FC-Q32, reopen it with the reader from FC-Q33 and compare."
       ],
       "acceptance_criteria": [
         "A memo with two headings and four paragraphs imports with the same text and order.",
+        "Heading levels and bold or italic runs are kept after import, save and reopen.",
         "A file containing a table and a comment imports its paragraphs and returns two diagnostics with codes from the matrix.",
         "packages/office-bridge/tests/docx-import.test.ts passes."
       ],
       "scope_paths": [
         "packages/office-bridge/src/docx-import.ts",
-        "packages/office-bridge/tests/docx-import.test.ts"
+        "packages/office-bridge/tests/docx-import.test.ts",
+        "packages/core/src/types.ts",
+        "schemas/folio-package.v1.schema.json"
       ],
       "test_command": "npm ci && npm run typecheck && npx vitest run packages/office-bridge/tests/docx-import.test.ts && npm test",
       "expected_deliverable": "Word memo importer with diagnostics for unsupported content.",
       "depends_on": [
+        "FC-Q33",
         "FC-Q36",
         "FC-Q39"
       ]
@@ -1759,11 +1764,11 @@
       "instructions": [
         "Create packages/office-bridge/src/pptx-export.ts writing one slide per Folio slide with its title and a native bar or line chart part (ppt/charts/chartN.xml) holding cached values.",
         "Embed the chart's data as a small workbook written with FC-Q40's .xlsx writer so PowerPoint's Edit Data works.",
-        "Write packages/office-bridge/tests/pptx-export.test.ts first: export the slide, then read the chart XML back and compare series names and values."
+        "Write packages/office-bridge/tests/pptx-export.test.ts first: export the slide, follow the slide-to-chart and chart-to-workbook relationships, open the embedded workbook with the .xlsx reader from FC-Q37, and compare its cells with both cached series names and values."
       ],
       "acceptance_criteria": [
         "A two-series chart exports with both series, their category labels and values.",
-        "The embedded workbook holds the same numbers as the chart cache.",
+        "The workbook reached through the chart's relationship holds the same numbers as both cached series; a chart whose workbook is missing or unlinked fails the test.",
         "packages/office-bridge/tests/pptx-export.test.ts passes."
       ],
       "scope_paths": [
@@ -2003,7 +2008,8 @@
         "FC-Q45",
         "FC-Q46",
         "FC-Q47",
-        "FC-Q49"
+        "FC-Q49",
+        "FC-Q58"
       ]
     },
     {
