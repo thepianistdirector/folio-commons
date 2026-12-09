@@ -4,7 +4,7 @@ Folio Commons is a free, open-source workspace, in early development, that will 
 
 The goal: every number a team publishes can be traced to its source and to the people and AI assistants who approved it. Today a monthly report is three disconnected files: the numbers in a spreadsheet, the explanation in a document, the charts in a slide deck, kept in step by copy and paste. An AI assistant that helps usually rewrites a whole file, and nobody can tell which figures it touched. Folio Commons will make the spreadsheet, the report and the slides one connected, open workspace that a team runs on its own machines. Change a cell and every sentence and chart that uses it will update. Click any figure and see where it came from. AI assistants from any vendor will work inside it, but only by proposing typed edits that a person previews and accepts or rejects one by one, and undo will only ever reverse your own work. Excel, Word and PowerPoint files will come in and go out, with an honest list of anything that does not survive the trip. Today it is a core library without a screen; the quarters below say what arrives when.
 
-This roadmap is written for people, not for the code. Each period says what someone can do at its end that they cannot do today. The quests that make the next three months happen are listed at the bottom, with their full instructions in [tanduna/quests.json](tanduna/quests.json). All 59 quests are published on [Tanduna](https://tanduna.com/projects/folio-commons): FC-Q01, FC-Q02, FC-Q03 and FC-Q09 in an earlier two-wave plan, the other 55 in the six-wave plan. The vision, horizons and quarters below are also kept in machine-readable form in [tanduna/roadmap.json](tanduna/roadmap.json), checked by `scripts/validate-roadmap.mjs`.
+This roadmap is written for people, not for the code. Each period says what someone can do at its end that they cannot do today. The quests that make the next three months happen are listed at the bottom, with their full instructions in [tanduna/quests.json](tanduna/quests.json). All 44 quests are published on [Tanduna](https://tanduna.com/projects/folio-commons): FC-Q01, FC-Q02, FC-Q03 and FC-Q09 in an earlier two-wave plan, the other 40 in the consolidated plan that replaced the six-wave plan of 55 smaller quests on 2026-12-09. The vision, horizons and quarters below are also kept in machine-readable form in [tanduna/roadmap.json](tanduna/roadmap.json), checked by `scripts/validate-roadmap.mjs`.
 
 ![A small team works on connected documents on their own server, with an AI assistant suggesting a change (illustration)](docs/assets/tanduna/selfhosted.png)
 
@@ -12,7 +12,7 @@ This roadmap is written for people, not for the code. Each period says what some
 
 **December 2026.** We agree the shared examples everyone builds against, then make formulas calculate: a sheet recalculates only what an edit touches and shows a clear error when it cannot compute. By the turn of the year, memo sentences and slide charts follow the numbers, rows can be inserted without breaking links, and any figure explains where it came from.
 
-- **Wave 1 · Dec 8–21: Formulas calculate** (12 quests): Everyone builds against the same agreed examples, and a sheet's formulas calculate, recalculate after an edit and explain their errors.
+- **Wave 1 · Dec 8–21: Formulas calculate** (12 quests): Everyone builds against the same agreed examples, a sheet's formulas calculate and explain their errors, memos show live formatted numbers, and any number can be traced back to its sources.
 - **Wave 2 · Dec 22–Jan 4: Memos and slides follow the numbers** (10 quests): Change one cell and every linked sentence and chart updates, with each number traceable to its source in plain words.
 
 **January 2027.** AI suggestions become reviewable: each arrives as a proposal with a preview and a plain-words summary, inside limits the team sets, and every decision is recorded. Then undo arrives, built so it never erases a colleague's work, a workspace saves to one open file that reopens exactly, and Excel formulas and Word memos come in.
@@ -107,11 +107,11 @@ By 2031, copying numbers between files by hand is over for every team that adopt
 
 ## The quarter's waves and quests
 
-Each wave lasts two weeks. These six waves are the repository's plan ([tanduna/quarter-plan.json](tanduna/quarter-plan.json)). All 59 quests are published on [Tanduna](https://tanduna.com/projects/folio-commons): FC-Q01, FC-Q02, FC-Q03 and FC-Q09 in an earlier two-wave plan, the other 55 in the six-wave plan. A quest can start once the quests in its After column are merged.
+Each wave lasts two weeks. These six waves are the repository's plan ([tanduna/quarter-plan.json](tanduna/quarter-plan.json)). All 44 quests are published on [Tanduna](https://tanduna.com/projects/folio-commons): FC-Q01, FC-Q02, FC-Q03 and FC-Q09 in an earlier two-wave plan, the other 40 in the consolidated plan that replaced the six-wave plan of 55 smaller quests on 2026-12-09. A quest can start once the quests in its After column are merged. Size is the changed-line budget: S 400, M 800, L 1600 (FC-Q08 and FC-Q16 carry 2000); a pull request over its budget explains why in a Size justification section.
 
 ### Wave 1 · Dec 8–21: Formulas calculate (2026-12-08 to 2026-12-21)
 
-Everyone builds against the same agreed examples, and a sheet's formulas calculate, recalculate after an edit and explain their errors.
+Everyone builds against the same agreed examples, a sheet's formulas calculate and explain their errors, memos show live formatted numbers, and any number can be traced back to its sources.
 
 | Quest | Size | After |
 |---|---|---|
@@ -119,14 +119,10 @@ Everyone builds against the same agreed examples, and a sheet's formulas calcula
 | FC-Q02 Author concurrent human-and-agent conflict resolution fixtures | S | ready |
 | FC-Q03 Define JSON Schema for the .folio.json open package format | S | ready |
 | FC-Q09 Create the Office (.xlsx, .docx, .pptx) compatibility matrix and minimal sample fixtures | S | FC-Q03 |
-| FC-Q05 Turn formula text into a syntax tree the engine can evaluate | M | ready |
-| FC-Q13 Evaluate arithmetic and comparisons with clear typed errors | S | FC-Q05 |
-| FC-Q14 Add SUM, AVERAGE, MIN, MAX and COUNT over ranges | S | FC-Q13 |
-| FC-Q15 Build the workbook dependency graph and detect circular formulas | S | FC-Q05 |
-| FC-Q16 Recalculate only the cells affected by an edit | M | FC-Q14, FC-Q15 |
-| FC-Q17 Check the engine against the shared formula fixtures | S | FC-Q01, FC-Q16 |
-| FC-Q19 Format linked numbers the way readers expect | S | ready |
-| FC-Q04 Trace whole-column references, named ranges and ordered chains | S | ready |
+| FC-Q05 Type a formula and get the right answer, or an error that says what went wrong | L | ready |
+| FC-Q20 Read a memo whose numbers are live and formatted like a finished report | M | ready |
+| FC-Q22 Trace any number back to its sources and explain it in plain words | M | ready |
+| FC-Q23 Let edits change memo text without breaking linked numbers | S | ready |
 
 ### Wave 2 · Dec 22–Jan 4: Memos and slides follow the numbers (2026-12-22 to 2027-01-04)
 
@@ -134,16 +130,12 @@ Change one cell and every linked sentence and chart updates, with each number tr
 
 | Quest | Size | After |
 |---|---|---|
-| FC-Q18 Recalculate dependent formulas when a person edits a cell | S | FC-Q16 |
-| FC-Q20 Render a memo with its live numbers | S | FC-Q19 |
-| FC-Q06 Project slide charts from live sheet data | S | FC-Q16, FC-Q19 |
+| FC-Q06 Project slide charts from live sheet data | S | FC-Q16, FC-Q20 |
+| FC-Q14 Use the everyday spreadsheet functions: SUM, AVERAGE, IF, ROUND, IFERROR and text | M | FC-Q05 |
+| FC-Q16 Change a cell and every formula that depends on it updates at once, and only those | L | FC-Q05, FC-Q14, FC-Q01 |
 | FC-Q21 Show what changed after an edit, across memos and slides | S | FC-Q16, FC-Q20, FC-Q06 |
-| FC-Q22 Explain where a number came from in plain words | S | FC-Q04 |
-| FC-Q23 Let edits change memo text without breaking linked numbers | S | ready |
-| FC-Q24 Reject malformed agent edits before anyone has to review them | S | FC-Q05, FC-Q23 |
-| FC-Q36 Read and write the zip container inside Office files | S | ready |
-| FC-Q50 Add IF, AND, OR, ROUND, IFERROR and basic text functions | S | FC-Q14 |
-| FC-Q51 Keep formulas and memo links pointing at the right cells when rows or columns move | M | FC-Q15, FC-Q16 |
+| FC-Q51 Keep formulas and memo links pointing at the right cells when rows or columns move | M | FC-Q16 |
+| FC-Q67 Look up values and work with dates: XLOOKUP, VLOOKUP, SUMIF and date functions | M | FC-Q14 |
 
 ### Wave 3 · Jan 5–18: Agents propose, people decide (2027-01-05 to 2027-01-18)
 
@@ -151,16 +143,10 @@ An agent's edits arrive as a proposal a person can preview, read in plain words 
 
 | Quest | Size | After |
 |---|---|---|
-| FC-Q25 Preview what an agent's proposal would change before accepting it | M | FC-Q21, FC-Q24 |
-| FC-Q07 Accept or reject each agent edit on its own | S | FC-Q18, FC-Q24 |
+| FC-Q07 Accept or reject each agent edit on its own, with a permanent record of who decided | M | FC-Q16, FC-Q27 |
+| FC-Q25 See what an agent's proposal would change, in plain words, before you accept anything | L | FC-Q21, FC-Q27 |
 | FC-Q26 Detect stale agent proposals and bring them up to date | S | FC-Q07 |
-| FC-Q27 Limit what each agent is allowed to propose | S | FC-Q24 |
-| FC-Q28 Keep a permanent record of every review decision | S | FC-Q07 |
-| FC-Q29 Record every change with a way to reverse it | S | FC-Q23, FC-Q07 |
-| FC-Q37 Import cell values and text from an .xlsx workbook | M | FC-Q36 |
-| FC-Q39 List unsupported Office features before converting a file | S | FC-Q09, FC-Q36 |
-| FC-Q52 Give agents a typed, read-only snapshot of the workspace | S | FC-Q22, FC-Q27 |
-| FC-Q53 Summarise each agent proposal in plain words | S | FC-Q25 |
+| FC-Q27 Agents can only propose well-formed edits inside the part of the workspace you allowed | M | FC-Q05, FC-Q23 |
 
 ### Wave 4 · Jan 19–Feb 1: Undo and save are safe (2027-01-19 to 2027-02-01)
 
@@ -168,15 +154,11 @@ Undo never erases a teammate's work, a workspace saves to one open file that reo
 
 | Quest | Size | After |
 |---|---|---|
-| FC-Q08 Undo your own last change without touching anyone else's | M | FC-Q29 |
-| FC-Q30 Show a conflict when undo would overwrite someone else's later edit | S | FC-Q08 |
-| FC-Q31 Check proposals and undo against the shared conflict fixtures | S | FC-Q02, FC-Q26, FC-Q30 |
-| FC-Q32 Save a workspace as one readable .folio.json file | S | FC-Q03, FC-Q28, FC-Q29 |
-| FC-Q33 Open a .folio.json file with errors that name the broken field | S | FC-Q32 |
-| FC-Q34 Prove a saved workspace reopens exactly as it was | S | FC-Q33, FC-Q08 |
-| FC-Q35 Refuse packages from a newer version with a clear message | S | FC-Q33 |
-| FC-Q38 Import formulas from .xlsx and flag the ones Folio cannot run yet | S | FC-Q37, FC-Q16 |
-| FC-Q54 Import a Word memo's text and say what was left behind | M | FC-Q33, FC-Q36, FC-Q39 |
+| FC-Q08 Undo your own change without ever erasing a teammate's work | L | FC-Q23, FC-Q07, FC-Q02, FC-Q26 |
+| FC-Q32 Save a workspace to one open .folio.json file and reopen it exactly as it was | L | FC-Q03, FC-Q07, FC-Q08 |
+| FC-Q37 Open an Excel workbook in Folio Commons with its values and formulas | L | FC-Q16 |
+| FC-Q39 List unsupported Office features before converting a file | S | FC-Q09, FC-Q37 |
+| FC-Q54 Import a Word memo's text and say what was left behind | M | FC-Q32, FC-Q37, FC-Q39 |
 
 ### Wave 5 · Feb 2–15: Office files and agents plug in (2027-02-02 to 2027-02-15)
 
@@ -184,15 +166,16 @@ Workbooks, memos and slides go back out to Excel, Word and PowerPoint, a team se
 
 | Quest | Size | After |
 |---|---|---|
-| FC-Q40 Export a Folio workspace's sheets to .xlsx | M | FC-Q38 |
-| FC-Q41 Prove Excel files survive import and export | S | FC-Q40, FC-Q39 |
-| FC-Q42 Serve a workspace from your own machine over a local API | M | FC-Q34, FC-Q27 |
-| FC-Q43 Review agent proposals through the local API | S | FC-Q42, FC-Q25, FC-Q26, FC-Q30 |
-| FC-Q49 Ship a sample quarterly report people can try in five minutes | S | FC-Q34, FC-Q42 |
-| FC-Q10 Let AI agents read and propose edits through a scoped MCP server | M | FC-Q52, FC-Q27, FC-Q07 |
+| FC-Q10 Connect Claude, Codex or any MCP agent to your workspace with read and propose tools | L | FC-Q22, FC-Q27, FC-Q07 |
+| FC-Q40 Send your sheets back to Excel, with a public scoreboard of what survives the trip | L | FC-Q37, FC-Q39 |
+| FC-Q42 Run Folio Commons on your own machine and review agent proposals through its API | L | FC-Q32, FC-Q27, FC-Q25, FC-Q26, FC-Q08 |
+| FC-Q49 Ship a sample quarterly report people can try in five minutes | S | FC-Q32, FC-Q42 |
 | FC-Q55 Export a memo to Word with its numbers as they stand | M | FC-Q20, FC-Q54 |
-| FC-Q56 Export a slide to PowerPoint with a chart people can still edit | M | FC-Q06, FC-Q36, FC-Q40 |
-| FC-Q57 Publish an Office compatibility scoreboard anyone can read | S | FC-Q39, FC-Q41 |
+| FC-Q56 Export a slide to PowerPoint with a chart people can still edit | M | FC-Q06, FC-Q37, FC-Q40 |
+| FC-Q63 Import a PowerPoint deck and keep its charts connected to their data | L | FC-Q37, FC-Q39, FC-Q06 |
+| FC-Q65 Run Folio Commons on your own server with one container command, with backup and restore | M | FC-Q42, FC-Q32 |
+| FC-Q66 Watch a reference agent draft the quarterly commentary as proposals you review | M | FC-Q10, FC-Q49 |
+| FC-Q70 Bring in a real Excel workbook with every sheet, its number formats and named ranges | M | FC-Q37, FC-Q20, FC-Q22 |
 
 ### Wave 6 · Feb 16–Mar 1: Open it in the browser (2027-02-16 to 2027-03-01)
 
@@ -200,21 +183,17 @@ A small team runs Folio Commons on its own machine and does the whole edit, revi
 
 | Quest | Size | After |
 |---|---|---|
-| FC-Q44 Show the sheet, memo and slide side by side in the browser | M | FC-Q42, FC-Q20, FC-Q06 |
-| FC-Q45 Edit a cell in the browser and watch the memo and slide update | S | FC-Q44, FC-Q21 |
-| FC-Q46 Review agent edits in a side drawer | M | FC-Q44, FC-Q43 |
+| FC-Q11 Edit the same workspace with a teammate at the same time and see each other live | L | FC-Q44, FC-Q08 |
+| FC-Q12 Prove the whole journey works in a real browser, keyboard and screen reader included | L | FC-Q44, FC-Q46, FC-Q47, FC-Q49 |
+| FC-Q44 Open the sheet, memo and slide side by side in a browser and watch them update as you edit | L | FC-Q42, FC-Q20, FC-Q06, FC-Q21 |
+| FC-Q46 Review agent edits and undo from the browser without overwriting a teammate | L | FC-Q44, FC-Q42 |
 | FC-Q47 Click a number in a memo to see where it came from | S | FC-Q44, FC-Q22 |
-| FC-Q48 Test the whole edit, review and save journey in a real browser | M | FC-Q45, FC-Q46, FC-Q47, FC-Q49, FC-Q58 |
-| FC-Q12 Use the whole workspace with only a keyboard or a screen reader | M | FC-Q46, FC-Q48 |
-| FC-Q58 Undo from the browser and see clearly when it would overwrite a teammate | S | FC-Q44, FC-Q43 |
-| FC-Q59 Open, save and download a .folio.json file from the browser | S | FC-Q44, FC-Q34 |
-| FC-Q60 Bring in an Excel workbook from the browser and see what will not convert first | M | FC-Q44, FC-Q38, FC-Q39 |
-
-### Later quarters
-
-Kept as drafts and planned in detail when their quarter starts:
-
-- FC-Q11 Implement self-hosted real-time multi-user sync room protocol (Q2)
+| FC-Q59 Open, import, save and download files from the browser | L | FC-Q44, FC-Q32, FC-Q37, FC-Q39 |
+| FC-Q61 Write and edit the memo in the browser while its numbers stay live | M | FC-Q23, FC-Q44 |
+| FC-Q62 Lay out slides in the browser: move text and charts, pick the chart type and data | M | FC-Q06, FC-Q44 |
+| FC-Q64 Sign in and give teammates and agents their own roles on your server | L | FC-Q42, FC-Q27 |
+| FC-Q68 Export the finished report, memo and slides, as one PDF to send around | M | FC-Q20, FC-Q06, FC-Q42 |
+| FC-Q69 Browse earlier versions of the report and restore one safely | L | FC-Q08, FC-Q32, FC-Q44 |
 
 ## Decisions behind this roadmap
 
