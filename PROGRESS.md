@@ -24,6 +24,10 @@ This file tracks verified, merged repository state. Unmerged branches and planne
 
 - **2026-12-09 (Six-wave plan published on Tanduna):** The corrected six-wave plan (55 quests) passed review and is published on Tanduna; `tanduna/quarter-plan.json` records its publication and task IDs. README.md and ROADMAP.md state the publication status.
 
+## Isolated browser example
+
+[Harbor clinic](examples/briefing/README.md) exercises a linked literal, two local review decisions, a format warning and exact reopening of this example’s downloads. Run `npm run briefing` after installation. This is a local example with fixed actors. The full editor, formula updates and general file loader remain separate work.
+
 ## Up Next
 
 - The quarter's quests in [ROADMAP.md](ROADMAP.md), starting with the shared fixtures (FC-Q01 to FC-Q03) and the formula parser (FC-Q05).

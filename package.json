@@ -10,9 +10,11 @@
     "validate:quests": "node scripts/validate-quests.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "check": "npm run validate:repo && npm run validate:quests && npm run typecheck && npm test"
+    "check": "npm run validate:repo && npm run validate:quests && npm run typecheck && npm test",
+    "briefing": "node examples/briefing/build.mjs"
   },
   "devDependencies": {
+    "esbuild": "0.28.2",
     "typescript": "^5.7.3",
     "vitest": "^3.0.5"
   }
