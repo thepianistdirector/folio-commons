@@ -1,0 +1,29 @@
+{
+  "id": "minimum",
+  "sheetId": "rounds",
+  "cells": {
+    "B2": "12",
+    "B3": "8",
+    "B4": "10",
+    "C2": "=MIN(B2:B4)"
+  },
+  "edit": {
+    "coord": "B2",
+    "raw": "14"
+  },
+  "expected": {
+    "C2": 8
+  },
+  "memo": {
+    "paragraphId": "summary",
+    "segmentId": "visits",
+    "source": "rounds!C2",
+    "before": 8,
+    "after": 8,
+    "changed": false
+  },
+  "untouched": [
+    "rounds!B4",
+    "note/method"
+  ]
+}
