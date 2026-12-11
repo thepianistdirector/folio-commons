@@ -60,8 +60,11 @@ interface Bounds {
 // Sheet prefix: 'quoted name'! (with '' as an escaped quote) or a bare identifier!.
 const SHEET = String.raw`(?:'((?:[^']|'')+)'|([A-Za-z_][A-Za-z0-9_.]*))!`;
 const CELL = String.raw`(\$?[A-Za-z]+\$?[0-9]+)`;
+const COLUMN = String.raw`(\$?[A-Za-z]+)`;
+const ROW = String.raw`(\$?[0-9]+)`;
+const NAME = String.raw`([A-Za-z_][A-Za-z0-9_.]*)`;
 const REFERENCE_TOKEN = new RegExp(
-  String.raw`(?<![A-Za-z0-9_.'$!])(?:${SHEET})?${CELL}(?::${CELL})?(?![A-Za-z0-9_.]|\s*\()`,
+  String.raw`(?<![A-Za-z0-9_.'$!])(?:${SHEET})?(?:${CELL}(?::${CELL})?|${COLUMN}:${COLUMN}|${ROW}:${ROW}|${NAME})(?![A-Za-z0-9_.]|\s*\()`,
   "g",
 );
 
@@ -101,6 +104,7 @@ export interface ParsedFormulaReferences {
   references: FormulaReference[];
   /** Reference-shaped tokens outside the grid (e.g. `A0`, `A9999999`), kept so callers can report them. */
   invalid: string[];
+  unresolvedNames: string[];
 }
 
 /**
@@ -109,30 +113,51 @@ export interface ParsedFormulaReferences {
  * Ignores string literals and function names such as `LOG10(...)`.
  * Sheet names containing characters other than letters, digits, `_` and `.` must be quoted.
  */
-export function parseFormulaReferences(formula: string, defaultSheetId: string): ParsedFormulaReferences {
-  if (!formula.startsWith("=")) return { references: [], invalid: [] };
+export function parseFormulaReferences(
+  formula: string, defaultSheetId: string, names: Record<string, FormulaReference> = {},
+): ParsedFormulaReferences {
+  const unresolvedNames: string[] = [];
+  if (!formula.startsWith("=")) return { references: [], invalid: [], unresolvedNames };
   const body = blankStringLiterals(formula.slice(1));
   const references: FormulaReference[] = [];
   const invalid: string[] = [];
   const seen = new Set<string>();
 
   for (const match of body.matchAll(REFERENCE_TOKEN)) {
-    const sheetId = match[1] !== undefined ? match[1].replace(/''/g, "'") : (match[2] ?? defaultSheetId);
-    const start = parseCoord(match[3]!);
-    const end = match[4] === undefined ? start : parseCoord(match[4]);
-    if (!start || !end) {
+    let sheetId = match[1] !== undefined ? match[1].replace(/''/g, "'") : (match[2] ?? defaultSheetId);
+    let first = match[3]!;
+    let last = match[4] ?? first;
+    if (match[5]) {
+      first = match[5] + "1";
+      last = match[6] + String(MAX_ROW);
+    } else if (match[7]) {
+      first = "A" + match[7];
+      last = "XFD" + match[8];
+    } else if (match[9]) {
+      const name = match[9];
+      if (/^(TRUE|FALSE)$/i.test(name)) continue;
+      const binding = getOwn(names, name);
+      if (!binding) {
+        unresolvedNames.push(match[0]);
+        continue;
+      }
+      sheetId = binding.sheetId;
+      first = binding.start;
+      last = binding.end;
+    }
+    if (!parseCoord(first) || !parseCoord(last)) {
       invalid.push(match[0]);
       continue;
     }
-    const startCoord = match[3]!.replace(/\$/g, "").toUpperCase();
-    const endCoord = (match[4] ?? match[3]!).replace(/\$/g, "").toUpperCase();
+    const startCoord = first.replace(/\$/g, "").toUpperCase();
+    const endCoord = last.replace(/\$/g, "").toUpperCase();
     const key = `${sheetId}!${startCoord}:${endCoord}`;
     if (seen.has(key)) continue;
     seen.add(key);
     references.push({ sheetId, start: startCoord, end: endCoord });
   }
 
-  return { references, invalid };
+  return { references, invalid, unresolvedNames };
 }
 
 function toBounds(ref: FormulaReference): Bounds {
@@ -172,7 +197,7 @@ function buildDependentIndex(doc: FolioDocument): DependentIndex {
     for (const cell of Object.values(sheet.cells)) {
       if (cell.kind !== "formula") continue;
       const owner: CellRef = { sheetId: sheet.id, coord: cell.coord.toUpperCase() };
-      for (const ref of parseFormulaReferences(cell.raw, sheet.id).references) {
+      for (const ref of parseFormulaReferences(cell.raw, sheet.id, doc.names).references) {
         if (ref.start === ref.end) {
           const k = cellKey({ sheetId: ref.sheetId, coord: ref.start });
           const list = singles.get(k) ?? [];
@@ -337,6 +362,7 @@ function resolveInitialCells(doc: FolioDocument, target: BackwardTarget): CellRe
 }
 
 export function traceBackward(doc: FolioDocument, target: BackwardTarget): BackwardTrace {
+  const hops: BackwardTrace["hops"] = [];
   const rootCells: CellRef[] = [];
   const intermediateCells: CellRef[] = [];
   const missingTargets: CellRef[] = [];
@@ -351,7 +377,10 @@ export function traceBackward(doc: FolioDocument, target: BackwardTarget): Backw
   // A reference to an absent sheet is unresolved; a single cell absent from an existing sheet is a missing
   // target; a range only reads the cells that exist.
   function precedentsOf(owner: CellRef, raw: string): CellRef[] {
-    const parsed = parseFormulaReferences(raw, owner.sheetId);
+    const parsed = parseFormulaReferences(raw, owner.sheetId, doc.names);
+    for (const text of parsed.unresolvedNames) {
+      unresolvedReferences.push({ owner, text, reason: "missing_name" });
+    }
     for (const text of parsed.invalid) {
       unresolvedReferences.push({ owner, text, reason: "invalid_coordinate" });
     }
@@ -379,6 +408,7 @@ export function traceBackward(doc: FolioDocument, target: BackwardTarget): Backw
   }
 
   function enter(ref: CellRef): void {
+    hops.push({ from: stack.at(-1)?.ref ?? target, to: ref });
     const k = cellKey(ref);
     if (active.has(k)) {
       cycles.push(cycleFrom(stack, k, ref));
@@ -423,6 +453,7 @@ export function traceBackward(doc: FolioDocument, target: BackwardTarget): Backw
 
   return {
     target,
+    hops,
     rootCells,
     intermediateCells,
     missingTargets,

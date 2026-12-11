@@ -119,6 +119,7 @@ export interface FolioDocument {
   memos: Record<string, Memo>;
   slides: Record<string, Slide>;
   proposals: ChangeProposal[];
+  names?: Record<string, FormulaReference>;
 }
 
 export interface ForwardMemoRef {
@@ -167,11 +168,12 @@ export interface FormulaReference {
 export interface UnresolvedReference {
   owner: CellRef;
   text: string;
-  reason: "invalid_coordinate" | "missing_sheet";
+  reason: "invalid_coordinate" | "missing_sheet" | "missing_name";
 }
 
 export interface BackwardTrace {
   target: BackwardTarget;
+  hops: { from: BackwardTarget | CellRef; to: CellRef }[];
   rootCells: CellRef[];
   intermediateCells: CellRef[];
   missingTargets: CellRef[];
