@@ -22,7 +22,7 @@ export interface Sheet {
 }
 
 export type MemoSegment =
-  | { kind: "text"; text: string }
+  | { kind: "text"; text: string; id?: string }
   | { kind: "cell_ref"; id: string; target: CellRef; format?: string };
 
 export interface MemoParagraph {
@@ -86,7 +86,16 @@ export interface UpdateSlidePresentationOpPayload {
   nextChartType?: "bar" | "line" | "pie";
 }
 
-export type OperationPayload = SetCellOpPayload | UpdateSlidePresentationOpPayload;
+export interface UpdateMemoTextOpPayload {
+  opId: string;
+  kind: "update_memo_text";
+  memoId: string;
+  paragraphId: string;
+  segmentId: string;
+  nextText: string;
+}
+
+export type OperationPayload = SetCellOpPayload | UpdateSlidePresentationOpPayload | UpdateMemoTextOpPayload;
 
 export type TypedOperation = OperationPayload & {
   actor: Actor;

@@ -20,6 +20,15 @@ export class PermissionError extends Error {
   }
 }
 
+export class MemoTextTargetError extends Error {
+  readonly code = "INVALID_MEMO_TEXT_TARGET";
+
+  constructor() {
+    super("Choose a single text segment with a unique ID in this paragraph.");
+    this.name = "MemoTextTargetError";
+  }
+}
+
 export class StaleRevisionError extends Error {
   readonly code: "STALE_BASE_REVISION";
 
@@ -94,6 +103,14 @@ export function applyHumanOperation(doc: FolioDocument, op: TypedOperation): Fol
       raw: op.nextRaw,
       value: op.nextValue,
     };
+  } else if (op.kind === "update_memo_text") {
+    const memo = getOwn(next.memos, op.memoId);
+    const paragraphs = memo?.paragraphs.filter(p => p.id === op.paragraphId);
+    if (paragraphs?.length !== 1 || !op.segmentId) throw new MemoTextTargetError();
+    const matches = paragraphs[0]!.segments.filter(s => s.id === op.segmentId);
+    const segment = matches[0];
+    if (matches.length !== 1 || segment?.kind !== "text") throw new MemoTextTargetError();
+    segment.text = op.nextText;
   } else if (op.kind === "update_slide_presentation") {
     const slide = getOwn(next.slides, op.slideId);
     const chart = slide?.charts.find((c) => c.id === op.chartId);
