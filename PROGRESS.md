@@ -8,6 +8,10 @@ This file tracks verified, merged repository state. Unmerged branches and planne
 - **Tracking issue:** [Issue #1 — Roadmap Execution: Launch Readiness & v0.1 Vertical Slice](https://github.com/thepianistdirector/folio-commons/issues/1)
 - **License detection:** `gh api repos/thepianistdirector/folio-commons/license --jq .license.spdx_id` returns `AGPL-3.0`.
 
+## Isolated browser example
+
+[Harbor clinic](examples/briefing/README.md) exercises a linked literal, two local review decisions, a format warning and exact reopening of this example’s downloads. Run `npm run briefing` after installation. This is a local example with fixed actors. The full editor, formula updates and general file loader remain separate work.
+
 ## Completed & Verified
 
 - **2026-12-08 (Owner Interview):** Recorded project direction (`scope: project:folio-commons`) covering 12-month north star (self-hosted real-time collaborative web app), first users/contributors (technical teams/analysts + agent developers), `v0.1` vertical slice target, and out-of-scope boundary (hosted cloud SaaS out; complex Office `.xlsx`/`.docx`/`.pptx` import/export in from the start).
@@ -23,10 +27,6 @@ This file tracks verified, merged repository state. Unmerged branches and planne
 - **2026-12-08 (Plan review fixes and Tanduna files):** Applied the Tanduna plan review findings to `tanduna/quests.json` (FC-Q26 may edit the proposal review module; actor header for the local API in FC-Q42 and its use in FC-Q58; FC-Q32 may extend the package schema; concrete checks for FC-Q44, FC-Q45, FC-Q49 and FC-Q55; FC-Q51 also waits for FC-Q16). Added `tanduna/quarter-plan.json` with the six-wave grouping to apply once Tanduna can re-plan published quests, and moved the illustrations to `docs/assets/tanduna/` with `images.json` (file, alt text, cover).
 
 - **2026-12-09 (Six-wave plan published on Tanduna):** The corrected six-wave plan (55 quests) passed review and is published on Tanduna; `tanduna/quarter-plan.json` records its publication and task IDs. README.md and ROADMAP.md state the publication status.
-
-## Isolated browser example
-
-[Harbor clinic](examples/briefing/README.md) exercises a linked literal, two local review decisions, a format warning and exact reopening of this example’s downloads. Run `npm run briefing` after installation. This is a local example with fixed actors. The full editor, formula updates and general file loader remain separate work.
 
 ## Up Next
 
