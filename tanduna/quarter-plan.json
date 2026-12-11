@@ -2,14 +2,14 @@
   "schema_version": 1,
   "project": "folio-commons",
   "quarter": "2026-12-08/2027-03-01",
-  "note": "The quarter's six two-week waves. FC-Q01, FC-Q02, FC-Q03 and FC-Q09 are published on Tanduna in an earlier two-wave plan; the other 40 quests are published in the consolidated plan (tandunaPublication), which replaced the six-wave plan of 55 smaller quests (supersededPublication). Quest details live in tanduna/quests.json.",
+  "note": "Six delivery demos group eight active published waves. The two foundation waves contribute to demo one. Preserve both publications and all retired IDs. The catalog includes four prerequisites stated in briefs across publication boundaries.",
   "waves": [
     {
       "id": "W1",
       "name": "Wave 1 · Dec 8–21: Formulas calculate",
       "start": "2026-12-08",
       "end": "2026-12-21",
-      "outcome": "Everyone builds against the same agreed examples, a sheet's formulas calculate and explain their errors, memos show live formatted numbers, and any number can be traced back to its sources.",
+      "outcome": "Read 12 visits in a memo, trace them to a cell and edit the wording. Show a format warning and a formula error separately.",
       "quests": [
         "FC-Q01",
         "FC-Q02",
@@ -26,7 +26,7 @@
       "name": "Wave 2 · Dec 22–Jan 4: Memos and slides follow the numbers",
       "start": "2026-12-22",
       "end": "2027-01-04",
-      "outcome": "Change one cell and every linked sentence and chart updates, with each number traceable to its source in plain words.",
+      "outcome": "Correct 12 visits to 14. Compare the dependent total, memo and chart with an unchanged paragraph and a second series.",
       "quests": [
         "FC-Q06",
         "FC-Q14",
@@ -41,7 +41,7 @@
       "name": "Wave 3 · Jan 5–18: Agents propose, people decide",
       "start": "2027-01-05",
       "end": "2027-01-18",
-      "outcome": "An agent's edits arrive as a proposal a person can preview, read in plain words and accept or reject item by item, within the limits the team set.",
+      "outcome": "Preview two suggestions, accept a title and refuse a count. Read who decided each item and surface a stale suggestion.",
       "quests": [
         "FC-Q07",
         "FC-Q25",
@@ -54,7 +54,7 @@
       "name": "Wave 4 · Jan 19–Feb 1: Undo and save are safe",
       "start": "2027-01-19",
       "end": "2027-02-01",
-      "outcome": "Undo never erases a teammate's work, a workspace saves to one open file that reopens exactly, and Excel formulas and Word memos come in.",
+      "outcome": "Reopen the briefing with its decision trail. Try undo after a competing correction and inspect import warnings before conversion.",
       "quests": [
         "FC-Q08",
         "FC-Q32",
@@ -68,7 +68,7 @@
       "name": "Wave 5 · Feb 2–15: Office files and agents plug in",
       "start": "2027-02-02",
       "end": "2027-02-15",
-      "outcome": "Workbooks, memos and slides go back out to Excel, Word and PowerPoint, a team serves its workspace locally, and agents connect through MCP.",
+      "outcome": "Run locally, draft through MCP and restore a backup. Reopen each Office sample and record retained fields and diagnosed losses.",
       "quests": [
         "FC-Q10",
         "FC-Q40",
@@ -87,7 +87,7 @@
       "name": "Wave 6 · Feb 16–Mar 1: Open it in the browser",
       "start": "2027-02-16",
       "end": "2027-03-01",
-      "outcome": "A small team runs Folio Commons on its own machine and does the whole edit, review, undo, import and save loop in a browser, keyboard included.",
+      "outcome": "Use the keyboard to review the pack. Reconnect a second editor, resolve a collision and reopen the download before sharing a PDF.",
       "quests": [
         "FC-Q11",
         "FC-Q12",
@@ -210,5 +210,11 @@
       "FC-Q60": "tsk_4a12f861ca046437d13bc8f959d8f49c"
     },
     "note": "Every quest of this plan was superseded on 2026-12-09 by a quest of the consolidated plan."
+  },
+  "foundationTaskIds": {
+    "FC-Q01": "tsk_4112fa7f044a3c7ff50c37deef61741d",
+    "FC-Q02": "tsk_4a84cec645859fdfce42fa171dc54a30",
+    "FC-Q03": "tsk_18ae87f23907548ef065089a6e101707",
+    "FC-Q09": "tsk_12405cedfcc47180d5eac3f87c2ac66b"
   }
 }

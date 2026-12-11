@@ -154,6 +154,35 @@ for (const id of questMap.keys()) {
   }
 }
 
+const plan = JSON.parse(fs.readFileSync("tanduna/quarter-plan.json", "utf8"));
+const published = { ...plan.foundationTaskIds, ...plan.tandunaPublication.taskIds };
+const archived = new Set(Object.values(plan.supersededPublication.taskIds));
+const ids = new Set();
+const issues = new Set();
+if (Object.keys(published).length !== seenIds.size || plan.waves.length !== data.waves.length) {
+  errors.push("Publication or wave count differs from the active catalog");
+}
+for (const [i, w] of data.waves.entries()) {
+  const group = plan.waves[i];
+  const members = data.quests.filter(q => q.wave === w.id).map(q => q.id);
+  if (!group || w.id !== group.id || w.name !== group.name || w.outcome !== group.outcome ||
+      w.window !== [group.start, group.end].join("/") || members.join() !== group.quests.join()) {
+    errors.push(`${w.id}: quarter plan and catalog disagree`);
+  }
+}
+for (const q of data.quests) {
+  const task = published[q.id];
+  if (!/^tsk_[a-f0-9]{32}$/.test(task) || ids.has(task) || archived.has(task)) {
+    errors.push(`${q.id}: missing, duplicate or retired task`);
+  }
+  ids.add(task);
+  if (!Number.isInteger(q.issue) || q.issue <= 0 || issues.has(q.issue)) errors.push(`${q.id}: invalid issue`);
+  issues.add(q.issue);
+  if (!Number.isInteger(q.max_changed_lines) || q.max_changed_lines <= 0 ||
+      !q.first_check?.trim() || !q.excludes?.trim()) errors.push(`${q.id}: incomplete review brief`);
+  if (new Set(q.depends_on).size !== q.depends_on.length) errors.push(`${q.id}: duplicate dependency`);
+}
+
 if (errors.length > 0) {
   console.error("Quest validation FAILED:");
   for (const e of errors) console.error(`  - ${e}`);
