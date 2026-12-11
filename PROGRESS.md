@@ -26,6 +26,10 @@ This file tracks verified, merged repository state. Unmerged branches and planne
 
 - **2026-12-09 (Quarter consolidated into 40 bigger quests):** Following the owner's quality review, `tanduna/quests.json` now holds 44 quests: 18 groups of small quests that were steps of one change are merged into one quest each, 11 are kept, and 11 are new or re-scoped (lookup and date functions, full .xlsx import, .pptx import with live charts, container self-hosting with backup, accounts and roles, a reference MCP agent, PDF export, version history, the browser memo and slide editors, and live multi-user rooms). Quests may carry `max_changed_lines` above their size default with the reason in the quest. The 40 non-Foundation quests are published on Tanduna as one plan and every quest of the six-wave plan is superseded with a pointer to its replacement; `tanduna/quarter-plan.json` records both publications. The 26 GitHub issues of merged-away quests are closed with a link to the quest that absorbed them.
 
+## Public plan checked on 2026-12-11
+
+The public project lists 44 active quests in eight waves, with 55 replacements excluded. Seven were open, 37 waiting and none completed. At `b4e303bf`, `npm ci && npm run check` passed 16 core tests on Node 24. The 60 catalog entries at that commit included future work. See the [reconciliation](ROADMAP.md) for the current grouping.
+
 ## Up Next
 
 - The quarter's quests in [ROADMAP.md](ROADMAP.md), starting with the shared fixtures (FC-Q01 to FC-Q03) and the formula parser (FC-Q05).
