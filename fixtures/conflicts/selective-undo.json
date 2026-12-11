@@ -1,0 +1,63 @@
+{
+  "id": "selective-undo",
+  "baseRevision": 0,
+  "cells": {
+    "rounds!B2": 12,
+    "rounds!B3": 8
+  },
+  "operations": [
+    {
+      "actor": {
+        "role": "human",
+        "id": "Nora"
+      },
+      "baseRevision": 0,
+      "opId": "Nora14",
+      "kind": "set_cell",
+      "target": {
+        "sheetId": "rounds",
+        "coord": "B2"
+      },
+      "nextKind": "literal",
+      "nextRaw": "14",
+      "nextValue": 14
+    },
+    {
+      "actor": {
+        "role": "human",
+        "id": "Sam"
+      },
+      "baseRevision": 1,
+      "opId": "Sam9",
+      "kind": "set_cell",
+      "target": {
+        "sheetId": "rounds",
+        "coord": "B3"
+      },
+      "nextKind": "literal",
+      "nextRaw": "9",
+      "nextValue": 9
+    },
+    {
+      "action": "undo",
+      "actor": {
+        "id": "Nora",
+        "role": "human"
+      },
+      "baseRevision": 2
+    }
+  ],
+  "expected": {
+    "revision": 3,
+    "diagnostic": null,
+    "cells": {
+      "rounds!B2": 12,
+      "rounds!B3": 9
+    },
+    "untouched": [
+      "note/method",
+      "board/count/title"
+    ],
+    "undone": "Nora14"
+  }
+}

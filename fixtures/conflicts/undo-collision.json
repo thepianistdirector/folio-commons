@@ -1,0 +1,66 @@
+{
+  "id": "undo-collision",
+  "baseRevision": 0,
+  "cells": {
+    "rounds!B2": 12,
+    "rounds!B3": 8
+  },
+  "operations": [
+    {
+      "actor": {
+        "role": "human",
+        "id": "Nora"
+      },
+      "baseRevision": 0,
+      "opId": "Nora14",
+      "kind": "set_cell",
+      "target": {
+        "sheetId": "rounds",
+        "coord": "B2"
+      },
+      "nextKind": "literal",
+      "nextRaw": "14",
+      "nextValue": 14
+    },
+    {
+      "actor": {
+        "role": "human",
+        "id": "Sam"
+      },
+      "baseRevision": 1,
+      "opId": "Sam15",
+      "kind": "set_cell",
+      "target": {
+        "sheetId": "rounds",
+        "coord": "B2"
+      },
+      "nextKind": "literal",
+      "nextRaw": "15",
+      "nextValue": 15
+    },
+    {
+      "action": "undo",
+      "actor": {
+        "id": "Nora",
+        "role": "human"
+      },
+      "baseRevision": 2
+    }
+  ],
+  "expected": {
+    "revision": 2,
+    "diagnostic": "conflict",
+    "cells": {
+      "rounds!B2": 15,
+      "rounds!B3": 8
+    },
+    "untouched": [
+      "note/method",
+      "board/count/title"
+    ],
+    "compare": [
+      15,
+      12
+    ]
+  }
+}

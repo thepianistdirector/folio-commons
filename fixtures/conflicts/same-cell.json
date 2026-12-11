@@ -1,0 +1,58 @@
+{
+  "id": "same-cell",
+  "baseRevision": 0,
+  "cells": {
+    "rounds!B2": 12,
+    "rounds!B3": 8
+  },
+  "operations": [
+    {
+      "actor": {
+        "role": "human",
+        "id": "Nora"
+      },
+      "baseRevision": 0,
+      "opId": "Nora14",
+      "kind": "set_cell",
+      "target": {
+        "sheetId": "rounds",
+        "coord": "B2"
+      },
+      "nextKind": "literal",
+      "nextRaw": "14",
+      "nextValue": 14
+    },
+    {
+      "actor": {
+        "role": "human",
+        "id": "Sam"
+      },
+      "baseRevision": 0,
+      "opId": "Sam15",
+      "kind": "set_cell",
+      "target": {
+        "sheetId": "rounds",
+        "coord": "B2"
+      },
+      "nextKind": "literal",
+      "nextRaw": "15",
+      "nextValue": 15
+    }
+  ],
+  "expected": {
+    "revision": 1,
+    "diagnostic": "STALE_BASE_REVISION",
+    "cells": {
+      "rounds!B2": 14,
+      "rounds!B3": 8
+    },
+    "untouched": [
+      "note/method",
+      "board/count/title"
+    ],
+    "compare": [
+      14,
+      15
+    ]
+  }
+}
