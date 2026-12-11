@@ -18,6 +18,19 @@ npm run check
 
 Look for three passing examples in the filtered run. [Open their source](packages/core/tests/model-provenance-proposals.test.ts) to inspect the inputs and expected results. The last command checks the repository, quest graph, types and full test suite.
 
+## Try the browser draft
+
+The [Harbor clinic example](https://github.com/thepianistdirector/folio-commons/pull/83) is a separate draft. In a fresh directory, use its branch to try both roles on one computer.
+
+```sh
+git clone --branch codex/clinic-briefing --single-branch https://github.com/thepianistdirector/folio-commons.git clinic-demo
+cd clinic-demo
+npm ci
+npm run briefing
+```
+
+Open `dist/briefing.html`, correct 12 visits to 14, then accept the new slide title and keep 14 when the assistant suggests 18. Download the file and reopen it in another tab. Check who refused the change and why the custom format shows a warning. Only this example’s own unmodified downloads reopen here.
+
 ## Read the result like a reviewer
 
 The example stores **1,200** in Revenue B2 and **800** in B3. B4 contains `=SUM(B2:B3)` and a stored total of **2,000**.
@@ -30,6 +43,6 @@ The example stores **1,200** in Revenue B2 and **800** in B3. B4 contains `=SUM(
 
 ## Make a first contribution
 
-Start with [FC-Q01](https://github.com/thepianistdirector/folio-commons/issues/3). Write down the expected total and the sentence that changes, then break the reference and expect a visible error. Keep the calculator out of this fixture. Check the [live claim](https://tanduna.com/projects/folio-commons) and [contribution guide](CONTRIBUTING.md) before starting.
+See [FC-Q01](https://github.com/thepianistdirector/folio-commons/issues/3) and the [fixture draft](https://github.com/thepianistdirector/folio-commons/pull/86). Recheck the expected totals by hand and try a broken reference. If a draft already covers the task, review its cases before opening another PR. Check the [live claim](https://tanduna.com/projects/folio-commons) and [contribution guide](CONTRIBUTING.md) before starting.
 
 This project is licensed under [GNU AGPL-3.0](LICENSE). Teams will run it on their own machines. Operating a hosted suite for customers is outside the project.
