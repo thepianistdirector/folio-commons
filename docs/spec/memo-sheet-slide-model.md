@@ -33,3 +33,11 @@ Planned, not yet implemented: `update_memo_text` (replace a memo text segment wi
 - **Forward (`traceForward(doc, sourceCell)`):** Finds every formula that reads the source (exact references, or ranges that contain it), traverses transitive dependents while detecting cycles, and collects every linked memo `cell_ref`, slide chart series, and slide text `cell_ref`.
 - **Backward (`traceBackward(doc, target)`):** Resolves a formula cell, memo `cell_ref`, slide chart series, or slide text `cell_ref` back to its root literal source cells. A single-cell reference to an absent cell on an existing sheet is reported in `missingTargets`; a range reads only the cells that exist. Out-of-grid tokens and any reference to a missing sheet are reported in `unresolvedReferences`, and cycles in `cycles`, without inventing fallback values.
 - Both traversals are iterative, so long dependency chains cannot overflow the call stack.
+
+## 4. Single expressions
+
+`parseFormula(raw, defaultSheetId)` reads an initial equals sign, numbers (including scientific notation), double-quoted text (double a quote to escape it), TRUE/FALSE, cell addresses, rectangular ranges, calls with comma-separated arguments and parentheses. Unqualified cells use the supplied sheet ID, which defaults to an empty string. The second range endpoint inherits the first sheet. Addresses keep absolute row and column flags.
+
+From tightest to loosest, prefix signs bind before powers, then multiplication and division, addition and subtraction, text joining with `&`, then comparisons. Binary operators group left. Thus `=-A1^2` squares the negated value. Malformed or excessively complex input yields `#PARSE!` with a zero-based UTF-16 offset including the initial equals sign. Limits are 1,024 tokens and 128 nested expression levels.
+
+`evaluate(tree, lookup)` reads scalar values. With B2 equal to 14, `=B2*2+8` gives 36. A blank is zero in arithmetic or empty in joins. Text comparison ignores case. Lookup error codes propagate, while a quoted error label is plain text. Division by zero returns `#DIV/0!`. Calls, standalone ranges and non-finite results return `#UNSUPPORTED!`. Recalculating a whole sheet and implementing functions are separate steps.
