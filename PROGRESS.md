@@ -43,3 +43,7 @@ Approve a selection of two or three sites. The reader receives only aliases by p
 ### Local comparison editor
 
 Build with `npm run studio` and [follow the three-site example](packages/briefing/README.md). Edit the sheet, memo and slide in one offline HTML file. Download and reopen the private archive to keep edits and history. The recommendation updates separately from the author's text.
+
+### Selective exchange in the local editor
+
+The [two-session exercise](packages/briefing/README.md#return-a-challenge-without-sharing-your-project) shares only selected figures, preserves an approved copy and tests a human correction against a returned proposal. Run `npm run test:studio` with a local Chromium executable. No approval or project is transmitted automatically.

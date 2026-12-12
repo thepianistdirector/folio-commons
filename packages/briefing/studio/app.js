@@ -1,3 +1,4 @@
+import { exchange, describe } from "./exchange.js";
 import { analyze, sample, parseTable, sheetDocument } from "../src/model.js";
 import { amend, archive, availableEvents, openArchive, project, workspace } from "../src/review.js";
 import { localReview } from "../src/operations.js";
@@ -152,7 +153,7 @@ function render() {
     ? "Recheck your argument against the current model before sharing." : "";
   el("history").replaceChildren(...state.log.map((e, i) => {
     const li = document.createElement("li");
-    li.textContent = `${i + 1} · ${e.actor} · ${e.kind === "amend" ? e.change.field : e.kind}`;
+    li.textContent = `${i + 1} · ${e.actor} · ${describe(e)}`;
     return li;
   }).reverse());
 }
@@ -203,3 +204,5 @@ el("restore").onchange = async e => {
 };
 window.addEventListener("beforeunload", e => { if (dirty || [...inputs].some(([input, get]) => input.value !== String(get()))) e.preventDefault(); });
 render();
+
+exchange({ el, say, download, commit, current: () => state });

@@ -73,3 +73,15 @@ p,li,output{overflow-wrap:anywhere}
 [hidden]{display:none!important}
 @media(max-width:910px){.workspace{grid-template-columns:1fr}.meta{text-align:left}.heading{align-items:flex-start}}
 @media(max-width:580px){main,nav{padding:13px}.card{padding:16px 12px}.tools{gap:6px}button,select{padding:8px;font-size:13px}th{font-size:11px;padding:6px 2px}td input,td button{padding:10px 4px}.slide{padding:16px}#title{font-size:25px}.bar{grid-template-columns:26% 1fr 22%}}
+#sharing,#review,#reader{width:min(560px,96vw)}
+#reader::backdrop{background:#e8eff7}
+#options label,#selection label{display:flex;align-items:center;gap:12px;margin:7px 0;border-bottom:1px solid var(--line);padding:8px 0;overflow-wrap:anywhere}
+#options input{margin-left:auto;width:8em;min-width:0}
+#options span{min-width:0}
+#reader h3{margin:0;font-size:16px}
+#suggestTitle,#editions{width:100%}
+#outcome,#basis{color:var(--blue);font-weight:600}
+#changes article{border-top:1px solid var(--line);padding:12px 0}
+#changes button{margin-right:8px}
+button:disabled{opacity:.52;cursor:default;box-shadow:none}
+#readerState,#reviewState,#shareState{font-size:14px;color:#854100}
