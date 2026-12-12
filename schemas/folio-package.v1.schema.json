@@ -14,6 +14,7 @@
     "memos": {"type":"object","additionalProperties":{"$ref":"#/$defs/memo"}},
     "slides": {"type":"object","additionalProperties":{"$ref":"#/$defs/slide"}},
     "proposals": {"type":"array","items":{"$ref":"#/$defs/proposal"},"minItems":0},
+    "names": {"type":"object","additionalProperties":{"$ref":"#/$defs/rectangle"}},
     "history": {"type":"array","items":{"$ref":"#/$defs/change"},"minItems":0},
     "decisions": {"type":"array","items":{"$ref":"#/$defs/decision"},"minItems":0}
   },
@@ -135,7 +136,30 @@
         "nextChartType": {"enum":["bar","line","pie"]}
       }
     },
-    "operation": {"oneOf":[{"$ref":"#/$defs/edit"},{"$ref":"#/$defs/presentation"}]},
+    "rectangle": {
+      "type": "object",
+      "required": ["sheetId","start","end"],
+      "additionalProperties": false,
+      "properties": {
+        "sheetId": {"type":"string","minLength":1},
+        "start": {"type":"string","pattern":"^[A-Z]{1,3}[1-9][0-9]{0,6}$"},
+        "end": {"type":"string","pattern":"^[A-Z]{1,3}[1-9][0-9]{0,6}$"}
+      }
+    },
+    "wording": {
+      "type": "object",
+      "required": ["opId","kind","memoId","paragraphId","segmentId","nextText"],
+      "additionalProperties": false,
+      "properties": {
+        "opId": {"type":"string","minLength":1},
+        "kind": {"const":"update_memo_text"},
+        "memoId": {"type":"string","minLength":1},
+        "paragraphId": {"type":"string","minLength":1},
+        "segmentId": {"type":"string","minLength":1},
+        "nextText": {"type":"string"}
+      }
+    },
+    "operation": {"oneOf":[{"$ref":"#/$defs/edit"},{"$ref":"#/$defs/presentation"},{"$ref":"#/$defs/wording"}]},
     "item": {
       "type": "object",
       "required": ["operation","status"],

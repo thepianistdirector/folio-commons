@@ -49,15 +49,29 @@ function integrity(doc) {
     const sheet = own(doc.sheets, ref.sheetId);
     return sheet && own(sheet.cells, ref.coord);
   };
-  const operation = op => op.kind === "set_cell" ? resolves(op.target)
-    : own(doc.slides, op.slideId)?.charts?.some(c => c.id === op.chartId);
+  const operation = op => {
+    if (op.kind === "set_cell") return resolves(op.target);
+    if (op.kind === "update_slide_presentation") {
+      return own(doc.slides, op.slideId)?.charts?.some(c => c.id === op.chartId);
+    }
+    const paragraphs = own(doc.memos, op.memoId)?.paragraphs?.filter(p => p.id === op.paragraphId);
+    if (paragraphs?.length !== 1) return false;
+    const matches = paragraphs[0].segments.filter(s => s.id === op.segmentId);
+    return matches.length === 1 && matches[0].kind === "text";
+  };
+  const inGrid = coord => {
+    const [, col, row] = /^([A-Z]{1,3})([1-9][0-9]{0,6})$/.exec(coord) ?? [];
+    return col && Number(row) <= 1048576 && (col.length < 3 || col <= "XFD");
+  };
+  for (const [name, range] of Object.entries(doc.names ?? {})) {
+    if (!own(doc.sheets, range.sheetId) || !inGrid(range.start) || !inGrid(range.end)) return "/names/" + name;
+  }
   for (const group of [doc.sheets, doc.memos, doc.slides]) {
     for (const [key, node] of Object.entries(group)) if (key !== node.id) return key;
   }
   for (const sheet of Object.values(doc.sheets)) {
     for (const [key, cell] of Object.entries(sheet.cells)) {
-      const [, col, row] = /^([A-Z]+)([0-9]+)$/.exec(key) ?? [];
-      if (key !== cell.coord || Number(row) > 1048576 || (col.length === 3 && col > "XFD")) return sheet.id + "!" + key;
+      if (key !== cell.coord || !inGrid(key)) return sheet.id + "!" + key;
     }
   }
   function checkBlocks(blocks) {
