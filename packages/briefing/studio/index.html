@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Location study · Folio Commons</title>
+<style>/* styles */</style>
+<header><nav aria-label="Project">
+  <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#c4ddff" d="M2 6h9v24H2zM13 2h17v8H13zM13 13h12v8H13z"/></svg> Folio Commons</div>
+  <div class="tools">
+    <button id="new">New</button><button id="example">Example</button>
+    <button id="open">Open</button><input id="restore" type="file" accept=".json" hidden>
+    <button id="save" class="sky">Save private copy</button>
+  </div>
+</nav></header>
+<main>
+  <div class="heading row">
+    <div><div class="kicker">Site selection &nbsp; / &nbsp; Local workspace</div>
+    <h1>Where should we open?</h1></div>
+    <div class="meta"><span id="revision"></span><span id="units"></span></div>
+  </div>
+  <p id="status" role="status">Try raising East rent from 12 to 14. Press Enter or leave the cell to update the brief.</p>
+  <div class="workspace">
+    <div class="stack">
+      <section class="card">
+        <div class="row"><h2><i>01</i> Sheet</h2><span class="sub">Income before rent</span></div>
+        <table aria-label="Location model">
+          <thead><tr><th></th><th>A · Site</th><th>B · Rent</th><th>C · Income</th><th>D · Margin</th></tr></thead>
+          <tbody id="grid"></tbody>
+        </table>
+        <div class="formula"><span>ƒx</span> <output id="formula"></output></div>
+        <p class="sub">Choose a margin to trace the amount into the memo and slide.</p>
+      </section>
+      <section class="card memo">
+        <h2><i>02</i> Decision memo</h2>
+        <p id="finding"></p><p id="evidence"></p>
+        <label for="memo">Your argument</label>
+        <textarea id="memo" maxlength="4000" rows="3" placeholder="What else should the team consider?"></textarea>
+        <span class="sub" id="caution"></span>
+        <details><summary>Private notes</summary>
+        <label for="privateNote">Keep on this device</label>
+        <textarea id="privateNote" rows="2" maxlength="4000"></textarea></details>
+      </section>
+    </div>
+    <div class="stack">
+      <section class="card">
+        <div class="row"><h2><i>03</i> Presentation</h2>
+        <select id="chart" aria-label="Chart layout"><option value="bar">Bars</option><option value="column">Columns</option></select></div>
+        <div class="slide">
+          <div class="row"><span>Location study</span><span>01 / 01</span></div>
+          <input id="title" aria-label="Slide title" maxlength="100">
+          <div id="bars"></div><p id="caption"></p>
+        </div>
+        <p class="sub">Edit the title on the slide. Bars show the magnitude of each margin.</p>
+      </section>
+      <section class="card assistant">
+        <h2><i>✦</i> Local analyst</h2>
+        <p id="insight"></p><p class="sub">Calculated here from your sheet. No data is sent.</p>
+      </section>
+      <details class="card"><summary>Revision history</summary><ol id="history"></ol></details>
+    </div>
+  </div>
+  <footer>Local example · Save before leaving. Private files include notes and edit history.</footer>
+</main>
+<dialog id="intake" aria-labelledby="createTitle">
+  <h2 id="createTitle">Start a new comparison</h2>
+  <p>Enter three rows, one per location. Separate site, rent and income with commas or tabs. Use whole numbers without currency marks.</p>
+  <label for="table">Site, rent, income</label>
+  <textarea id="table" rows="5" placeholder="North,12,25&#10;Central,10,22&#10;South,9,19"></textarea>
+  <label for="unit">All amounts in</label>
+  <select id="unit"><option value="thousands/month">Thousands per month</option><option value="units/month">Units per month</option></select>
+  <p role="alert" id="error"></p>
+  <div class="tools"><button id="cancel">Cancel</button><button id="create" class="primary">Create project</button></div>
+</dialog>
+<script>/* editor */</script>
+</html>
