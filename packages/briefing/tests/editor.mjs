@@ -36,16 +36,27 @@ test("guard the first edit, refuse damaged archives and continue from a full his
   assert.equal(await page.inputValue("#memo"), "keep");
   assert.match(await page.innerText("#status"), /Could not open/);
 
+  await open(Buffer.concat([Buffer.from([239, 187, 191]), valid]));
+  await page.waitForFunction(() => document.querySelector("#status").textContent.includes("byte order mark"));
+  assert.equal(await page.inputValue("#memo"), "keep");
   const archive = JSON.parse(valid);
-  for (let i = 1; i < 200; i++) {
+  archive.log.push({ kind: "amend", change: { field: "rent", row: 0, value: 14 }, actor: "Editor" });
+  archive.book.rows[0].rent = 14;
+  for (let i = 2; i < 200; i++) {
     archive.log.push({ kind: "amend", change: { field: "title", value: "Study " + i }, actor: "Editor" });
   }
   archive.book.revision = 200;
   archive.book.title = "Study 199";
   await open(Buffer.from(JSON.stringify(archive, null, 2)));
   await page.waitForFunction(() => document.querySelector("#title").value === "Study 199");
+  assert.match(await page.innerText("#caution"), /Recheck/);
   await page.click("#continue");
-  await page.fill("#rent0", "14");
+  assert.match(await page.innerText("#caution"), /Recheck/);
+  const [fresh] = await Promise.all([page.waitForEvent("download"), page.click("#save")]);
+  await open(await readFile(await fresh.path()));
+  await page.waitForFunction(() => document.querySelector("#status").textContent.includes("opened"));
+  assert.match(await page.innerText("#caution"), /Recheck/);
+  await page.fill("#rent0", "15");
   await page.press("#rent0", "Enter");
   assert.match(await page.innerText("#finding"), /West/);
   assert.equal(await page.inputValue("#memo"), "keep");

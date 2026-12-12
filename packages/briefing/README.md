@@ -8,7 +8,9 @@ Run `npm ci && npm run studio` with Node 22+ at the repository root. Open `dist/
 2. Edit the slide title, switch to columns and add a private note. Choose **Save private copy** and check the download. Open the same HTML in another tab and use **Open** to restore that exact JSON. Check the history, the text and the chart.
 3. Choose **New** to enter or paste three unquoted rows such as `North,12,25`, `Central,10,22` and `South,9,19`, each on a separate line. Select the monthly unit. Try a currency symbol in the rent and correct the reported value before creating the project.
 
-Edits commit when you leave an input. Press Escape first to discard the current field. Save before leaving. There is no automatic storage. A private archive contains **everything**, including notes and previous edits. Keep the original bytes. Reformatting the file breaks replay. At 200 events, save and verify your download. **Continue in a new archive** keeps the current snapshot and starts a new log. Open the earlier archive to inspect its decisions. Issue new reader copies for further changes. This example has three fixed calculations, a short memo and one slide. Office imports, general formulas and shared rooms are still roadmap work.
+Edits commit when you leave an input. Press Escape first to discard the current field. Save before leaving. There is no automatic storage. A private archive contains **everything**, including notes and previous edits. Keep the original bytes. Reformatting the file breaks replay. The limit is 200 events. Each edition reserves space for a decision on each selected rent and the title. When space runs low, save and verify your download. **Continue in a new archive** keeps the current snapshot and starts a new log. Open the earlier archive to inspect its decisions. Issue new reader copies for further changes. This example has three fixed calculations, a short memo and one slide. Office imports, general formulas and shared rooms are still roadmap work.
+
+Run `CHROMIUM_PATH=/usr/bin/chromium npm run test:editor` to check first-edit protection, damaged UTF-8, keyboard recovery and continuation after 200 events.
 
 ## Run without a browser
 
@@ -32,5 +34,3 @@ Import `execute`, `localReview`, `assistant` or `briefingAPI` from the compiled 
 The built-in sensitivity calculation runs locally without a language model or a network connection. An application can supply a trusted assistant callback that receives a detached reader copy and returns `{ rents, title? }`. Only use an adapter authorized for those numbers and costs. There is no bundled provider, access token, model download or hidden fallback. Always inspect a reply before deciding locally.
 
 The reader sees **all selected rents and incomes**. Names are replaced with A, B and C in selection order. Numbers can identify people or sites. A reader can redistribute the file. Keep the original and private history on the author's computer.
-
-Run `CHROMIUM_PATH=/usr/bin/chromium npm run test:editor` to check first-edit protection, damaged UTF-8, keyboard recovery and continuation after 200 events.

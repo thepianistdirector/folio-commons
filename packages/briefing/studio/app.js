@@ -1,5 +1,5 @@
 import { analyze, sample, parseTable, sheetDocument } from "../src/model.js";
-import { amend, archive, openArchive, project, workspace } from "../src/review.js";
+import { amend, archive, availableEvents, openArchive, project, workspace } from "../src/review.js";
 import { localReview } from "../src/operations.js";
 import { traceForward } from "../../core/src/index.js";
 
@@ -79,7 +79,8 @@ function render() {
   const doc = sheetDocument(book);
   el("revision").textContent = `Revision ${book.revision} · ${dirty ? "Save to keep edits" : "Local copy"}`;
   el("units").textContent = book.units;
-  el("full").hidden = state.log.length < 200;
+  // Sharing three rents needs an issue event plus four possible decisions.
+  el("full").hidden = availableEvents(state) >= 5;
   for (const [input, get] of inputs) input.value = get();
   const r = selected + 2;
   const trace = traceForward(doc, { sheetId: "sites", coord: "B" + r });
@@ -114,9 +115,11 @@ function render() {
   el("insight").textContent = review.stress
     ? `${book.rows[review.stress.index].name} ties at rent ${review.stress.tie}. Raise it to ${review.stress.rent} and ${review.stress.next.split(" + ").map(k => book.rows["ABC".indexOf(k)].name).join(" and ")} takes the lead.`
     : review.explanation;
-  const last = state.log.findLast(e => e.kind === "amend" && (e.change.field === "memo" || "row" in e.change));
-  el("caution").textContent = book.memo && last && "row" in last.change
-    ? "The model changed. Recheck your argument before sharing." : "";
+  const last = state.log.findLast(e => e.kind === "amend" ? e.change.field === "memo" || "row" in e.change
+    : e.kind === "decision" && e.accept && e.reply.items[e.index].field === "rent");
+  // A carried memo has no review baseline in the new archive.
+  el("caution").textContent = book.memo && (!last || last.kind === "decision" || "row" in last.change)
+    ? "Recheck your argument against the current model before sharing." : "";
   el("history").replaceChildren(...state.log.map((e, i) => {
     const li = document.createElement("li");
     li.textContent = `${i + 1} · ${e.actor} · ${e.kind === "amend" ? e.change.field : e.kind}`;
@@ -152,7 +155,7 @@ el("save").onclick = () => {
   say("Private archive requested. Check the download before leaving. Never send this file to readers.");
 };
 el("continue").onclick = () => {
-  if (state.log.length < 200 || !confirm("Have you saved the old archive? Earlier history and reader editions will only be available there.")) return;
+  if (availableEvents(state) >= 5 || !confirm("Have you saved the old archive? Earlier history and reader editions will only be available there.")) return;
   commit(workspace(state.book), "New archive started. Save a separate private file and issue fresh copies.");
 };
 el("open").onclick = () => el("restore").click();
@@ -162,7 +165,9 @@ el("restore").onchange = async e => {
   if (!file) return;
   try {
     if (file.size > 10000000) throw new Error();
-    replace(openArchive(new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(await file.arrayBuffer())));
+    const text = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(await file.arrayBuffer());
+    if (text.startsWith("\uFEFF")) return say("Unexpected byte order mark. Open the original unmodified archive.");
+    replace(openArchive(text));
   } catch { say("Could not open that private archive. Your current project is unchanged."); }
 };
 window.addEventListener("beforeunload", e => { if (dirty || [...inputs].some(([input, get]) => input.value !== String(get()))) e.preventDefault(); });
