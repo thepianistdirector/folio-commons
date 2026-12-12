@@ -66,3 +66,12 @@ it("refuses ambiguous paragraph or segment ids", () => {
   paragraphs[0]!.segments.push({ kind: "text", id: "b", text: "another" });
   expect(() => applyHumanOperation(doc, op)).toThrow(MemoTextTargetError);
 });
+
+it("isolates an aliased segment and rejects a non-text replacement at runtime", () => {
+  const { doc, op } = sample();
+  const paragraphs = doc.memos.note!.paragraphs;
+  paragraphs.push({ id: "other", segments: paragraphs[0]!.segments });
+  const after = applyHumanOperation(doc, op);
+  expect(after.memos.note!.paragraphs[1]).toEqual(paragraphs[1]);
+  expect(() => applyHumanOperation(doc, { ...op, nextText: 7 as never })).toThrow(MemoTextTargetError);
+});

@@ -110,7 +110,9 @@ export function applyHumanOperation(doc: FolioDocument, op: TypedOperation): Fol
     const matches = paragraphs[0]!.segments.filter(s => s.id === op.segmentId);
     const segment = matches[0];
     if (matches.length !== 1 || segment?.kind !== "text") throw new MemoTextTargetError();
-    segment.text = op.nextText;
+    if (typeof op.nextText !== "string") throw new MemoTextTargetError();
+    const paragraph = paragraphs[0]!;
+    paragraph.segments = paragraph.segments.map(s => s === segment ? { ...segment, text: op.nextText } : s);
   } else if (op.kind === "update_slide_presentation") {
     const slide = getOwn(next.slides, op.slideId);
     const chart = slide?.charts.find((c) => c.id === op.chartId);
