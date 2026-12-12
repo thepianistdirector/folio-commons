@@ -32,13 +32,13 @@
       "id": "W5",
       "name": "Wave 5 · Feb 2–15: Office files and agents plug in",
       "window": "2027-02-02/2027-02-15",
-      "outcome": "Run locally, draft through MCP and restore a backup. Reopen each Office sample and record retained fields and diagnosed losses."
+      "outcome": "Give a compatible agent only a selected copy. Reopen an editable workbook, document and deck and compare losses."
     },
     {
       "id": "W6",
       "name": "Wave 6 · Feb 16–Mar 1: Open it in the browser",
       "window": "2027-02-16/2027-03-01",
-      "outcome": "Use the keyboard to review the pack. Reconnect a second editor, resolve a collision and reopen the download before sharing a PDF."
+      "outcome": "Let a reader challenge a conclusion by keyboard. Recover a shared edit, package the web build and restore the local backup."
     }
   ],
   "quests": [
@@ -484,7 +484,7 @@
         "Write packages/core/tests/formula-fixtures.test.ts that loads every JSON file under fixtures/formulas/, builds the document, applies the edit with applyCellEdit and compares values and error codes.",
         "Generate one test per fixture file so a failure names the fixture.",
         "If a fixture disagrees with the engine, open an issue with both values instead of changing the fixture in this PR.",
-        "Size note: this quest merges 4 earlier steps of one change, so its line budget is 2000 above the published 1200 for size L."
+        "Size note: this quest merges 4 earlier steps of one change, so the approved total is 2,000 lines. The default for size L is 1,200."
       ],
       "acceptance_criteria": [
         "A self-reference, a three-cell loop and a cross-sheet loop are each reported as one cycle containing exactly their cells.",
@@ -615,7 +615,7 @@
         "quest",
         "enhancement"
       ],
-      "objective": "Real recurring reports look values up across sheets, total by category and roll up by month, and those formulas now work in Folio Commons. This quest adds the lookup, conditional-aggregate and date functions analysts use most, with Excel-compatible results and errors.",
+      "objective": "Help analysts look up values across sheets, total by category and roll up by month. Add the lookup, conditional aggregate and date functions to the formula registry with Excel-compatible results and errors.",
       "instructions": [
         "Add packages/core/src/engine/functions/lookup.ts with XLOOKUP, VLOOKUP (exact and approximate), HLOOKUP, INDEX and MATCH (0, 1, -1).",
         "Add packages/core/src/engine/functions/conditional.ts with SUMIF, SUMIFS, COUNTIF, COUNTIFS, AVERAGEIF and AVERAGEIFS, supporting comparison criteria and * ? wildcards.",
@@ -638,7 +638,8 @@
       "test_command": "npm ci && npm run typecheck && npx vitest run packages/core/tests/formula-lookup-date.test.ts && npm test",
       "expected_deliverable": "Lookup, conditional-aggregate and date functions with fixtures and tests.",
       "depends_on": [
-        "FC-Q14"
+        "FC-Q14",
+        "FC-Q16"
       ],
       "max_changed_lines": 600,
       "issue": 74,
@@ -864,7 +865,7 @@
         "Write packages/core/tests/conflict-fixtures.test.ts that loads every JSON file under fixtures/conflicts/, replays its operations and compares the outcome with expected.",
         "Generate one test per fixture file.",
         "If a fixture disagrees with the code, open an issue with both outcomes instead of changing the fixture here.",
-        "Size note: this quest merges 4 earlier steps of one change, so its line budget is 2000 above the published 1200 for size L."
+        "Size note: this quest merges 4 earlier steps of one change, so the approved total is 2,000 lines. The default for size L is 1,200."
       ],
       "acceptance_criteria": [
         "Every applied operation appends one entry with actor, revision, operation and inverse.",
@@ -946,7 +947,8 @@
         "packages/core/tests/package-roundtrip.test.ts passes.",
         "Packages with schemaVersion 1.1 and 2.0 are refused with a message naming their version and 1.0.",
         "A 0.9 package with the test-only migration registered is migrated to 1.0 and loads, with the renamed field under its new name.",
-        "An older version with no registered migration is refused with a clear message."
+        "An older version with no registered migration is refused with a clear message.",
+        "After the test-only 0.9 to 1.0 migration, save and reopen. Both memo and chart must still reference B2 at 14. Keep the accepted title, rejected 18, reviewer and source revision."
       ],
       "scope_paths": [
         "packages/core/src/package/serialize.ts",
@@ -1039,7 +1041,7 @@
         "office-interop",
         "good first issue"
       ],
-      "objective": "Before converting an Office file you see every pivot table, macro or other feature that will not come across, so nothing is silently dropped. This quest scans an Office file and lists every unsupported feature, using the codes in the compatibility matrix, before any conversion.",
+      "objective": "Before conversion, show the reviewer which Office features the converter does not support. Scan for the parts listed as unsupported in the compatibility matrix and report each matching part path and diagnostic code.",
       "instructions": [
         "Create packages/office-bridge/src/diagnostics.ts with scanOfficeFile(bytes) that detects the parts listed as unsupported in fixtures/office/compatibility-matrix.json (for example vbaProject.bin, pivotTables, SmartArt diagram parts).",
         "Return each finding with its diagnostic_code from the matrix and the part path.",
@@ -1112,7 +1114,7 @@
     },
     {
       "id": "FC-Q10",
-      "title": "Connect Claude, Codex or any MCP agent to your workspace with read and propose tools",
+      "title": "Let an MCP agent inspect a scoped workspace and propose edits for human review",
       "wave": "W5",
       "milestone": "Q1 / W5",
       "size": "L",
@@ -1122,7 +1124,7 @@
         "quest",
         "enhancement"
       ],
-      "objective": "Any MCP-capable agent can read your workspace as typed data and propose edits through typed tools, without ever overwriting a file or seeing more than you allowed. This quest builds the read-only agent snapshot and the first scoped Folio Commons MCP server over stdio.",
+      "objective": "Give an agent a typed view of just the permitted data. Build the scoped snapshot and stdio MCP server so the agent can read, trace, propose and check proposal status. Only a person can decide an edit.",
       "instructions": [
         "Create packages/core/src/agent/snapshot.ts with readWorkspace(doc, scope) returning the revision, sheets (address, value, formula), memo segments (text or bound cell ref with formatted value) and slides (series with refs), each with a stable id.",
         "Filter the result with the agent scopes from FC-Q27: anything outside the scope is left out, and the snapshot says how many items were hidden.",
@@ -1180,7 +1182,7 @@
         "testing",
         "documentation"
       ],
-      "objective": "You can export a Folio Commons workspace's sheets to an .xlsx file that Excel opens without repairs, and anyone can read a public scoreboard of which Office features survive import and export. This quest builds the .xlsx writer, the round-trip proof against the shared Office fixtures, and the generated compatibility scoreboard.",
+      "objective": "Let a reviewer check what survives an Excel export. Build the XLSX writer, compare reimported sheets with the shared fixtures and generate the compatibility table from the matrix and test evidence. Aim for files that Excel opens without repair.",
       "instructions": [
         "Create packages/office-bridge/src/xlsx-write.ts producing the minimal parts: [Content_Types].xml, workbook, relationships, one worksheet per sheet and sharedStrings.",
         "Write formulas with their cached values and escape XML special characters.",
@@ -1447,54 +1449,6 @@
       "excludes": "Reconstructing unsupported shapes"
     },
     {
-      "id": "FC-Q65",
-      "title": "Run Folio Commons on your own server with one container command, with backup and restore",
-      "wave": "W5",
-      "milestone": "Q1 / W5",
-      "size": "M",
-      "readiness": "blocked_on_dependencies",
-      "difficulty": "intermediate",
-      "labels": [
-        "quest",
-        "enhancement",
-        "self-hosting"
-      ],
-      "objective": "A team runs Folio Commons on its own server with one docker compose up, keeps its data in a volume, and can back it up and restore it with one command each. This quest adds the container image, the compose file, a health check and the backup and restore commands.",
-      "instructions": [
-        "Add a multi-stage Dockerfile (node:22-slim, non-root user) and .dockerignore that build the server and web workspace; add compose.yaml with a named data volume and a health check on GET /api/health.",
-        "Add GET /api/health to packages/server/src/ and folio backup <dir> / folio restore <file> commands in packages/server/src/cli/ that write and read a timestamped .folio.json plus a checksum.",
-        "Document install, upgrade, backup and restore in docs/self-hosting.md.",
-        "Add a CI job in .github/workflows/ci.yml on ubuntu-latest that builds the image, starts it with compose, waits for health, runs a backup and a restore, and checks the restored workspace.",
-        "Write packages/server/tests/backup.test.ts first for the backup and restore commands."
-      ],
-      "acceptance_criteria": [
-        "docker compose up starts the server, and GET /api/health returns ok within 30 seconds in CI.",
-        "A backup followed by a restore into an empty volume reproduces the same workspace; a corrupted backup is refused because of its checksum.",
-        "The container runs as a non-root user.",
-        "packages/server/tests/backup.test.ts and the CI container job pass."
-      ],
-      "scope_paths": [
-        "Dockerfile",
-        ".dockerignore",
-        "compose.yaml",
-        "packages/server/src/**",
-        "packages/server/tests/backup.test.ts",
-        "docs/self-hosting.md",
-        ".github/workflows/ci.yml",
-        "package.json"
-      ],
-      "test_command": "npm ci && npm run typecheck && npx vitest run packages/server/tests/backup.test.ts && npm test",
-      "expected_deliverable": "Container image, compose file, health check and backup/restore commands, with tests and a CI container job.",
-      "depends_on": [
-        "FC-Q42",
-        "FC-Q32"
-      ],
-      "max_changed_lines": 600,
-      "issue": 72,
-      "first_check": "Restore into an empty volume and compare the reopened briefing and history with the backup.",
-      "excludes": "Deploying a public service"
-    },
-    {
       "id": "FC-Q66",
       "title": "Watch a reference agent draft the quarterly commentary as proposals you review",
       "wave": "W5",
@@ -1627,7 +1581,7 @@
     },
     {
       "id": "FC-Q12",
-      "title": "Prove the whole journey works in a real browser, keyboard and screen reader included",
+      "title": "Test the browser review journey by keyboard and check accessibility in CI",
       "wave": "W6",
       "milestone": "Q1 / W6",
       "size": "L",
@@ -1639,7 +1593,7 @@
         "frontend",
         "enhancement"
       ],
-      "objective": "The full journey (edit a cell, review an agent proposal, undo, save and reopen) works in a real browser on every change, using only a keyboard or a screen reader too. This quest adds the Playwright journey and axe accessibility checks to CI and fixes what they find.",
+      "objective": "Help a reviewer edit a cell, accept one change, refuse another, undo and reopen the saved work by keyboard. Use Playwright and axe in CI to find accessibility barriers, fix violations and document remaining gaps.",
       "instructions": [
         "Add @playwright/test as a dev dependency and packages/web/e2e/journey.spec.ts with a playwright.config.ts that starts the server on a temporary copy of examples/quarterly-report.folio.json (from FC-Q49).",
         "Cover: edit a cell and see the memo change, accept one agent item and reject another, undo, restart the server and see the saved state.",
@@ -2002,6 +1956,55 @@
       "issue": 71,
       "first_check": "Replay a reviewer request as a viewer, then with a revoked token. Check both denials.",
       "excludes": "Company identity federation"
+    },
+    {
+      "id": "FC-Q65",
+      "title": "Run Folio Commons on your own server with one container command, with backup and restore",
+      "wave": "W6",
+      "milestone": "Q1 / W6",
+      "size": "M",
+      "readiness": "blocked_on_dependencies",
+      "difficulty": "intermediate",
+      "labels": [
+        "quest",
+        "enhancement",
+        "self-hosting"
+      ],
+      "objective": "A team runs Folio Commons on its own server with one docker compose up, keeps its data in a volume, and can back it up and restore it with one command each. This quest adds the container image, the compose file, a health check and the backup and restore commands.",
+      "instructions": [
+        "Add a multi-stage Dockerfile (node:22-slim, non-root user) and .dockerignore that build the server and web workspace; add compose.yaml with a named data volume and a health check on GET /api/health.",
+        "Add GET /api/health to packages/server/src/ and folio backup <dir> / folio restore <file> commands in packages/server/src/cli/ that write and read a timestamped .folio.json plus a checksum.",
+        "Document install, upgrade, backup and restore in docs/self-hosting.md.",
+        "Add a CI job in .github/workflows/ci.yml on ubuntu-latest that builds the image, starts it with compose, waits for health, runs a backup and a restore, and checks the restored workspace.",
+        "Write packages/server/tests/backup.test.ts first for the backup and restore commands."
+      ],
+      "acceptance_criteria": [
+        "docker compose up starts the server, and GET /api/health returns ok within 30 seconds in CI.",
+        "A backup followed by a restore into an empty volume reproduces the same workspace; a corrupted backup is refused because of its checksum.",
+        "The container runs as a non-root user.",
+        "packages/server/tests/backup.test.ts and the CI container job pass."
+      ],
+      "scope_paths": [
+        "Dockerfile",
+        ".dockerignore",
+        "compose.yaml",
+        "packages/server/src/**",
+        "packages/server/tests/backup.test.ts",
+        "docs/self-hosting.md",
+        ".github/workflows/ci.yml",
+        "package.json"
+      ],
+      "test_command": "npm ci && npm run typecheck && npx vitest run packages/server/tests/backup.test.ts && npm test",
+      "expected_deliverable": "Container image, compose file, health check and backup/restore commands, with tests and a CI container job.",
+      "depends_on": [
+        "FC-Q42",
+        "FC-Q32",
+        "FC-Q44"
+      ],
+      "max_changed_lines": 600,
+      "issue": 72,
+      "first_check": "Restore into an empty volume and compare the reopened briefing and history with the backup.",
+      "excludes": "Deploying a public service"
     },
     {
       "id": "FC-Q68",
