@@ -2,7 +2,7 @@
 
 ![Spreadsheet, report and slide connected by live links, with a person and an AI assistant reviewing a suggested change (illustration)](docs/assets/tanduna/cover.png)
 
-Folio Commons is a free, open-source workspace, in early development, that will connect a team's spreadsheet, written report and slides. When it is built, changing a number once will update every sentence and chart that uses it, and anyone will be able to click a figure to see where it came from. AI assistants will only be able to suggest edits: a person will see exactly what each one would change and accept or reject it, one by one. It will run on your own computer or server and read and write Excel, Word and PowerPoint files. Try a local three-site comparison now. With Node 22+, run `npm ci && npm run studio` and open `dist/studio.html`. Raise East rent from 12 to 14 to see West take the lead. [Follow the example](packages/briefing/README.md).
+Folio Commons is a free, open-source workspace, in early development, that will connect a team's spreadsheet, written report and slides. When it is built, changing a number once will update every sentence and chart that uses it, and anyone will be able to click a figure to see where it came from. AI assistants will only be able to suggest edits: a person will see exactly what each one would change and accept or reject it, one by one. It will run on your own computer or server and read and write Excel, Word and PowerPoint files. Today it is a core library without a screen; the roadmap says what arrives when.
 
 ## What changes for you
 

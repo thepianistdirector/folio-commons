@@ -19,12 +19,17 @@
     <div class="meta"><span id="revision"></span><span id="units"></span></div>
   </div>
   <p id="status" role="status">Try raising East rent from 12 to 14. Press Enter or leave the cell to update the brief.</p>
+  <section id="full" class="card" hidden>
+    <h2>History is full</h2>
+    <p>Save the private archive and check your download first. A new archive keeps current values, text, layout and private notes. Earlier edits, approvals and replies stay in the old archive.</p>
+    <button id="continue">Continue in a new archive</button>
+  </section>
   <div class="workspace">
     <div class="stack">
       <section class="card">
         <div class="row"><h2><i>01</i> Sheet</h2><span class="sub">Income before rent</span></div>
         <table aria-label="Location model">
-          <thead><tr><th></th><th>A · Site</th><th>B · Rent</th><th>C · Income</th><th>D · Margin</th></tr></thead>
+          <thead><tr><th scope="col" aria-label="Row">#</th><th>A · Site</th><th>B · Rent</th><th>C · Income</th><th>D · Margin</th></tr></thead>
           <tbody id="grid"></tbody>
         </table>
         <div class="formula"><span>ƒx</span> <output id="formula"></output></div>

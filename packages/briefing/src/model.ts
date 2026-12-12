@@ -18,7 +18,7 @@ export type Edit =
   | { field: "chart"; value: Book["chart"] };
 
 export function blank(): Book {
-  return { revision: 0, rows: [], units: "thousands/month", title: "Monthly margin",
+  return { revision: 0, rows: ["Site A", "Site B", "Site C"].map(name => ({ name, rent: 0, income: 0 })), units: "thousands/month", title: "Monthly margin",
     memo: "", privateNote: "", chart: "bar" };
 }
 
@@ -128,7 +128,9 @@ export function sheetDocument(book: Book) {
   doc.memos.case = { id: "case", title: "Decision", paragraphs: [
     { id: "numbers", segments }, { id: "notes", segments: [{ kind: "text", text: book.memo }] },
   ] };
+  // The core chart family is bar. Preserve the more specific briefing orientation alongside it.
+  const chart = { id: "margin", title: book.title, chartType: "bar" as const, orientation: book.chart, series };
   doc.slides.pitch = { id: "pitch", title: book.title, textBlocks: [],
-    charts: [{ id: "margin", title: book.title, chartType: "bar", series }] };
+    charts: [chart] };
   return doc;
 }
