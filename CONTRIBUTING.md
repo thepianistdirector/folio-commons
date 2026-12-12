@@ -26,6 +26,7 @@ Welcome! Folio Commons is built openly under [GNU AGPL-3.0](LICENSE) for teams a
    - State the problem, solution, quest/issue reference, and exact commands + observed outputs proving each acceptance criterion.
    - Do not claim unrun checks as passing; report any environment gaps explicitly.
    - If using an AI coding agent, review every line of its diff yourself and record the model used (`Built-by: <model-id>`).
+   - For current OpenAI work, use exactly `gpt-6.3-astra` at `high` or `xhigh` effort. Record the actual level on a separate `Built-by-effort: high` or `Built-by-effort: xhigh` line for authors and in the existing `effort` field for reviewers. Keep historical IDs and verdicts intact.
 
 ## Contribution Boundaries
 
