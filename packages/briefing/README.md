@@ -45,3 +45,11 @@ The reader sees **all selected rents and incomes**. Names are replaced with A, B
 4. **Repeat** — Reopen a proposal to finish pending decisions. Only the first decision per field per edition is recorded. Issue a new edition for another round. Labels describe local roles. Check the sender independently. Neither file provides signatures, encryption or revocation.
 
 To repeat the two-session test and the automated axe checks on a system with Chromium installed, run `CHROMIUM_PATH=/usr/bin/chromium npm run test:studio`. Adjust the path for your machine. This test is separate from Vitest. Browser checks do not replace keyboard and assistive technology testing.
+
+## Connect a local MCP client to one edition
+
+Run `npm run build:briefing`. In an authorized local client use the Node executable with arguments `/absolute/path/to/packages/briefing/mcp.mjs` and the absolute path to **one reader JSON file**. Use the included synthetic example first. Never pass the private archive. The process takes a snapshot at startup. Restart for a new edition.
+
+The stdio server supports tools over MCP 2025-11-25 and 2025-06-18. The client can call `folio_read`, `folio_analyze`, `folio_simulate` with `{"rents":[14,10]}`, and `folio_export`. Results are JSON in a text block. Only when the host appends `--propose` can a client call `folio_propose` with the same rents and an optional title. Save the returned JSON text as a proposal and open it through **Review proposal**. The client cannot approve, change permissions, choose another file or save through these tools.
+
+Only use clients authorized for every disclosed number. A client may forward data to a provider. This process makes no network calls, stores no credentials and does not install a client. It expects newline-delimited JSON with a 65,536-character line limit. It offers no remote transport, resources or prompts. To exercise the permission split locally run `npm test -- packages/briefing/tests/mcp.test.ts`.

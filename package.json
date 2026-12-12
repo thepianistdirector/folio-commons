@@ -14,6 +14,7 @@
     "start:studio": "node packages/briefing/studio/serve.mjs",
     "test:editor": "npm run studio && node --test packages/briefing/tests/editor.mjs",
     "typecheck": "tsc --noEmit",
+    "test:stdio": "npm run build:briefing && node --test packages/briefing/tests/stdio.mjs",
     "test": "vitest run",
     "check": "npm run validate:repo && npm run validate:quests && npm run typecheck && npm test"
   },
