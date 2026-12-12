@@ -47,3 +47,7 @@ Build with `npm run studio` and [follow the three-site example](packages/briefin
 ### Selective exchange in the local editor
 
 The [two-session exercise](packages/briefing/README.md#return-a-challenge-without-sharing-your-project) shares only selected figures, preserves an approved copy and tests a human correction against a returned proposal. Run `npm run test:studio` with a local Chromium executable. No approval or project is transmitted automatically.
+
+### Reader tools over stdio
+
+[Connect an authorized MCP client](packages/briefing/README.md#connect-a-local-mcp-client-to-one-edition) to one preselected reader copy. Read-only access is the default. An explicit startup option permits proposals. The human review step stays in the editor.
