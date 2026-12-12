@@ -92,3 +92,28 @@ it.each(["B02", "$B$02"])("traces %s through the canonical cell in both directio
   expect(traceBackward(doc, { kind: "cell", ref: ref("C2") }).rootCells).toEqual([ref("B2")]);
   expect(parseFormulaReferences("=B2+B02+$B$02", "s").references).toHaveLength(1);
 });
+
+it.each([
+  ["S!B:S!D", "S", "C3", "R2"],
+  ["'Q 1'!$2 : 'Q 1'!$4", "Q 1", "B3", "C5"],
+])("traces both qualified endpoints of %s as one range", (range, sheetId, inside, outside) => {
+  const doc = createEmptyDocument("d", "Range");
+  doc.sheets.local = { id: "local", name: "Local", cells: {
+    A1: { coord: "A1", kind: "formula", raw: "=SUM(" + range + ")", value: 7 },
+  } };
+  doc.sheets[sheetId] = { id: sheetId, name: sheetId, cells: {
+    [inside]: { coord: inside, kind: "literal", raw: "7", value: 7 },
+    [outside]: { coord: outside, kind: "literal", raw: "2", value: 2 },
+  } };
+  const source = { sheetId, coord: inside };
+  const result = { sheetId: "local", coord: "A1" };
+  expect(traceBackward(doc, { kind: "cell", ref: result }).rootCells).toEqual([source]);
+  expect(traceForward(doc, source).dependentCells).toEqual([result]);
+  expect(traceForward(doc, { sheetId, coord: outside }).dependentCells).toEqual([]);
+});
+
+it.each(["S!B:T!D", "S!2:'Other site'!4"])("reports the entire ambiguous range %s", range => {
+  expect(parseFormulaReferences("=SUM(" + range + ")", "s")).toEqual({
+    references: [], invalid: [range], unresolvedNames: [],
+  });
+});

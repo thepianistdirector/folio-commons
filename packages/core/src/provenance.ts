@@ -67,8 +67,9 @@ const CELL = String.raw`(\$?[A-Za-z]+\$?[0-9]+)`;
 const COLUMN = String.raw`(\$?[A-Za-z]+)`;
 const ROW = String.raw`(\$?[0-9]+)`;
 const NAME = String.raw`([A-Za-z_][A-Za-z0-9_.]*)`;
+const range = (endpoint: string) => String.raw`${endpoint}\s*:\s*(?:${SHEET})?${endpoint}`;
 const REFERENCE_TOKEN = new RegExp(
-  String.raw`(?<![A-Za-z0-9_.'$!])(?:${SHEET})?(?:${CELL}(?:\s*:\s*(?:${SHEET})?${CELL})?|${COLUMN}\s*:\s*${COLUMN}|${ROW}\s*:\s*${ROW}|${NAME})(?![A-Za-z0-9_.]|\s*\()`,
+  String.raw`(?<![A-Za-z0-9_.'$!])(?:${SHEET})?(?:${CELL}(?:\s*:\s*(?:${SHEET})?${CELL})?|${range(COLUMN)}|${range(ROW)}|${NAME})(?![A-Za-z0-9_.!]|\s*\()`,
   "g",
 );
 
@@ -136,27 +137,28 @@ export function parseFormulaReferences(
   const seen = new Set<string>();
 
   for (const match of body.matchAll(REFERENCE_TOKEN)) {
-    let sheetId = match[1] !== undefined ? match[1].replace(/''/g, "'") : (match[2] ?? defaultSheetId);
-    const endSheet = match[4] !== undefined ? match[4].replace(/''/g, "'") : match[5];
+    const [, quoted, bare, cell, cellSheet, cellBare, endCell, column, colSheet, colBare, endColumn,
+      row, rowSheet, rowBare, endRow, name] = match;
+    let sheetId = quoted?.replace(/''/g, "'") ?? bare ?? defaultSheetId;
+    const endSheet = (cellSheet ?? colSheet ?? rowSheet)?.replace(/''/g, "'") ?? cellBare ?? colBare ?? rowBare;
     if (endSheet !== undefined && endSheet !== sheetId) {
       invalid.push(match[0]);
       continue;
     }
-    let first = match[3]!;
-    let last = match[6] ?? first;
-    if (match[7]) {
-      first = match[7] + "1";
-      last = match[8] + String(MAX_ROW);
-    } else if (match[9]) {
-      first = "A" + match[9];
-      last = "XFD" + match[10];
-    } else if (match[11]) {
+    let first = cell!;
+    let last = endCell ?? first;
+    if (column) {
+      first = column + "1";
+      last = endColumn + String(MAX_ROW);
+    } else if (row) {
+      first = "A" + row;
+      last = "XFD" + endRow;
+    } else if (name) {
       // Names have document scope only. Never drop an explicit sheet qualifier.
-      if (match[1] !== undefined || match[2] !== undefined) {
+      if (quoted !== undefined || bare !== undefined) {
         unresolvedNames.push(match[0]);
         continue;
       }
-      const name = match[11];
       if (/^(TRUE|FALSE)$/i.test(name)) continue;
       const binding = getOwn(names, name);
       if (!binding) {
