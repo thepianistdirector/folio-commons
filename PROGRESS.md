@@ -35,3 +35,7 @@ The briefing module accepts three unquoted rows in a declared monthly unit. It c
 ### Independent reader copy
 
 Approve a selection of two or three sites. The reader receives only aliases by position, rents, income, units and an edition ID. A reply can propose rents and a chart title. Local reviewers can refuse stale changes and reopen a private archive by replay. Run `npm test -- packages/briefing/tests/review.test.ts`. Local labels and IDs are not authentication. Do not share the private archive.
+
+### Local analysis and portable reply
+
+[Try the CLI and module](packages/briefing/README.md) on a synthetic reader copy. The same operations calculate a rent threshold, simulate a change, prepare a proposal and export a file map. The Fetch adapter starts no server. A language model is optional and not included.

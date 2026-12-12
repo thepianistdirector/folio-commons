@@ -1,0 +1,6 @@
+{
+  "format": "folio.reader/1",
+  "edition": "8721fb3f-c3d6-46e2-b247-a45302330cb3",
+  "units": "thousands/month",
+  "rows": [{ "rent": 12, "income": 25 }, { "rent": 10, "income": 22 }]
+}

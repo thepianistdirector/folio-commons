@@ -8,6 +8,7 @@
   "scripts": {
     "validate:repo": "node scripts/validate-repo.mjs",
     "validate:quests": "node scripts/validate-quests.mjs",
+    "build:briefing": "tsc -p packages/briefing/tsconfig.json",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "check": "npm run validate:repo && npm run validate:quests && npm run typecheck && npm test"
