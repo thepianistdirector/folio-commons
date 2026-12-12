@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harbor clinic · Folio Commons</title>
+<style>
+*{box-sizing:border-box}
+:root{color:#183b36;background:#f6f6ee;font:16px/1.45 system-ui,sans-serif;--line:#c9d4ca;--ink:#123f37}
+body{margin:0}header{background:var(--ink);color:white}
+nav,main{max-width:1140px;padding:18px 30px;margin:auto}
+nav,.row,.tools{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.brand{font:24px Georgia,serif;display:flex;align-items:center;gap:12px}
+.logo{display:block;background:#c8ed9b;box-shadow:-5px 4px 0 #6ba892;width:16px;height:22px;transform:skew(-9deg)}
+button,input{font:inherit;color:inherit;background:white;border:1px solid #899e94;border-radius:6px;padding:9px 14px}
+button{cursor:pointer;font-weight:600;font-size:14px}
+button:hover{box-shadow:0 0 0 2px #7fb79e}button:focus-visible,input:focus-visible{outline:3px solid #ce6f25;outline-offset:3px}
+.primary{background:var(--ink);color:white;border-color:var(--ink)}
+nav button{background:transparent;color:white}
+#save{background:#d6f1ac;color:var(--ink);border-color:transparent}
+h1,h2,p{margin:0}h1{font:clamp(34px,5vw,54px)/1.1 Georgia,serif;letter-spacing:-.04em}
+h2{font-size:19px}small,.hint{font-size:14px;color:#49645b}
+.eyebrow{font:700 12px/1.5 system-ui;letter-spacing:.1em;text-transform:uppercase;color:#48655b;margin-bottom:9px}
+.intro{padding:16px 0 10px}
+.grid{display:grid;grid-template-columns: .9fr 1.2fr 1fr;gap:14px;margin:14px 0}
+article,.panel{background:white;border:1px solid var(--line);border-radius:10px;padding:20px}
+article{display:flex;flex-direction:column;gap:14px}
+form{display:flex;flex-wrap:wrap;gap:8px}input{min-width:0;width:100px;flex:1;background:#eef8dd;font-weight:700;font-size:20px}
+#memo{font:21px/1.45 Georgia,serif}#memo p+p{margin-top:8px;color:#54665d;font-size:17px}
+#memo span{background:#dcf4b8;font-weight:bold;padding:0 3px}
+.warning{white-space:nowrap}.warning,#conflict{background:#fff1d8;color:#804600;padding:3px;font:600 13px system-ui}
+#conflict{padding:10px;line-height:1.5;border-radius:6px;margin:10px 0}
+#point{font:42px Georgia,serif}
+.track{background:#d9e0d9;border-radius:4px;overflow:hidden}
+#bar{height:12px;background:#338573}
+.lower{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}
+.item,li{border-top:1px solid #dbe2db;padding:12px 0}
+.item:first-of-type,ol{margin-top:12px}
+ol{padding:0;list-style:none;margin-bottom:0;font-size:14px;max-height:270px;overflow:auto}
+#status{font-size:15px;padding:8px 0;min-height:38px}
+details{font-size:14px;margin:15px 0}summary{cursor:pointer;font-weight:600}
+details p{margin:8px 0}code{overflow-wrap:anywhere}
+[hidden]{display:none!important}
+@media(max-width:890px){.grid,.lower{grid-template-columns:1fr}nav,main{padding:14px 16px}article{gap:10px}.intro{padding-top:6px}}
+</style>
+<header><nav aria-label="Files"><span class="brand"><i class="logo"></i> Folio Commons</span>
+<div class="tools"><button id="open">Open file</button><input type="file" id="file" hidden accept=".json">
+<button id="save">Download .folio.json</button></div></nav></header>
+<main>
+<div class="intro row"><div><p class="eyebrow">Field briefing &nbsp; / &nbsp; Local example</p><h1>Harbor clinic</h1></div>
+<span id="revision"></span></div>
+<p id="status" role="status">Try changing 12 visits to 14. Follow the highlighted amount, then review Finch’s suggestions.</p>
+<div class="grid">
+<article><div><p class="eyebrow">01 &nbsp; / &nbsp; Sheet</p><h2>Rounds</h2></div>
+<label for="number">B2 · East pier visits</label>
+<form id="edit"><input id="number" type="number" required min="0" max="9999" value="12"><button class="primary">Update</button></form>
+<small id="trace"></small><small>Edited as Nora</small></article>
+<article><div><p class="eyebrow">02 &nbsp; / &nbsp; Linked paragraph</p><h2>Field note</h2></div>
+<div id="memo"></div><small id="fallback"></small></article>
+<article><div><p class="eyebrow">03 &nbsp; / &nbsp; Slide</p><h2 id="chartTitle"></h2></div>
+<div class="row"><span>East pier</span><strong id="point"></strong></div>
+<div class="track"><div id="bar"></div></div><small id="scale"></small></article>
+</div>
+<div class="lower">
+<section class="panel"><p class="eyebrow">Reviewer &nbsp; / &nbsp; Sam</p><h2>Two suggestions from Finch</h2>
+<p class="hint">Simulated assistant · based on revision 0</p>
+<div class="item"><div class="row"><b>Slide title</b><div class="tools" id="actions0">
+<button id="accept0" class="primary" aria-label="Accept title">Accept</button><button id="reject0" aria-label="Refuse title">Refuse</button></div>
+<span id="result0"></span></div><p>Visits → East pier visits</p></div>
+<div class="item"><div class="row"><b>Rounds B2</b><div class="tools" id="actions1">
+<button id="accept1" class="primary">Accept</button><button id="reject1">Refuse</button></div>
+<span id="result1"></span></div><p id="impact"></p>
+<div id="conflict" hidden></div><button id="replace" hidden>Confirm replacement with 18</button></div>
+</section>
+<section class="panel"><p class="eyebrow">History &nbsp; / &nbsp; Local copy</p><h2>Who changed what</h2>
+<ol id="trail" aria-label="Changes in revision order" tabindex="0"></ol></section>
+</div>
+<details><summary>What the file keeps</summary>
+<p>This editable JSON file stores the sheet, paragraph, slide, original format, proposals and decisions. Download before leaving. Open a saved copy here to check the history.</p>
+<p>Only this example’s own unmodified downloads can reopen here. Names describe roles on one computer. They do not verify identity. There is no online sync, formula calculation or Office conversion.</p></details>
+</main><script>/* application */</script>
+</html>

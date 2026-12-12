@@ -8,6 +8,10 @@ This file tracks verified, merged repository state. Unmerged branches and planne
 - **Tracking issue:** [Issue #1 — Roadmap Execution: Launch Readiness & v0.1 Vertical Slice](https://github.com/thepianistdirector/folio-commons/issues/1)
 - **License detection:** `gh api repos/thepianistdirector/folio-commons/license --jq .license.spdx_id` returns `AGPL-3.0`.
 
+## Isolated browser example
+
+[Harbor clinic](examples/briefing/README.md) exercises a linked literal, two local review decisions, a format warning and exact reopening of this example’s downloads. Run `npm run briefing` after installation. This is a local example with fixed actors. The full editor, formula updates and general file loader remain separate work.
+
 ## Completed & Verified
 
 - **2026-12-08 (Owner Interview):** Recorded project direction (`scope: project:folio-commons`) covering 12-month north star (self-hosted real-time collaborative web app), first users/contributors (technical teams/analysts + agent developers), `v0.1` vertical slice target, and out-of-scope boundary (hosted cloud SaaS out; complex Office `.xlsx`/`.docx`/`.pptx` import/export in from the start).

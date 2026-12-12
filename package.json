@@ -10,9 +10,14 @@
     "validate:quests": "node scripts/validate-quests.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "check": "npm run validate:repo && npm run validate:quests && npm run typecheck && npm test"
+    "check": "npm run validate:repo && npm run validate:quests && npm run typecheck && npm test",
+    "test:briefing": "npm run briefing && node --test examples/briefing/browser.test.mjs",
+    "briefing": "node examples/briefing/build.mjs"
   },
   "devDependencies": {
+    "axe-core": "4.14.1",
+    "esbuild": "0.28.2",
+    "playwright-core": "1.66.0",
     "typescript": "^5.7.3",
     "vitest": "^3.0.5"
   }
