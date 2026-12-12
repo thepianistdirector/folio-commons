@@ -29,7 +29,19 @@ function record(state: Workspace, action: Event, book = state.book): Workspace {
   return { ...state, book, log: [...state.log, structuredClone(action)] };
 }
 
+// One decision per disclosed rent and title. A later edit must not consume a reserved slot.
+export function availableEvents(state: Workspace) {
+  const reserved = state.editions.reduce((total, e) => total + e.selection.length + 1, 0);
+  return 200 - state.log.length - reserved + state.log.filter(e => e.kind === "decision").length;
+}
+
 export function amend(state: Workspace, change: Edit, actor: string) {
+  if (availableEvents(state) < 1) throw new Error("History full or reserved for decisions. Save and continue in a new archive.");
+  return recordEdit(state, change, actor);
+}
+
+// Replay also accepts old archives written before reservations were introduced.
+function recordEdit(state: Workspace, change: Edit, actor: string) {
   fields(change, ["rent", "income", "name"].includes(change.field) ? ["field", "row", "value"] : ["field", "value"]);
   return record(state, { kind: "amend", change, actor }, edit(state.book, change));
 }
@@ -55,6 +67,9 @@ function issueWithId(state: Workspace, selection: number[], actor: string, id: s
 }
 
 export function issue(state: Workspace, selection: number[], actor: string) {
+  if (availableEvents(state) < selection.length + 2) {
+    throw new Error("Leave room for decisions. Save and continue in a new archive before sharing.");
+  }
   return issueWithId(state, selection, actor, crypto.randomUUID());
 }
 
@@ -129,7 +144,7 @@ export function openArchive(bytes: string) {
   for (const event of data.log as Event[]) {
     switch (event.kind) {
       case "issue": state = issueWithId(state, event.selection, event.actor, event.id); break;
-      case "amend": state = amend(state, event.change, event.actor); break;
+      case "amend": state = recordEdit(state, event.change, event.actor); break;
       case "decision": state = decide(state, event.reply, event.index, event.accept, event.actor); break;
       default: throw new Error("Unknown event.");
     }
