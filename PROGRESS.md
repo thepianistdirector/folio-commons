@@ -31,3 +31,7 @@ This file tracks verified, merged repository state. Unmerged branches and planne
 ## Three-location model
 
 The briefing module accepts three unquoted rows in a declared monthly unit. It computes income less rent, handles ties and links the three margins into the existing memo and slide graph. Run `npm test -- packages/briefing/tests/model.test.ts`. This narrow model does not calculate arbitrary spreadsheet formulas.
+
+### Independent reader copy
+
+Approve a selection of two or three sites. The reader receives only aliases by position, rents, income, units and an edition ID. A reply can propose rents and a chart title. Local reviewers can refuse stale changes and reopen a private archive by replay. Run `npm test -- packages/briefing/tests/review.test.ts`. Local labels and IDs are not authentication. Do not share the private archive.
