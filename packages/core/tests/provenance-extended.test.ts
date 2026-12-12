@@ -35,3 +35,48 @@ it("distinguishes unbound names from functions, exponents, flags and strings", (
   const parsed = parseFormulaReferences('=IF(TRUE,1E3,LOG10(B1))&"name"&constructor', "s");
   expect(parsed.unresolvedNames).toEqual(["constructor"]);
 });
+
+it.each(["B4", "'Other site'!B4"])("traces the interior of a spaced range ending at %s on the correct sheet", end => {
+  const doc = createEmptyDocument("d", "Range");
+  doc.sheets.s = { id: "s", name: "Local", cells: {
+    A1: { coord: "A1", kind: "formula", raw: "=SUM('Other site'!B2 : " + end + ")", value: 7 },
+    B3: { coord: "B3", kind: "literal", raw: "1", value: 1 },
+  } };
+  doc.sheets["Other site"] = { id: "Other site", name: "Other site", cells: {
+    B3: { coord: "B3", kind: "literal", raw: "7", value: 7 },
+  } };
+  const source = { sheetId: "Other site", coord: "B3" };
+  const result = { sheetId: "s", coord: "A1" };
+  expect(traceForward(doc, source).dependentCells).toEqual([result]);
+  expect(traceForward(doc, { ...source, sheetId: "s" }).dependentCells).toEqual([]);
+  expect(traceBackward(doc, { kind: "cell", ref: result }).rootCells).toEqual([source]);
+});
+
+it("never binds a qualified name to an unrelated global or guesses names in errors", () => {
+  const names = { Revenue: { sheetId: "rounds", start: "B2", end: "B2" } };
+  const parsed = parseFormulaReferences("=Missing!Revenue+'Other site'!Revenue", "s", names);
+  expect(parsed.references).toEqual([]);
+  expect(parsed.unresolvedNames).toEqual(["Missing!Revenue", "'Other site'!Revenue"]);
+  expect(parseFormulaReferences("=IFERROR(A1,#N/A)+#REF!+#DIV/0!", "s").unresolvedNames).toEqual([]);
+});
+
+it("refuses ambiguous addresses instead of tracing the first matching link", () => {
+  const doc = createEmptyDocument("d", "Duplicates");
+  const link = (coord: string) => ({ kind: "cell_ref" as const, id: "x", target: { sheetId: "s", coord } });
+  doc.memos.m = { id: "m", title: "M", paragraphs: [{id: "p", segments: [link("A1"), link("B2")]}] };
+  const target = { kind: "memo_ref" as const, memoId: "m", paragraphId: "p", segmentId: "x" };
+  expect(traceBackward(doc, target).hops).toEqual([]);
+  doc.memos.m.paragraphs = [link("A1"), link("B2")].map(l => ({ id: "p", segments: [l] }));
+  expect(traceBackward(doc, target).hops).toEqual([]);
+  const series = ["A1", "B2"].map(coord => ({ id: "x", label: "x", sourceCells: [link(coord).target] }));
+  doc.slides.s = { id: "s", title: "T", charts: [{ id: "c", title: "C", chartType: "bar", series }],
+    textBlocks: doc.memos.m.paragraphs };
+  expect(traceBackward(doc, {kind: "slide_chart_series", slideId: "s", chartId: "c", seriesId: "x"}).hops).toEqual([]);
+  expect(traceBackward(doc, {kind: "slide_text_ref", slideId: "s", blockId: "p", segmentId: "x"}).hops).toEqual([]);
+});
+
+it("does not redirect a cross-sheet range to its first sheet", () => {
+  const result = parseFormulaReferences("=SUM(s!B2:other!B4)", "s");
+  expect(result.references).toEqual([]);
+  expect(result.invalid).toEqual(["s!B2:other!B4"]);
+});

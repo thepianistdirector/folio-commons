@@ -64,7 +64,7 @@ const COLUMN = String.raw`(\$?[A-Za-z]+)`;
 const ROW = String.raw`(\$?[0-9]+)`;
 const NAME = String.raw`([A-Za-z_][A-Za-z0-9_.]*)`;
 const REFERENCE_TOKEN = new RegExp(
-  String.raw`(?<![A-Za-z0-9_.'$!])(?:${SHEET})?(?:${CELL}(?::${CELL})?|${COLUMN}:${COLUMN}|${ROW}:${ROW}|${NAME})(?![A-Za-z0-9_.]|\s*\()`,
+  String.raw`(?<![A-Za-z0-9_.'$!])(?:${SHEET})?(?:${CELL}(?:\s*:\s*(?:${SHEET})?${CELL})?|${COLUMN}\s*:\s*${COLUMN}|${ROW}\s*:\s*${ROW}|${NAME})(?![A-Za-z0-9_.]|\s*\()`,
   "g",
 );
 
@@ -77,6 +77,14 @@ function blankStringLiterals(body: string): string {
   let i = 0;
   while (i < body.length) {
     const quote = body[i];
+    if (quote === "#") {
+      const literal = /^#(?:N\/A|DIV\/0!|REF!|VALUE!|NAME\?|NUM!|NULL!|CYCLE!|PARSE!|UNSUPPORTED!)/i.exec(body.slice(i));
+      if (literal) {
+        out += " ".repeat(literal[0].length);
+        i += literal[0].length;
+        continue;
+      }
+    }
     if (quote !== "'" && quote !== '"') {
       out += quote;
       i++;
@@ -125,16 +133,26 @@ export function parseFormulaReferences(
 
   for (const match of body.matchAll(REFERENCE_TOKEN)) {
     let sheetId = match[1] !== undefined ? match[1].replace(/''/g, "'") : (match[2] ?? defaultSheetId);
+    const endSheet = match[4] !== undefined ? match[4].replace(/''/g, "'") : match[5];
+    if (endSheet !== undefined && endSheet !== sheetId) {
+      invalid.push(match[0]);
+      continue;
+    }
     let first = match[3]!;
-    let last = match[4] ?? first;
-    if (match[5]) {
-      first = match[5] + "1";
-      last = match[6] + String(MAX_ROW);
-    } else if (match[7]) {
-      first = "A" + match[7];
-      last = "XFD" + match[8];
+    let last = match[6] ?? first;
+    if (match[7]) {
+      first = match[7] + "1";
+      last = match[8] + String(MAX_ROW);
     } else if (match[9]) {
-      const name = match[9];
+      first = "A" + match[9];
+      last = "XFD" + match[10];
+    } else if (match[11]) {
+      // Names have document scope only. Never drop an explicit sheet qualifier.
+      if (match[1] !== undefined || match[2] !== undefined) {
+        unresolvedNames.push(match[0]);
+        continue;
+      }
+      const name = match[11];
       if (/^(TRUE|FALSE)$/i.test(name)) continue;
       const binding = getOwn(names, name);
       if (!binding) {
@@ -339,25 +357,30 @@ export function traceForward(doc: FolioDocument, rawSource: CellRef): ForwardTra
   };
 }
 
+function uniqueById<T extends object>(items: T[] | undefined, id: string): T | undefined {
+  const matches = items?.filter(item => "id" in item && item.id === id);
+  return matches?.length === 1 ? matches[0] : undefined;
+}
+
 function resolveInitialCells(doc: FolioDocument, target: BackwardTarget): CellRef[] {
   if (target.kind === "cell") {
     return [normalizeRef(target.ref)];
   }
   if (target.kind === "memo_ref") {
     const memo = getOwn(doc.memos, target.memoId);
-    const para = memo?.paragraphs.find((p) => p.id === target.paragraphId);
-    const seg = para?.segments.find((s) => s.kind === "cell_ref" && s.id === target.segmentId);
+    const para = uniqueById(memo?.paragraphs, target.paragraphId);
+    const seg = uniqueById(para?.segments, target.segmentId);
     return seg && seg.kind === "cell_ref" ? [normalizeRef(seg.target)] : [];
   }
   if (target.kind === "slide_chart_series") {
     const slide = getOwn(doc.slides, target.slideId);
-    const chart = slide?.charts.find((c) => c.id === target.chartId);
-    const series = chart?.series.find((s) => s.id === target.seriesId);
+    const chart = uniqueById(slide?.charts, target.chartId);
+    const series = uniqueById(chart?.series, target.seriesId);
     return series ? series.sourceCells.map(normalizeRef) : [];
   }
   const slide = getOwn(doc.slides, target.slideId);
-  const block = slide?.textBlocks.find((b) => b.id === target.blockId);
-  const seg = block?.segments.find((s) => s.kind === "cell_ref" && s.id === target.segmentId);
+  const block = uniqueById(slide?.textBlocks, target.blockId);
+  const seg = uniqueById(block?.segments, target.segmentId);
   return seg && seg.kind === "cell_ref" ? [normalizeRef(seg.target)] : [];
 }
 
