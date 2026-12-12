@@ -21,11 +21,11 @@ export function localReview(copy: Copy) {
 
 function portable(copy: Copy) {
   const result = localReview(copy);
-  const rows = copy.rows.map((r, i) => ["ABC"[i], r.rent, r.income, result.margins[i]].join(","));
+  const rows = copy.rows.map((r, i) => ["ABC"[i], r.rent, r.income, result.margins[i], copy.edition].join(","));
   const context = `Edition ${copy.edition} · ${copy.units} · selected options only`;
   return {
     "reader.json": JSON.stringify(copy, null, 2),
-    "sheet.csv": ["Option,Rent,Income,Margin", ...rows].join("\r\n") + "\r\n",
+    "sheet.csv": [`Option,Rent (${copy.units}),Income (${copy.units}),Margin (${copy.units}),Edition`, ...rows].join("\r\n") + "\r\n",
     "memo.md": `# Location review\n\n${context}\n\nPositive margin leader(s) — ${result.leader}. ${result.explanation}\n`,
     "slides.md": `# Monthly margin\n\n${context}\n\n` +
       result.margins.map((n, i) => `- Option ${"ABC"[i]} · ${n}`).join("\n") + "\n\n---\n\n# Sensitivity\n\n" + result.explanation + "\n",
@@ -72,8 +72,25 @@ export function briefingAPI(input: Copy, access: Access) {
   return async (request: Request) => {
     if (request.method !== "POST") return new Response(null, { status: 405 });
     try {
-      const text = await request.text();
-      if (text.length > 8192) return new Response(null, { status: 413 });
+      const reader = request.body?.getReader();
+      if (!reader) return new Response(null, { status: 400 });
+      const bytes = new Uint8Array(8192);
+      let used = 0;
+      try {
+        while (true) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          if (value.byteLength > bytes.length - used) {
+            void reader.cancel().catch(() => {});
+            return new Response(null, { status: 413 });
+          }
+          bytes.set(value, used);
+          used += value.byteLength;
+        }
+      } finally {
+        reader.releaseLock();
+      }
+      const text = new TextDecoder("utf-8", { fatal: true }).decode(bytes.subarray(0, used));
       return Response.json(execute(copy, JSON.parse(text), access));
     } catch (error) {
       return Response.json({ error: "Request refused" }, { status: error instanceof PermissionDenied ? 403 : 400 });

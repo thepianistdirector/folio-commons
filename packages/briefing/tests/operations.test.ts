@@ -49,3 +49,22 @@ it("exports a portable, alias-only report with visible loss notes", () => {
   expect(files["losses.md"]).toContain("formulas");
   expect(JSON.stringify(files)).not.toMatch(/East|West|South|Editor/);
 });
+
+it("makes a CSV self-contained across unit changes and editions", () => {
+  const csv = (copy: typeof source) => (execute(copy, { operation: "export" }, "read") as Record<string,string>)["sheet.csv"]!;
+  const a = csv(source);
+  expect(a).toContain("Rent (thousands/month)");
+  expect(a).toContain(source.edition);
+  expect(csv({ ...source, units: "units/month" })).toContain("Margin (units/month)");
+  expect(csv({ ...source, units: "units/month" })).not.toBe(a);
+});
+
+it("limits encoded request bytes and rejects damaged UTF-8", async () => {
+  const post = (body: Uint8Array<ArrayBuffer>) => briefingAPI(source, "read")(
+    new Request("https://example.invalid", { method: "POST", body }));
+  const bytes = new TextEncoder().encode(JSON.stringify({ operation: "read", note: "é".repeat(5000) }));
+  expect((await post(bytes)).status).toBe(413);
+  const title = new TextEncoder().encode('{"operation":"propose","rents":[14,10],"title":"!"}');
+  title[title.indexOf(33)] = 255;
+  expect((await post(title)).status).toBe(400);
+});
