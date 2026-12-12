@@ -111,6 +111,7 @@ function integrity(doc) {
     const index = d.itemIndex ?? proposal?.items.findIndex(i => i.operation.opId === d.opId);
     const item = proposal?.items[index];
     if (!item || seen.has(item) || d.revision < last || d.revision < proposal.baseRevision ||
+        (item.status === "accepted" && d.revision === proposal.baseRevision) ||
         d.revision > doc.revision || item.status !== (d.decision ?? d.status) || item.reviewedBy !== (d.reviewer ?? d.reviewedBy)) {
       return "/decisions/" + d.proposalId + "/" + index;
     }
@@ -121,6 +122,11 @@ function integrity(doc) {
     }
     seen.add(item);
     last = d.revision;
+  }
+  if (doc.history || doc.decisions) {
+    for (const p of doc.proposals) for (const [i, item] of p.items.entries()) {
+      if (item.reviewedBy && !seen.has(item)) return "/decisions/" + p.proposalId + "/" + i;
+    }
   }
   return null;
 }
@@ -147,7 +153,14 @@ assert.equal(validate(sample("duplicate-link")), "reference /memos/note");
 const legacy = structuredClone(reviewed);
 delete legacy.history;
 assert.equal(validate(legacy), "valid");
+delete legacy.decisions;
+assert.equal(validate(legacy), "valid");
 for (const corrupt of [
+  d => d.decisions.shift(),
+  d => d.decisions.pop(),
+  d => { d.decisions = []; d.history[1].actor.id = "Nora"; },
+  d => delete d.decisions,
+  d => d.proposals[0].baseRevision = 2,
   d => d.decisions[0].revision = 1,
   d => d.history[1].actor.id = "Nora",
   d => d.history[1].actor.role = "agent",
