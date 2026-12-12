@@ -1,4 +1,4 @@
-import { decide, issue, preview } from "../src/review.js";
+import { availableEvents, decide, issue, preview } from "../src/review.js";
 import { readCopy, readReply } from "../src/reader.js";
 import { execute } from "../src/operations.js";
 
@@ -37,9 +37,11 @@ export function exchange({ el, say, download, commit, current }) {
   function disclose() {
     const { rows, units } = current().book;
     const picks = selected();
-    el("issue").disabled = picks.length < 2;
+    const full = availableEvents(current()) < picks.length + 2;
+    el("issue").disabled = picks.length < 2 || full;
     el("disclosure").textContent = amounts(picks.map(i => rows[i])) + " · " + units;
-    el("shareState").textContent = "";
+    el("shareState").textContent = full
+      ? "Leave room for decisions. Save and continue in a new archive before sharing." : "";
   }
   el("share").onclick = () => {
     el("selection").replaceChildren(...current().book.rows.map(({ name }, i) => {
@@ -59,6 +61,7 @@ export function exchange({ el, say, download, commit, current }) {
     try {
       commit(issue(current(), selected(), "Editor"), "Save your private project to keep the edition for future replies.");
       history();
+      disclose();
       send(approved());
       el("shareState").textContent = "Save your private project too. Send only reader.json. Open it in a separate tab to try a challenge.";
     } catch (error) { el("shareState").textContent = error.message; }

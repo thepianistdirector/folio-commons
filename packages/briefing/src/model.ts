@@ -1,4 +1,4 @@
-import { createEmptyDocument, type Cell, type MemoSegment } from "../../core/src/index.js";
+import { createEmptyDocument, type Cell, type MemoSegment, type SlideChart } from "../../core/src/index.js";
 
 export type Units = "thousands/month" | "units/month";
 export interface Site { name: string; rent: number; income: number }
@@ -129,8 +129,9 @@ export function sheetDocument(book: Book) {
     { id: "numbers", segments }, { id: "notes", segments: [{ kind: "text", text: book.memo }] },
   ] };
   // The core chart family is bar. Preserve the more specific briefing orientation alongside it.
-  const chart = { id: "margin", title: book.title, chartType: "bar" as const, orientation: book.chart, series };
-  doc.slides.pitch = { id: "pitch", title: book.title, textBlocks: [],
-    charts: [chart] };
-  return doc;
+  const chart: SlideChart & { orientation: Book["chart"] } = {
+    id: "margin", title: book.title, chartType: "bar", orientation: book.chart, series,
+  };
+  const pitch = { id: "pitch", title: book.title, textBlocks: [], charts: [chart] };
+  return { ...doc, slides: { ...doc.slides, pitch } };
 }

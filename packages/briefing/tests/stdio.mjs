@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
+import { once } from "node:events";
+import { spawn, spawnSync } from "node:child_process";
 
 const msg = (id, method, params) => JSON.stringify({ jsonrpc: "2.0", id, method, params });
 const run = (args, input) => spawnSync(process.execPath, ["packages/briefing/mcp.mjs", ...args], {
@@ -24,3 +25,32 @@ for (const propose of [false, true]) {
     assert.equal(result.stderr, "");
   });
 }
+
+const proposal = Buffer.from([
+  msg(1, "initialize", { protocolVersion: "2025-11-25", capabilities: {}, clientInfo: { name: "test", version: "1" } }),
+  msg(undefined, "notifications/initialized"),
+  msg(2, "tools/call", { name: "folio_propose", arguments: { rents: [18, 10], title: "Café" } }), "",
+].join("\n"));
+const args = ["packages/briefing/reader.example.json", "--propose"];
+const split = proposal.indexOf("é") + 1;
+test("malformed title bytes never produce a modified proposal", () => {
+  const broken = Buffer.from(proposal);
+  broken[split] = 255;
+  const result = run(args, broken);
+  assert.equal(result.status, 1);
+  assert.doesNotMatch(result.stdout, /folio.reply|Caf/);
+});
+
+test("a multibyte title can span separate input reads", { timeout: 5000 }, async t => {
+  const child = spawn(process.execPath, ["packages/briefing/mcp.mjs", ...args], { env: {} });
+  t.after(() => child.kill());
+  const done = once(child, "close");
+  let output = "";
+  child.stdout.setEncoding("utf8").on("data", part => { output += part; });
+  child.stdin.write(proposal.subarray(0, split));
+  await once(child.stdout, "data");
+  child.stdin.end(proposal.subarray(split));
+  assert.equal((await done)[0], 0);
+  const last = JSON.parse(output.trim().split("\n").at(-1));
+  assert.equal(JSON.parse(last.result.content[0].text).items.at(-1).value, "Café");
+});
