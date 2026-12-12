@@ -1,0 +1,30 @@
+{
+  "id": "maximum",
+  "sheetId": "rounds",
+  "memos": {"note": {"id": "note", "title": "Clinic", "paragraphs": [{"id": "summary", "segments": [{"kind": "cell_ref", "id": "visits", "target": {"sheetId": "rounds", "coord": "C2"}}]}, {"id": "method", "segments": [{"kind": "text", "text": "Count visits by shift."}]}]}},
+  "cells": {
+    "B2": "12",
+    "B3": "8",
+    "B4": "10",
+    "C2": "=MAX(B2:B4)"
+  },
+  "edit": {
+    "coord": "B2",
+    "raw": "14"
+  },
+  "expected": {
+    "C2": 14
+  },
+  "memo": {
+    "paragraphId": "summary",
+    "segmentId": "visits",
+    "source": "rounds!C2",
+    "before": 12,
+    "after": 14,
+    "changed": true
+  },
+  "untouched": [
+    "rounds!B4",
+    "note/method"
+  ]
+}
