@@ -42,6 +42,19 @@ test("separate sessions preserve private inputs, block a stale rent and keep a t
   assert.deepEqual(data.rows, [{ rent: 12, income: 25 }, { rent: 10, income: 22 }]);
   assert.doesNotMatch(copy.buffer.toString(), /East|West|South|Lease|NDA/);
   await editor.click("#closeShare");
+  // A user can reorder the disclosed rows without changing the edition identifier.
+  const reordered = { ...data, rows: [...data.rows].reverse() };
+  await reader.setInputFiles("#readerFile", { ...copy, buffer: Buffer.from(JSON.stringify(reordered)) });
+  await reader.fill("#try0", "19");
+  const wrong = await download(reader, "#reply");
+  await reader.click("#closeReader");
+  await editor.setInputFiles("#replyFile", wrong);
+  await editor.waitForFunction(() => document.querySelector("#review").open ||
+    document.querySelector("#status").textContent.includes("inputs"));
+  assert.equal(await editor.locator("#review").evaluate(dialog => dialog.open), false);
+  assert.match(await editor.innerText("#status"), /inputs/);
+  assert.equal(await editor.inputValue("#rent0"), "12");
+  assert.equal(await editor.inputValue("#rent1"), "10");
   await editor.fill("#rent0", "14");
   await editor.press("#rent0", "Enter");
   assert.match(await editor.innerText("#finding"), /West/);

@@ -7,7 +7,7 @@ export interface Copy {
   rows: { rent: number; income: number }[];
 }
 export type Suggestion = { field: "rent"; index: number; value: number } | { field: "title"; value: string };
-export interface Reply { format: "folio.reply/1"; edition: string; items: Suggestion[] }
+export interface Reply { format: "folio.reply/2"; edition: string; basis: Copy; items: Suggestion[] }
 
 export function fields(value: unknown, expected: string[]) {
   if (!value || typeof value !== "object" || Array.isArray(value) ||
@@ -38,9 +38,12 @@ export function readCopy(bytes: string): Copy {
 export function readReply(bytes: string): Reply {
   if (bytes.length > 8192) throw new Error("Proposal too large.");
   const reply: Reply = JSON.parse(bytes);
-  fields(reply, ["format", "edition", "items"]);
+  if (reply?.format !== "folio.reply/2") throw new Error("Request a new proposal with the original reader inputs.");
+  fields(reply, ["format", "edition", "basis", "items"]);
   checkId(reply.edition);
-  if (reply.format !== "folio.reply/1" || !Array.isArray(reply.items) ||
+  const basis = readCopy(JSON.stringify(reply.basis));
+  if (basis.edition !== reply.edition) throw new Error("The proposal names two editions.");
+  if (!Array.isArray(reply.items) ||
       !reply.items.length || reply.items.length > 4) throw new Error("Propose one change per field.");
   const seen = new Set<string>();
   for (const item of reply.items) {
@@ -79,5 +82,5 @@ export function challenge(copy: Copy, rents: number[], title = ""): Reply {
     if (value !== copy.rows[index]!.rent) items.push({ field: "rent", index, value });
   });
   if (title.trim()) items.push({ field: "title", value: title.trim() });
-  return readReply(JSON.stringify({ format: "folio.reply/1", edition: copy.edition, items }));
+  return readReply(JSON.stringify({ format: "folio.reply/2", edition: copy.edition, basis: copy, items }));
 }
