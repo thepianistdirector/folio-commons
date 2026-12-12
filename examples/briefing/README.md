@@ -23,3 +23,5 @@ Count exact re-exports over downloaded files. For each collision, require an exp
 This example reads only its own exact UTF-8 .folio.json representation. It replays the recorded actions and refuses differences, including manual reformatting. The sheet holds one literal, two suggested operations and up to 100 accepted changes. Reloading without a saved copy can lose work. Confirm downloads before leaving.
 
 Nora and Sam take turns on one machine. Finch is a fixed suggestion set. Names are labels, with no authentication or signature. No shared server, undo, recalculation, general package loader or Office conversion is included. This example does not complete the wider review, recovery or browser quests.
+
+Run `CHROMIUM_PATH=/usr/bin/chromium npm run test:briefing` with a local Chromium executable to exercise pending input, both conflict decisions, accessibility and byte-identical reopens.
