@@ -38,3 +38,11 @@ it("keeps both endpoints on the qualified sheet across whitespace", () => {
   expect(expr).toMatchObject({ args: [{ kind: "range", start: { sheetId: "Other site", coord: "B2" },
     end: { sheetId: "Other site", coord: "B4" } }] });
 });
+
+it.each(["B02", "$B$02"])("looks up the canonical row of %s", address => {
+  expect(evaluate(parseFormula("=" + address + "+1"), ref => ref.coord === "B2" ? 14 : null)).toBe(15);
+});
+
+it("keeps text intact under unary plus", () => {
+  expect(evaluate(parseFormula('=+"abc"'), () => null)).toBe("abc");
+});

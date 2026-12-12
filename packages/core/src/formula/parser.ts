@@ -12,7 +12,7 @@ function address(token: Token, sheet: string): Address {
   if (token.kind !== "address" || !ref) throw new InvalidFormula(token.offset);
   const coord = token.text.slice(token.text.lastIndexOf("!") + 1);
   return {
-    sheetId: ref.sheetId, coord: ref.start, fixedColumn: coord.startsWith("$"),
+    sheetId: ref.sheetId, coord: ref.start.replace(/^([A-Z]+)0+/, "$1"), fixedColumn: coord.startsWith("$"),
     fixedRow: /\$\d+$/.test(coord),
   };
 }

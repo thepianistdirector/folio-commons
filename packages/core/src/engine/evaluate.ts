@@ -33,9 +33,10 @@ export function evaluate(node: FormulaNode | FormulaError, lookup: Lookup): Eval
     case "unary": {
       const v = evaluate(node.operand, lookup);
       if (v !== null && typeof v === "object") return v;
+      if (node.op === "+") return v ?? 0;
       const number = decimal(v);
       if (!Number.isFinite(number)) return failure("#VALUE!");
-      return node.op === "-" ? -number : number;
+      return -number;
     }
     case "binary": {
       const a = evaluate(node.left, lookup);
