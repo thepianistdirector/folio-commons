@@ -39,3 +39,7 @@ Approve a selection of two or three sites. The reader receives only aliases by p
 ### Local analysis and portable reply
 
 [Try the CLI and module](packages/briefing/README.md) on a synthetic reader copy. The same operations calculate a rent threshold, simulate a change, prepare a proposal and export a file map. The Fetch adapter starts no server. A language model is optional and not included.
+
+### Local comparison editor
+
+Build with `npm run studio` and [follow the three-site example](packages/briefing/README.md). Edit the sheet, memo and slide in one offline HTML file. Download and reopen the private archive to keep edits and history. The recommendation updates separately from the author's text.

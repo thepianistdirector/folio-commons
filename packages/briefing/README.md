@@ -1,5 +1,19 @@
 # A second opinion on the rent
 
+## Compare locations in your browser
+
+Run `npm ci && npm run studio` with Node 22+ at the repository root. Open `dist/studio.html` locally in a modern browser. If your browser blocks local files, run `npm run start:studio` and open the printed loopback URL. Only the built page is served. Stop it with Ctrl+C.
+
+1. In the example, write a reason for choosing East. Raise its rent from 12 to 14 and press Enter. East now earns 11 after rent. West leads at 12. Select the first margin to trace D2 to the sentence and chart. Check your own argument separately.
+2. Edit the slide title, switch to columns and add a private note. Choose **Save private copy** and check the download. Open the same HTML in another tab and use **Open** to restore that exact JSON. Check the history, the text and the chart.
+3. Choose **New** to enter or paste three unquoted rows such as `North,12,25`, `Central,10,22` and `South,9,19`, each on a separate line. Select the monthly unit. Try a currency symbol in the rent and correct the reported value before creating the project.
+
+Edits commit when you leave an input. A refused edit stays visible and blocks saving. Correct it or press Escape to restore the previous value. If history is full, copy your text before pressing Escape, save the archive and paste the text after continuing. Save before leaving. There is no automatic storage. A private archive contains **everything**, including notes and previous edits. Keep the original bytes. Reformatting the file breaks replay. The limit is 200 events. Each edition reserves space for a decision on each selected rent and the title. When space runs low, save and verify your download. **Continue in a new archive** keeps the current snapshot and starts a new log. Open the earlier archive to inspect its decisions. Issue new reader copies for further changes. This example has three fixed calculations, a short memo and one slide. Office imports, general formulas and shared rooms are still roadmap work.
+
+Run `CHROMIUM_PATH=/usr/bin/chromium npm run test:editor` to check first-edit protection, damaged UTF-8, keyboard recovery and continuation after 200 events.
+
+## Run without a browser
+
 This example works on a selected reader copy. From the repository root with Node 22+ run
 
 ```sh
