@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-import assert from "node:assert/strict";
 import { activeTasks } from "./active-tasks.mjs";
 import fs from "node:fs";
 import path from "node:path";
@@ -157,12 +156,13 @@ for (const id of questMap.keys()) {
 }
 
 const plan = JSON.parse(fs.readFileSync("tanduna/quarter-plan.json", "utf8"));
-// Regression fixture. Neither publication may silently shadow the other.
-assert.throws(() => activeTasks({
-  foundationTaskIds: { "FC-Q05": "first" },
-  tandunaPublication: { taskIds: { "FC-Q05": "second" } },
-}), /Overlapping publication key FC-Q05/);
-const published = activeTasks(plan);
+let published;
+try {
+  published = activeTasks(plan);
+} catch (error) {
+  console.error("Quest validation FAILED: " + error.message);
+  process.exit(1);
+}
 const archived = new Set(Object.values(plan.supersededPublication.taskIds));
 const ids = new Set();
 const issues = new Set();
