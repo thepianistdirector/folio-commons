@@ -10,6 +10,24 @@ let state = workspace(sample());
 let dirty = false;
 let selected = 0;
 const inputs = new Map();
+const pending = new Set();
+
+function clearError(input) {
+  pending.delete(input);
+  input.removeAttribute("aria-invalid");
+  input.setCustomValidity("");
+}
+
+// Leaving a field can fail just before the click that would export the old snapshot.
+for (const id of ["save", "continue", "share", "reviewFile"]) {
+  el(id)?.addEventListener("click", event => {
+    const [input] = pending;
+    if (!input) return;
+    event.stopImmediatePropagation();
+    input.focus();
+    say(input.validationMessage);
+  }, true);
+}
 
 function download(name, content, type = "application/json") {
   const link = document.createElement("a");
@@ -30,21 +48,33 @@ function connect(input, field, row) {
   const value = () => (row === undefined ? state.book : state.book.rows[row])[field];
   inputs.set(input, value);
   input.onkeydown = e => {
-    if (e.key === "Escape") { input.value = value(); input.setCustomValidity(""); }
+    if (e.key === "Escape") {
+      input.value = value();
+      clearError(input);
+      say("Restored the previous field value.");
+    }
     if (e.key === "Enter" && input.tagName === "INPUT") input.blur();
   };
   input.onchange = () => {
     const raw = input.value;
     const numeric = field === "income" || field === "rent";
     const next = numeric ? (/^\d+$/.test(raw.trim()) ? Number(raw) : NaN) : raw;
-    if (next === value()) { input.value = value(); return; }
+    const failed = pending.has(input);
+    clearError(input);
+    if (next === value()) {
+      input.value = value();
+      if (failed) say("Restored the previous field value.");
+      return;
+    }
     try {
       const change = row === undefined ? { field, value: next } : { field, row, value: next };
       if (row !== undefined) selected = row;
       commit(amend(state, change, "Editor"), "Updated locally. Check the margin, recommendation and slide.");
     } catch (error) {
-      input.value = value();
-      say(error.message + " Previous value retained.");
+      pending.add(input);
+      input.setAttribute("aria-invalid", "true");
+      input.setCustomValidity(error.message + " Edit not saved. Correct it or copy it and press Escape to discard.");
+      say(input.validationMessage);
     }
   };
 }
@@ -82,7 +112,7 @@ function render() {
   el("units").textContent = book.units;
   // Sharing three rents needs an issue event plus four possible decisions.
   el("full").hidden = availableEvents(state) >= 5;
-  for (const [input, get] of inputs) input.value = get();
+  for (const [input, get] of inputs) if (!pending.has(input)) input.value = get();
   const r = selected + 2;
   const trace = traceForward(doc, { sheetId: "sites", coord: "B" + r });
   el("formula").textContent = `D${r} ${doc.sheets.sites.cells["D" + r].raw}  →  ${trace.memoRefs.length} paragraph · ${trace.slideChartSeries.length} chart`;
@@ -129,7 +159,8 @@ function render() {
 }
 
 function replace(next) {
-  if (dirty && !confirm("Replace this project? Save a private copy first if you need these edits.")) return false;
+  if ((dirty || pending.size) && !confirm("Replace this project and discard unsaved edits?")) return false;
+  for (const input of pending) clearError(input);
   state = next;
   selected = 0;
   dirty = false;

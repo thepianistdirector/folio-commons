@@ -1,10 +1,11 @@
 import { analyze, edit, validate, type Book, type Edit } from "./model.js";
 import { fields, readCopy, readReply, type Copy, type Reply } from "./reader.js";
 
+type OldReply = Pick<Reply, "edition" | "items"> & { format: "folio.reply/1" };
 type Event = { actor: string } & (
   | { kind: "amend"; change: Edit }
   | { kind: "issue"; selection: number[]; id: string }
-  | { kind: "decision"; reply: Reply; index: number; accept: boolean }
+  | { kind: "decision"; reply: Reply | OldReply; index: number; accept: boolean }
 );
 interface Edition { copy: Copy; selection: number[]; book: Book }
 export interface Workspace {
@@ -90,6 +91,11 @@ export function preview(state: Workspace, input: Reply) {
   const reply = readReply(JSON.stringify(input));
   const base = state.editions.find(e => e.copy.edition === reply.edition);
   if (!base) throw new Error("Unknown edition. Open the original private archive.");
+  const { units, rows } = reply.basis;
+  if (units !== base.copy.units || rows.length !== base.copy.rows.length ||
+      rows.some((row, i) => row.income !== base.copy.rows[i]!.income || row.rent !== base.copy.rows[i]!.rent)) {
+    throw new Error("The proposed inputs differ from the approved copy. Reopen the original reader file.");
+  }
   return reply.items.map(item => {
     let change: Edit;
     let before: string | number;
@@ -121,11 +127,16 @@ export function preview(state: Workspace, input: Reply) {
 
 // Only the local human-facing surface exposes this transition. Labels do not authenticate people.
 export function decide(state: Workspace, reply: Reply, index: number, accept: boolean, actor: string) {
+  return recordDecision(state, reply, index, accept, actor, reply);
+}
+
+function recordDecision(state: Workspace, reply: Reply, index: number, accept: boolean, actor: string,
+  recorded: Reply | OldReply) {
   const candidate = preview(state, reply)[index];
   if (!Number.isInteger(index) || !candidate || typeof accept !== "boolean") throw new Error("Invalid decision.");
   if (candidate.decided) throw new Error("Already decided for this edition.");
   if (candidate.stale && accept) throw new Error("Stale proposal. Keep the current value and issue a fresh copy.");
-  return record(state, { kind: "decision", actor, reply, index, accept },
+  return record(state, { kind: "decision", actor, reply: recorded, index, accept },
     accept ? edit(state.book, candidate.change) : state.book);
 }
 
@@ -145,7 +156,17 @@ export function openArchive(bytes: string) {
     switch (event.kind) {
       case "issue": state = issueWithId(state, event.selection, event.actor, event.id); break;
       case "amend": state = recordEdit(state, event.change, event.actor); break;
-      case "decision": state = decide(state, event.reply, event.index, event.accept, event.actor); break;
+      case "decision": {
+        const { reply, index, accept, actor } = event;
+        if (reply.format === "folio.reply/1") {
+          // Only replay a previous decision. Never infer a basis for a new proposal.
+          fields(reply, ["format", "edition", "items"]);
+          const basis = state.editions.find(e => e.copy.edition === reply.edition)?.copy;
+          if (!basis) throw new Error("Unknown archived edition.");
+          state = recordDecision(state, { ...reply, format: "folio.reply/2", basis }, index, accept, actor, reply);
+        } else state = decide(state, reply, index, accept, actor);
+        break;
+      }
       default: throw new Error("Unknown event.");
     }
   }
