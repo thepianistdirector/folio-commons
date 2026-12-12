@@ -46,9 +46,11 @@ function sample(n = 81) {
   const options = { pr, rows, final, ci, commit, comments: () => {}, policy: structuredClone(archive),
     tip: trusted, compare: (a, b) => a === target ? pin.base : heads.indexOf(a) >= 0 &&
       [...heads, head].indexOf(b) > heads.indexOf(a) ? a : target };
-  const evaluate = async () => {
+  const ledger = [];
+  const evaluate = async (extra = {}) => {
     const statuses = [];
     const io = { trusted, post: (...args) => statuses.push(args), get(path) {
+      if (path === "commits/" + head + "/statuses?per_page=100") return structuredClone(ledger);
       if (path === "pulls/" + pr.number) return pr;
       if (path === "pulls?state=open&per_page=100") return [pr];
       if (path === "issues/" + pr.number + "/comments?per_page=100") {
@@ -63,7 +65,8 @@ function sample(n = 81) {
       if (path === "actions/runs/15") return ci;
       throw Error("Unexpected query " + path);
     } };
-    await consume(io, { repository, issue: { number: pr.number, pull_request: {} } }, options.policy);
+    await consume(io, { repository, issue: { number: pr.number, pull_request: {} }, ...extra }, options.policy);
+    ledger.unshift({ ...statuses[0][1], creator: { login: "github-actions[bot]" } });
     expect(statuses).toEqual([[pr.head.sha, expect.objectContaining({ context: "review-bound" })]]);
     return statuses[0][1].state;
   };
@@ -123,4 +126,28 @@ it("checks all rounds, each regression, ancestry, sole parent and exact successf
     breakIt(o);
     expect(await o.evaluate(), String(breakIt)).toBe("failure");
   }
+});
+
+it.each([81, 88])("F2 keeps archived evidence revoked on %i after deletion", async n => {
+  const o = sample(n);
+  expect(await o.evaluate()).toBe("success");
+  const objection = { ...o.rows.at(-3), verdict: "CHANGES" };
+  o.rows.push(objection);
+  expect(await o.evaluate()).toBe("failure");
+  o.rows.pop();
+  expect(await o.evaluate()).toBe("failure");
+});
+
+it.each([81, 88])("F3 requires a complete replacement group on %i after target movement", async n => {
+  const o = sample(n);
+  const old = o.rows.map(r => ({ ...r, target_sha: trusted }));
+  const delta = old.length * 10;
+  for (const step of o.final.rounds ?? [o.final]) {
+    step.technical += delta;
+    step.supplementary += delta;
+  }
+  o.rows.unshift(...old);
+  expect(await o.evaluate()).toBe("success");
+  o.rows[old.length].target_sha = trusted;
+  expect(await o.evaluate()).toBe("failure");
 });

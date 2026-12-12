@@ -327,3 +327,104 @@ it("requires a verified owner declaration before using a delivered refusal", asy
     [comment({ ...author, reviewer_model: astra, verdict: "AUTHOR" })] });
   await expect(preflight(io, 9, reviewers)).rejects.toThrow();
 });
+
+const commentPath = "issues/9/comments?per_page=100";
+const statusPath = "commits/" + head + "/statuses?per_page=100";
+const noticePath = ".github/workflows/review-metadata.yml";
+const pushWake = (ref, workflowName, path) => ({ repository, workflow_run: {
+  ...ci, name: workflowName, path, event: "push", head_branch: ref, head_sha: trusted,
+} });
+
+it.each([["main", "CI", ci.path], ["stack", "Review metadata", noticePath]])(
+  "F1 invalidates a green head when %s moves", async (ref, name, path) => {
+    const candidate = { ...pr, base: { ...pr.base, ref } };
+    const io = fixture({ "pulls/9": candidate, "pulls?state=open&per_page=100": [
+      candidate, { ...pr, number: 11, head: { sha: base }, base: { ref: "unrelated" } },
+    ], [statusPath]: [{ context: "review-bound", state: "success" }],
+    ["branches/" + ref]: { commit: { sha: trusted } },
+    ["compare/" + trusted + "..." + head]: { merge_base_commit: { sha: base } } });
+    expect(await consume(io, pushWake(ref, name, path))).toBe("failure");
+    expect(io.statuses).toEqual([[head, expect.objectContaining({ state: "failure" })]]);
+    expect(io.calls).not.toContain("pulls/11");
+  });
+
+it("F1 reconciles missed branch notifications without reissuing a green status", async () => {
+  const rows = pair.map(r => comment(r));
+  const io = fixture({ [commentPath]: rows, [statusPath]: [{ context: "review-bound", state: "success" }] });
+  await consume(io, { repository, schedule: "17 */2 * * *" });
+  expect(io.statuses).toEqual([]);
+  rows.pop();
+  await consume(io, { repository, schedule: "17 */2 * * *" });
+  expect(io.statuses.map(([, s]) => s.state)).toEqual(["failure"]);
+  expect(workflow).toContain("schedule:");
+  expect(workflow).toContain("workflow_run.event == 'push'");
+  expect(read(noticePath)).toContain("push:");
+});
+
+function memory(rows) {
+  const ledger = [];
+  const io = fixture({ [commentPath]: rows, [statusPath]: () => structuredClone(ledger) });
+  io.post = (sha, status) => ledger.unshift({ ...status, sha, creator: { login: "github-actions[bot]" } });
+  return { ledger, run: payload => consume(io, payload) };
+}
+
+it.each(["deleted", "edited"])("F2 remembers an objection after its marker is %s", async action => {
+  const rows = pair.map(r => comment(r)), { run } = memory(rows);
+  const objection = comment(approval(opus, { verdict: "CHANGES" }));
+  const edited = { ...objection, updated_at: "later", body: "Withdrawn text" };
+  if (action === "edited") rows.push(edited);
+  const payload = { ...discussion, action, comment: action === "edited" ? edited : objection,
+    changes: { body: { from: objection.body } } };
+  expect(await run(payload)).toBe("failure");
+  expect(await run(event)).toBe("failure");
+  rows.push(comment(pair[0]));
+  expect(await run(discussion)).toBe("failure");
+  rows.push(comment(pair[1]));
+  expect(await run(discussion)).toBe("success");
+});
+
+it("F2 detects loss of a previously observed objection even without the delete delivery", async () => {
+  const rows = pair.map(r => comment(r)), { run } = memory(rows);
+  rows.push(comment(approval(neon, { verdict: "CHANGES" })));
+  expect(await run(discussion)).toBe("failure");
+  rows.pop();
+  expect(await run(event)).toBe("failure");
+  expect(await run(discussion)).toBe("failure");
+  rows.push(...pair.map(r => comment(r)));
+  expect(await run(discussion)).toBe("success");
+});
+
+it("F2 fails closed when status history cannot be read", async () => {
+  const io = fixture({ [statusPath]: () => { throw Error("Unavailable"); } });
+  expect(await consume(io, discussion)).toBe("failure");
+});
+
+it.each(["target", "body", "base"])("F3 replaces stale %s evidence only with a fresh pair", field => {
+  const stale = { target: { target_sha: trusted }, body: { pr_body_sha256: hash("previous") },
+    base: { base_sha: trusted } }[field];
+  const previous = pair.map(r => ({ ...r, ...stale }));
+  expect(check([...previous, pair[0]]).state).toBe("failure");
+  expect(check([...previous, ...pair]).state).toBe("success");
+  expect(check([...previous, ...pair, { ...pair[1], verdict: "CHANGES" }]).state).toBe("failure");
+  expect(check([...previous, ...pair.map(r => ({ ...r, round: 2 }))]).state).toBe("failure");
+  expect(check([...previous, pair[0], previous[0], pair[1]]).state).toBe("failure");
+});
+
+it("F2 ignores unrelated conversation edits and non-owner deletions", async () => {
+  const { run } = memory(pair.map(r => comment(r)));
+  const ordinary = { ...comment(pair[0]), body: "A typo" };
+  expect(await run({ ...discussion, action: "edited", comment: ordinary,
+    changes: { body: { from: "An earlier typo" } } })).toBe("success");
+  expect(await run({ ...discussion, action: "deleted",
+    comment: { ...comment(pair[0]), user: { ...owner, id: 1000 } } })).toBe("success");
+});
+
+it("F3 keeps the preflight round limit across superseded bindings", async () => {
+  const stale = comment(approval(opus, { target_sha: trusted }));
+  const current = comment({ ...author, verdict: "AUTHOR" });
+  await expect(preflight(fixture({ [commentPath]: [stale, current] }), 9, reviewers)).rejects.toThrow(/final/i);
+});
+
+it("F3 cannot drop a correction when a target moves", () => {
+  expect(check([{ ...history(), target_sha: trusted }, ...pair]).state).toBe("failure");
+});
