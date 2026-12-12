@@ -15,6 +15,8 @@ A leads at 12, ties at 13 and loses to B at 14. The proposal deliberately sugges
 
 ## Application contract
 
+New proposals include the exact reader copy in `folio.reply/2`. The editor compares the edition, units and every selected rent and income in order. If the inputs differ, reopen the original reader file and make a fresh proposal. Earlier decisions still replay inside private archives. An old proposal without its inputs cannot be applied. Check the sender independently. These comparisons do not authenticate a file.
+
 Import `execute`, `localReview`, `assistant` or `briefingAPI` from the compiled `dist/briefing/src/operations.js`. The Fetch handler returned by `briefingAPI(copy, "read")` accepts a POST body such as `{"operation":"analyze"}`. Only a host granting `"propose"` also enables proposals. Bind a validated copy at the host. Authenticate and limit incoming requests before routing to the handler. No server is started.
 
 The built-in sensitivity calculation runs locally without a language model or a network connection. An application can supply a trusted assistant callback that receives a detached reader copy and returns `{ rents, title? }`. Only use an adapter authorized for those numbers and costs. There is no bundled provider, access token, model download or hidden fallback. Always inspect a reply before deciding locally.
