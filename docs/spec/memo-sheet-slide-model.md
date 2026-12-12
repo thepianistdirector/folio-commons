@@ -18,8 +18,7 @@ Every mutation is expressed as a `TypedOperation`:
 
 - `set_cell`: update a cell's `kind`, `raw`, and `value` on a declared `{ sheetId, coord }`.
 - `update_slide_presentation`: change a slide chart's title or type without mutating any sheet cell.
-
-Planned, not yet implemented: `update_memo_text` (replace a memo text segment without altering sibling `cell_ref` bindings) lands with the proposal review work in T5.
+- `update_memo_text` replaces the wording of one text segment using `memoId`, `paragraphId`, `segmentId` and `nextText`. For example, an editor can change “visits” to “home visits” without touching the number next to it. Older text segments without IDs are readable. Edits require one matching paragraph and a unique nonempty segment ID. Missing, ambiguous and linked targets raise `MemoTextTargetError` before any revision change. Agents may propose the same operation.
 
 **Invariants (Accepted vs. Proposed Isolation):**
 1. Actors with `role: "agent"` **cannot** call direct mutation functions (`applyHumanOperation`). Attempting to do so throws `PermissionError` (`AGENT_DIRECT_MUTATION_FORBIDDEN`) and leaves accepted state unchanged.
