@@ -14,6 +14,8 @@ The command reads the author from the receipt and checks the PR declaration. It 
 
 Only code and data from the event's immutable main commit run with status access. Creating, editing or deleting a PR conversation comment wakes the reader. Completed PR runs of CI or Review metadata can also wake it. The latter is a permissionless notification on PR edits. Neither trigger supplies a verdict. The reader checks the unique open PR, actual head, live target branch, merge base and original comments through GitHub reads. It checks again before delivering one definitive `review-bound` commit status. Incomplete evidence reports failure. It never runs PR code, opens an artifact or executes commands from receipts.
 
+When the target advances, the completed main push CI run or a permissionless branch push notification wakes the main reader. It rechecks green heads targeting that branch. A scheduled check every two hours covers missed notifications and older branches without the notifier. These checks can revoke a stale success and never grant one. Delivery is asynchronous. Confirm the live target again before integration.
+
 Keep CI, Gauntlet and branch protections separate. Recheck the integration result after target movement. This draft cannot install itself or use the historical exception for #97.
 
 ## Owner comments
@@ -24,6 +26,12 @@ Only the personal repository owner may attest verified originals. Use one new, u
 - Use exact `author_model` and `author_effort`. Start with `verdict` set to `AUTHOR`. It grants no vote. Match the single `Built-by:` declaration. For `gpt-6.3-astra` require a matching `Built-by-effort:` line. Use only `high` or `xhigh`. A literal `gpt-6.2-astra` remains historical. Generic labels such as `gpt-6` cannot identify Astra. Never relabel prior work or infer missing effort.
 - For an external human contributor without either declaration, attest `author_model` as `external` and omit `author_effort`. The account must differ from the owner. Both independent reviewers still need registered models and sufficient effort.
 - Ordinary decisions include `round` (1–3), `reviewer_model`, `effort` and `verdict`. Two distinct families outside the author's family must each give `APPROVE` in the same latest round. A later decision supersedes that family's vote. A literal medium Neon model cannot qualify. Earlier v1 decisions need the same complete bindings.
+
+## Changing or withdrawing evidence
+
+Keep old comments intact. After the target, merge base or description changes, record a complete fresh set of verified receipts for the live comparison. Only records after the last stale binding can count. One new vote cannot reuse a prior vote. Keep the same author, the latest round and any required correction. Replace an archived group in full, including all referenced comments. Never relabel a prior decision or start an extra review round.
+
+The reader appends a small checkpoint to the same status description. It records the PR number, last owner receipt ID and count of receipts through that ID. Removing an owner receipt or editing away its marker leaves a reset boundary. The reader also checks prior counts against surviving records to detect missing evidence on later events. Only fresh evidence beyond the boundary can qualify. A checkpoint can block a decision and never supplies a vote. If the history cannot be verified, stop before spending.
 
 ## Ordinary final correction
 

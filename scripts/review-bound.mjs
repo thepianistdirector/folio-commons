@@ -49,7 +49,30 @@ function originals({ comments, owner, head, base, target }) {
   return entries;
 }
 
-function ownerRecords(input, entries = originals(input)) {
+// Keep the entire record stream for round limits. Only a complete suffix
+// after the last obsolete binding or lost receipt can support a decision.
+function currentEntries(input, entries, cutoff = 0) {
+  const body = hash(input.body);
+  const same = [...entries].filter(([, r]) => r.head_sha === input.head);
+  for (const [id, r] of same) {
+    requireThat(sha(r.target_sha) && digest(r.pr_body_sha256), "Incomplete binding");
+    if (r.base_sha !== input.base || r.target_sha !== input.target || r.pr_body_sha256 !== body)
+      cutoff = Math.max(cutoff, id);
+  }
+  const prior = same.filter(([id]) => id <= cutoff).map(([, r]) => r);
+  const fresh = same.filter(([id]) => id > cutoff).map(([, r]) => r);
+  if (prior.length) {
+    const latest = rows => rows.reduce((max, r) => Math.max(max, r.round ?? 0), 0);
+    const votes = fresh.filter(r => r.verdict !== "AUTHOR");
+    requireThat(fresh.length && prior.every(r => r.author_model === fresh[0].author_model &&
+      r.author_effort === fresh[0].author_effort) && (!votes.length || latest(votes) >= latest(prior)) &&
+      (!prior.some(r => r.verdict === "BUILDER_FIXED") || fresh.some(r => r.verdict === "BUILDER_FIXED")),
+    "Incomplete replacement evidence");
+  }
+  return new Map([...entries].filter(([id]) => id > cutoff));
+}
+
+function ownerRecords(input, entries) {
   const { head, target, base, body, models, user, owner } = input;
   const records = [...entries.values()].filter(r => r.head_sha === head);
   const bodyHash = hash(body);
@@ -124,7 +147,8 @@ export async function verifyHistory(fix, target, compare) {
 
 export function assess(input, entries) {
   try {
-    const { records, authorFamily } = ownerRecords(input, entries);
+    const active = entries ?? currentEntries(input, originals(input));
+    const { records, authorFamily } = ownerRecords(input, active);
     const latest = new Map();
     let fix;
     let round = 0;
@@ -243,8 +267,37 @@ const compare = async (io, a, b) => {
   return ancestor;
 };
 const comments = (io, n) => io.get("issues/" + n + "/comments?per_page=100", true);
-const matching = async (io, head) =>
-  (await io.get("pulls?state=open&per_page=100", true)).filter(p => p.head.sha === head);
+const open = io => io.get("pulls?state=open&per_page=100", true);
+const matching = async (io, head) => (await open(io)).filter(p => p.head.sha === head);
+const history = async (io, head) =>
+  (await io.get("commits/" + head + "/statuses?per_page=100", true)).filter(s => s.context === "review-bound");
+
+// GitHub assigns increasing comment IDs. A smaller surviving prefix means
+// evidence disappeared. Status history can invalidate votes, never supply one.
+const stamp = / \[rb:(\d+):(\d+):(reset|\d+)\]$/;
+function lostThrough(statuses, number, entries) {
+  let cutoff = 0;
+  for (const status of statuses) {
+    const m = status.description?.match(stamp);
+    if (!m || Number(m[1]) !== number) continue;
+    const id = Number(m[2]);
+    requireThat(Number.isSafeInteger(id), "Invalid receipt checkpoint");
+    if (m[3] === "reset" || [...entries.keys()].filter(key => key <= id).length < Number(m[3]))
+      cutoff = Math.max(cutoff, id);
+  }
+  return cutoff;
+}
+
+function removedReceipt(event) {
+  const { action, comment, changes, repository } = event;
+  if (!["deleted", "edited"].includes(action) || !event.issue) return;
+  requireThat(Number.isSafeInteger(comment?.user?.id), "Missing comment identity");
+  if (comment.user.id !== repository.owner.id) return;
+  const before = action === "deleted" ? comment.body : changes?.body?.from;
+  if (typeof before === "string" && !before.trimStart().startsWith("<!-- review-bound")) return;
+  requireThat(Number.isSafeInteger(comment.id) && comment.id > 0, "Missing changed receipt ID");
+  return comment.id;
+}
 
 async function pull(io, n) {
   requireThat(Number.isSafeInteger(n) && n > 0, "Expected a pull request number");
@@ -267,6 +320,24 @@ async function comparison(io, n, pr, owner) {
 export async function consume(io, event, policy = archive) {
   requireThat(event.repository.full_name === repo, "Unexpected repository");
   const run = event.workflow_run;
+  if (event.schedule || run?.event === "push") {
+    const sweep = Boolean(event.schedule);
+    if (!sweep && !(run.status === "completed" && text(run.head_branch) && sha(run.head_sha) &&
+      ((run.name === "CI" && run.path === ciPath && run.head_branch === "main") ||
+       (run.name === "Review metadata" && run.path === metadata)))) return;
+    // A push can invalidate several unchanged heads. Never rely on the
+    // triggering workflow's PR list, checkout, result or supplied artifacts.
+    let state = "success";
+    for (const pr of await open(io)) {
+      if (!sweep && pr.base.ref !== run.head_branch) continue;
+      try {
+        if (await verifyOne(io, event, policy, pr.number, true) === "failure") state = "failure";
+      } catch {
+        state = "failure"; // Keep checking other affected PRs after a race or delivery error.
+      }
+    }
+    return state;
+  }
   let n;
   if (run) {
     if (run.event !== "pull_request" || !((run.name === "CI" && run.path === ciPath) ||
@@ -277,14 +348,25 @@ export async function consume(io, event, policy = archive) {
     n = candidate.number;
   } else if (event.issue?.pull_request) n = event.issue.number;
   else return;
+  return verifyOne(io, event, policy, n, false, run?.head_sha);
+}
+
+async function verifyOne(io, event, policy, n, invalidateOnly, expectedHead) {
   const pr = await pull(io, n);
-  if (run && run.head_sha !== pr.head) return;
-  let result;
+  if (expectedHead && expectedHead !== pr.head) return;
+  let result, checkpoint = "";
   try {
+    const removed = removedReceipt(event);
+    if (removed) checkpoint = ` [rb:${n}:${removed}:reset]`;
+    const statuses = await history(io, pr.head);
+    if (invalidateOnly && statuses[0]?.state !== "success") return;
+    requireThat(!removed, "Owner evidence removed");
     requireThat(event.repository.default_branch === "main" && await branch(io, "main") === io.trusted,
       "Untrusted default revision");
     const data = await comparison(io, n, pr, event.repository.owner);
-    const entries = originals(data);
+    const all = originals(data);
+    if (all.size) checkpoint = ` [rb:${n}:${[...all.keys()].at(-1)}:${all.size}]`;
+    const entries = currentEntries(data, all, lostThrough(statuses, n, all));
     const last = [...entries.values()].at(-1);
     result = last?.mode === "neon-quota-outage"
       ? await historical(io, data, entries, policy)
@@ -293,7 +375,8 @@ export async function consume(io, event, policy = archive) {
     const links = await matching(io, pr.head);
     requireThat(links.length === 1 && links[0].number === n && await branch(io, "main") === io.trusted &&
       await branch(io, pr.ref) === data.target &&
-      JSON.stringify(await comments(io, n)) === JSON.stringify(data.comments), "Changed comparison");
+      JSON.stringify(await comments(io, n)) === JSON.stringify(data.comments) &&
+      JSON.stringify(await history(io, pr.head)) === JSON.stringify(statuses), "Changed comparison");
   } catch {
     result = { state: "failure", description: "Review comparison incomplete or changed" };
   }
@@ -302,7 +385,8 @@ export async function consume(io, event, policy = archive) {
   const stable = current.ref === pr.ref && current.body === pr.body && current.user.id === pr.user.id &&
     current.source === pr.source;
   const state = stable && result.state === "success" ? "success" : "failure";
-  const description = stable ? result.description : "PR changed during verification";
+  if (invalidateOnly && state === "success") return;
+  const description = (stable ? result.description : "PR changed during verification") + checkpoint;
   await io.post(pr.head, { state, description, context: "review-bound" });
   return state;
 }
@@ -323,20 +407,23 @@ export async function preflight(io, n, reviewers) {
   const pr = await pull(io, n);
   requireThat(!pr.locked, "PR is locked");
   const data = await comparison(io, n, pr, info.owner);
-  const entries = originals(data);
-  requireThat(![...entries.values()].some(r => r.verdict === "BUILDER_FIXED" || r.round >= 3),
+  const all = originals(data);
+  requireThat(![...all.values()].some(r => r.verdict === "BUILDER_FIXED" || r.round >= 3),
     "Final round already recorded");
+  const statuses = await history(io, pr.head);
+  requireThat(!lostThrough(statuses, n, all), "Cannot verify the full round history");
+  const entries = currentEntries(data, all);
   const { records, authorFamily } = ownerRecords(data, entries);
   requireThat(records.some(r => r.verdict === "AUTHOR") && assess(data, entries).route === "Review",
     "No valid current owner authorship receipt");
   const [one, first, two, second] = reviewers;
   requireThat(reviewers.length === 4 && new Set([authorFamily, family(trustedModels, one, first),
     family(trustedModels, two, second)]).size === 3, "Unsupported reviewer pair");
-  const statuses = await io.get("commits/" + pr.head + "/statuses?per_page=100", true);
-  const status = statuses.find(s => s.context === "review-bound");
+  const status = statuses[0];
   const id = status?.target_url?.match(/\/actions\/runs\/(\d+)$/)?.[1];
   requireThat(id && (status.state === "success" || (status.state === "failure" &&
-    status.description === "Review · two independent approvals still required")) && status.creator?.login === "github-actions[bot]" &&
+    status.description?.replace(stamp, "") === "Review · two independent approvals still required")) &&
+    status.creator?.login === "github-actions[bot]" &&
     status.target_url === "https://github.com/" + repo + "/actions/runs/" + id, "No consumer status");
   const run = await io.get("actions/runs/" + id);
   const { jobs } = await io.get("actions/runs/" + id + "/jobs");
@@ -347,7 +434,8 @@ export async function preflight(io, n, reviewers) {
   "Consumer has no completed delivery");
   requireThat(JSON.stringify(await pull(io, n)) === JSON.stringify(pr) &&
     await branch(io, "main") === tip && await branch(io, pr.ref) === data.target &&
-    JSON.stringify(await comments(io, n)) === JSON.stringify(data.comments), "Comparison changed");
+    JSON.stringify(await comments(io, n)) === JSON.stringify(data.comments) &&
+    JSON.stringify(await history(io, pr.head)) === JSON.stringify(statuses), "Comparison changed");
   return { head: pr.head, mergeBase: data.base };
 }
 
@@ -371,7 +459,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   } else {
     const env = process.env;
     requireThat(command === "consume" && env.GITHUB_REPOSITORY === repo &&
-      ["issue_comment", "workflow_run"].includes(env.GITHUB_EVENT_NAME) && sha(env.GITHUB_SHA) &&
+      ["issue_comment", "workflow_run", "schedule"].includes(env.GITHUB_EVENT_NAME) && sha(env.GITHUB_SHA) &&
       /^\d+$/.test(env.GITHUB_RUN_ID), "Expected the default-branch review workflow");
     const event = JSON.parse(readFileSync(env.GITHUB_EVENT_PATH, "utf8"));
     const ref = "refs/heads/" + event.repository.default_branch;
