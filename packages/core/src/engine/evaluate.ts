@@ -1,10 +1,18 @@
-import type { CellRef, CellValue } from "../types.js";
+import type { CellErrorCode, CellRef, CellValue } from "../types.js";
 import type { FormulaError, FormulaNode } from "../formula/ast.js";
 
-const errors = new Set<CellValue>(["#CYCLE!", "#REF!", "#UNSUPPORTED!", "#DIV/0!", "#PARSE!"]);
-const failure = (code: string) => ({ code });
+export type Evaluation = CellValue | { error: CellErrorCode | "#VALUE!" };
+type Lookup = (ref: CellRef) => Evaluation;
+const failure = (error: CellErrorCode | "#VALUE!") => ({ error });
 const numeric = (n: number) => Number.isFinite(n) ? n : failure("#UNSUPPORTED!");
-const text = (v: CellValue) => typeof v === "boolean" ? String(v).toUpperCase() : String(v ?? "");
+const text = (v: CellValue) => typeof v === "boolean" ? String(v).toUpperCase()
+  : typeof v === "number" ? String(Number(v.toPrecision(15))) : String(v ?? "");
+
+// Blank cells use null. Empty labels, hex strings and whitespace are not decimal inputs.
+function decimal(v: CellValue) {
+  if (typeof v === "string" && !/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(v.trim())) return NaN;
+  return Number(v);
+}
 
 function compare(a: CellValue, b: CellValue) {
   const normalized = (v: CellValue, other: CellValue) =>
@@ -16,36 +24,35 @@ function compare(a: CellValue, b: CellValue) {
   return x === y ? 0 : x < y ? -1 : 1;
 }
 
-export function evaluate(node: FormulaNode | FormulaError, lookup: (ref: CellRef) => CellValue): CellValue {
-  const result = visit(node, lookup);
-  return result !== null && typeof result === "object" ? result.code : result;
-}
-
-function visit(node: FormulaNode | FormulaError, lookup: (ref: CellRef) => CellValue): CellValue | { code: string } {
+export function evaluate(node: FormulaNode | FormulaError, lookup: Lookup): Evaluation {
   switch (node.kind) {
     case "error": return failure(node.code);
     case "boolean": case "number": case "string": return node.value;
-    case "reference": {
-      const value = lookup(node.ref);
-      return typeof value === "string" && errors.has(value) ? failure(value) : value;
-    }
+    case "reference": return lookup(node.ref);
     case "call": case "range": return failure("#UNSUPPORTED!");
     case "unary": {
-      const v = visit(node.operand, lookup);
-      return v !== null && typeof v === "object" ? v : numeric(node.op === "-" ? -Number(v) : Number(v));
+      const v = evaluate(node.operand, lookup);
+      if (v !== null && typeof v === "object") return v;
+      const number = decimal(v);
+      if (!Number.isFinite(number)) return failure("#VALUE!");
+      return node.op === "-" ? -number : number;
     }
     case "binary": {
-      const a = visit(node.left, lookup);
+      const a = evaluate(node.left, lookup);
       if (a !== null && typeof a === "object") return a;
-      const b = visit(node.right, lookup);
+      const b = evaluate(node.right, lookup);
       if (b !== null && typeof b === "object") return b;
       switch (node.op) {
         case "&": return text(a) + text(b);
-        case "+": return numeric(Number(a) + Number(b));
-        case "-": return numeric(Number(a) - Number(b));
-        case "*": return numeric(Number(a) * Number(b));
-        case "/": return Number(b) === 0 ? failure("#DIV/0!") : numeric(Number(a) / Number(b));
-        case "^": return numeric(Number(a) ** Number(b));
+        case "+": case "-": case "*": case "/": case "^": {
+          const x = decimal(a);
+          const y = decimal(b);
+          if (!Number.isFinite(x) || !Number.isFinite(y)) return failure("#VALUE!");
+          if (node.op === "/") return y === 0 ? failure("#DIV/0!") : numeric(x / y);
+          if (node.op === "^") return numeric(x ** y);
+          if (node.op === "*") return numeric(x * y);
+          return numeric(node.op === "+" ? x + y : x - y);
+        }
         case "=": return compare(a, b) === 0;
         case "<>": return compare(a, b) !== 0;
         case "<": return compare(a, b) < 0;
