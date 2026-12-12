@@ -1,0 +1,68 @@
+import { expect, it } from "vitest";
+import { edit, sample } from "../src/model.js";
+import { issue, preview, decide, amend, workspace, archive, openArchive } from "../src/review.js";
+import { challenge, readCopy, readReply, simulate } from "../src/reader.js";
+
+function setup() {
+  let doc = edit(sample(), { field: "privateNote", value: "PRIVATE-LEASE" });
+  doc = edit(doc, { field: "income", row: 2, value: 815632 });
+  const state = issue(workspace(doc), [0, 1], "Nora");
+  const copy = state.editions[0]!.copy;
+  const reply = challenge(copy, [18, 10], "Expansion shortlist");
+  return { state, copy, reply };
+}
+
+it("sends only selected numbers with aliases and recomputes the restricted result", () => {
+  const { state, copy } = setup();
+  expect(copy.rows).toEqual([{ rent: 12, income: 25 }, { rent: 10, income: 22 }]);
+  expect(JSON.stringify(copy)).not.toMatch(/Nora|815632|PRIVATE|East|South|memo|title/);
+  expect(simulate(copy).leader).toBe("A");
+  expect(simulate(copy, [14, 10]).leader).toBe("B");
+  expect(state.book.rows[0]?.rent).toBe(12);
+  expect(() => issue(state, [0, 0], "Nora")).toThrow();
+  expect(() => issue(state, [0, 3], "Nora")).toThrow();
+});
+
+it("previews per item, refuses stale 18 and keeps accepted wording and attribution on reopen", () => {
+  const { state, copy, reply } = setup();
+  const current = amend(state, { field: "rent", row: 0, value: 14 }, "Nora");
+  expect(preview(current, reply)[0]).toMatchObject({ before: 14, proposed: 18, stale: true });
+  expect(() => decide(current, reply, 0, true, "Sam")).toThrow(/stale/i);
+  const titled = decide(current, reply, 1, true, "Sam");
+  const end = decide(titled, reply, 0, false, "Sam");
+  expect(end.book.title).toBe("Expansion shortlist");
+  expect(end.book.rows[0]?.rent).toBe(14);
+  expect(end.editions[0]?.copy).toEqual(copy);
+  expect(end.editions[0]?.book.rows[0]?.rent).toBe(12);
+  expect(end.log.at(-1)).toMatchObject({ actor: "Sam", accept: false });
+  expect(() => decide(end, reply, 0, false, "Sam")).toThrow(/decided/);
+  expect(openArchive(archive(end))).toEqual(end);
+  expect(() => openArchive(archive(end).replace("PRIVATE-LEASE", "different"))).toThrow();
+});
+
+it("accepts a fresh counterfactual in isolation and refuses a mismatched edition", () => {
+  const { state, reply } = setup();
+  const changed = decide(state, reply, 0, true, "Sam");
+  expect(changed.book.rows[0]?.rent).toBe(18);
+  expect(state.book.rows[0]?.rent).toBe(12);
+  expect(() => preview(issue(workspace(sample()), [0, 1], "Nora"), reply)).toThrow(/edition/);
+});
+
+it("checks input at both file boundaries", () => {
+  const { copy, reply } = setup();
+  expect(readCopy(JSON.stringify(copy))).toEqual(copy);
+  expect(readReply(JSON.stringify(reply))).toEqual(reply);
+  expect(() => readCopy(JSON.stringify({ ...copy, privateNote: "oops" }))).toThrow();
+  expect(() => readReply(JSON.stringify({ ...reply, items: [{ field: "memo", value: "x" }] }))).toThrow();
+  expect(() => readReply(JSON.stringify({ ...reply, items: [reply.items[0], reply.items[0]] }))).toThrow();
+  expect(() => challenge(copy, [12, 10])).toThrow();
+  expect(() => challenge(copy, [-1, 10])).toThrow();
+});
+
+it("recognizes a stale suggestion even if someone restores the original amount", () => {
+  const { state, reply } = setup();
+  const moved = amend(state, { field: "rent", row: 0, value: 14 }, "Nora");
+  const restored = amend(moved, { field: "rent", row: 0, value: 12 }, "Sam");
+  expect(() => decide(restored, reply, 0, true, "Nora")).toThrow(/stale/i);
+  expect(preview(restored, reply)[1]?.stale).toBe(false);
+});
