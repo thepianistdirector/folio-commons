@@ -1,3 +1,4 @@
+import { activeTasks } from "./active-tasks.mjs";
 import { readFileSync } from "node:fs";
 
 const read = name => JSON.parse(readFileSync(new URL(`../tanduna/${name}.json`, import.meta.url), "utf8"));
@@ -7,7 +8,7 @@ if (!q) {
   console.error("Supply a current quest ID, for example FC-Q01.");
   process.exit(1);
 }
-const task = plan.foundationTaskIds[q.id] ?? plan.tandunaPublication.taskIds[q.id];
+const task = activeTasks(plan)[q.id];
 console.log([
   `${q.id} · ${q.title}`,
   `https://tanduna.com/projects/folio-commons/quests/${task}`,

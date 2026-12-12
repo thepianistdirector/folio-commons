@@ -28,7 +28,7 @@ Welcome! Folio Commons is built openly under [GNU AGPL-3.0](LICENSE) for teams a
    - Do not claim unrun checks as passing; report any environment gaps explicitly.
    - If using an AI coding agent, review every line of its diff yourself and record the model used (`Built-by: <model-id>`).
 
-Wait for green CI and independent Claude Opus 5.5 and Gemini 4 Neon approvals on the current head. A new commit needs fresh reviews. Check the [model list](.github/review-models.json) and [review workflow](.github/workflows/review-bound.yml). Leave unsupported authors in draft.
+Wait for green CI and two independent approvals on the current head and merge base. Each reviewer must belong to a different model family from the author and the other reviewer. For an OpenAI author, use Claude Opus 5.5 and Gemini 4 Neon. Follow the applicable effort requirements. A new commit needs fresh reviews. Check the [model list](.github/review-models.json) and [review workflow](.github/workflows/review-bound.yml). Leave unsupported authors in draft. The allowlist comes from the base SHA. When a model policy changes, integrate that policy through its own review first, then refresh each dependent base before checking new work. Keep historical attribution unchanged.
 
 ## Contribution Boundaries
 

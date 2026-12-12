@@ -2,7 +2,7 @@
 
 A founder wants to choose a location. The first useful result is a model the founder understands, a memo worth reading and a deck ready for a meeting. A second person should be able to challenge the choice without learning the landlord’s identity, losing their own notes or altering the recorded decision.
 
-These are design targets. The [roadmap](../ROADMAP.md) gives dates and existing issue links. Published task boundaries still govern those tasks. The additions below are proposed work without new public IDs.
+These are design targets. The [roadmap](../ROADMAP.md) gives dates and existing issue links. Published task boundaries still govern those tasks. The additional examples below are integration targets unless included in a saved brief. [FC-Q32](https://tanduna.com/projects/folio-commons/quests/tsk_6dcfdc458e877c1775e7c4f66c544203) revision 5 includes the single-package migration check. The two-close trial remains separate.
 
 ## A decision you can reproduce
 
@@ -10,20 +10,20 @@ Use thousands per month. East earns 25 before rent, pays 12 and keeps 13. West e
 
 An assistant suggests a title and a rent of 18 based on the old edition. Keep 14, accept the title and record both decisions. A reader receives only the numbers the author explicitly chose. They can change the rent in their copy and send back a proposal. Compare the base edition and every affected field before review. A missing or stale base must never silently replace newer work.
 
-### Where to test the first handoff
+### Keep the examples distinct
 
-The [location study draft](https://github.com/thepianistdirector/folio-commons/pull/96) covers the rent correction, independent selection, review and Office snapshots. [Run it locally](../README.md#try-the-location-study-in-a-draft). The built-in analyst computes thresholds. A client can propose changes over stdio. This exercise has no bundled language model, authenticated team room, general Office importer or migration guarantee. It does not close any published quest.
+The location study is a three-site exercise with a local analyst and separate reader files. Its private archive belongs to the example. It cannot stand in for the general package, an authenticated team room or a complete Office importer. The clinic illustrates one correction and a visible formatting fallback. Neither exercise closes a published quest.
 
 ## Work by demonstration
 
 | Wave | Published building blocks | Additional acceptance example |
 |---|---|---|
-| 1 | FC-Q01, 03, 05, 20, 22, 23 | Paste three rows and reject an ambiguous amount with a row number. Keep the prior sheet. |
+| 1 | FC-Q01, 03, 05, 20, 22, 23 | Trace the displayed value and keep a reference intact while editing adjacent text. Pasted tables are a separate example. |
 | 2 | FC-Q06, 14, 16, 21 | Show East, then West, in the memo and chart. Check a tie and an unrelated paragraph. |
 | 3 | FC-Q07, 25, 26, 27 | Compare the two suggestions. A read-only agent cannot decide either one. |
 | 4 | FC-Q02, 08, 32, 37, 39 | Reopen after a test schema upgrade. Preserve both links to B2, the accepted title, rejected 18 and attribution. |
 | 5 | FC-Q10, 40, 42, 49, 55, 56, 63, 66 | Compare a file-only handoff with a scoped client. Report changed formulas, typography, charts and comments separately. |
-| 6 | FC-Q11, 12, 44, 46, 47, 59, 61, 62, 64, 69 | With a keyboard, challenge the recommendation and reconcile two edits without changing the signed-off version. |
+| 6 | FC-Q11, 12, 44, 46, 47, 59, 61, 62, 64, 65, 69 | With a keyboard, challenge the recommendation and reconcile two edits without changing the signed-off version. |
 
 ## Proposed first contributions
 

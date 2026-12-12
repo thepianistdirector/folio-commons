@@ -90,11 +90,15 @@ The [public board](https://tanduna.com/projects/folio-commons) shows eight activ
 
 Use the prerequisites below even if a task page omits a link across plans. Specifically, 16 needs 01, 08 needs 02, 32 needs 03 and 39 needs 09. These dependencies appear in the written briefs. Numbers in the last column are quest IDs without the FC-Q prefix.
 
-Run `node scripts/quest.mjs FC-Q01` for a review checklist, links, exclusions, line budget and exact command. Check the [contribution rules](CONTRIBUTING.md) and the live revision first.
+The local sequence adds the FC-Q16 fixture runner before FC-Q67 and the FC-Q44 web build before FC-Q65. Package the container in demo six. The board still lists FC-Q65 in wave five. These ordering corrections do not alter either publication.
+
+On 12 December 2026, all 44 catalog budgets matched the corresponding [Tanduna](https://tanduna.com/projects/folio-commons) quest details. Seven allow 300 lines, four allow 400 (01, 02, 03 and 09), sixteen allow 600, fifteen allow 1,200 and two allow 2,000 (08 and 16). Check the saved budget for the task ID before starting. Explain any overage in the PR.
+
+Read the [catalog](tanduna/quests.json) for the first check, exclusions, line budget and proof command. Check the [contribution rules](CONTRIBUTING.md) and the current published brief before starting.
 
 ### Wave 1 · Dec 8–21: Formulas calculate
 
-Start from a blank model or a pasted rent table. Identify ambiguous units and trace the first formatted amount. Keep formula errors visible.
+Trace a formatted amount to its source, edit the wording and show a formula error without losing the linked number.
 
 | Issue | Outcome | Needs |
 |---|---|---|
@@ -118,7 +122,7 @@ Compare three expansion plans. Change one rent from 12 to 14, recompute the rank
 | [FC-Q16](https://github.com/thepianistdirector/folio-commons/issues/22) | Change a cell and every formula that depends on it updates at once, and only those | 05, 14, 01 |
 | [FC-Q21](https://github.com/thepianistdirector/folio-commons/issues/27) | Show what changed after an edit, across memos and slides | 16, 20, 06 |
 | [FC-Q51](https://github.com/thepianistdirector/folio-commons/issues/58) | Keep formulas and memo links pointing at the right cells when rows or columns move | 16 |
-| [FC-Q67](https://github.com/thepianistdirector/folio-commons/issues/74) | Look up values and work with dates: XLOOKUP, VLOOKUP, SUMIF and date functions | 14 |
+| [FC-Q67](https://github.com/thepianistdirector/folio-commons/issues/74) | Look up values and work with dates: XLOOKUP, VLOOKUP, SUMIF and date functions | 14, 16 |
 
 ### Wave 3 · Jan 5–18: Agents propose, people decide
 
@@ -145,29 +149,28 @@ Reopen the model, memo and slide offline with both decisions. Exercise selective
 
 ### Wave 5 · Feb 2–15: Office files and agents plug in
 
-Give a compatible agent only a selected copy. Reopen an editable workbook, document and deck, compare losses and restore a local backup.
+Give a compatible agent only a selected copy. Reopen an editable workbook, document and deck and compare losses.
 
 | Issue | Outcome | Needs |
 |---|---|---|
-| [FC-Q10](https://github.com/thepianistdirector/folio-commons/issues/12) | Connect Claude, Codex or any MCP agent to your workspace with read and propose tools | 22, 27, 07 |
+| [FC-Q10](https://github.com/thepianistdirector/folio-commons/issues/12) | Let an MCP agent inspect a scoped workspace and propose edits for human review | 22, 27, 07 |
 | [FC-Q40](https://github.com/thepianistdirector/folio-commons/issues/46) | Send your sheets back to Excel, with a public scoreboard of what survives the trip | 37, 39 |
 | [FC-Q42](https://github.com/thepianistdirector/folio-commons/issues/48) | Run Folio Commons on your own machine and review agent proposals through its API | 32, 27, 25, 26, 08 |
 | [FC-Q49](https://github.com/thepianistdirector/folio-commons/issues/55) | Ship a sample quarterly report people can try in five minutes | 32, 42 |
 | [FC-Q55](https://github.com/thepianistdirector/folio-commons/issues/62) | Export a memo to Word with its numbers as they stand | 20, 54 |
 | [FC-Q56](https://github.com/thepianistdirector/folio-commons/issues/63) | Export a slide to PowerPoint with a chart people can still edit | 06, 37, 40 |
 | [FC-Q63](https://github.com/thepianistdirector/folio-commons/issues/70) | Import a PowerPoint deck and keep its charts connected to their data | 37, 39, 06 |
-| [FC-Q65](https://github.com/thepianistdirector/folio-commons/issues/72) | Run Folio Commons on your own server with one container command, with backup and restore | 42, 32 |
 | [FC-Q66](https://github.com/thepianistdirector/folio-commons/issues/73) | Watch a reference agent draft the quarterly commentary as proposals you review | 10, 49 |
 | [FC-Q70](https://github.com/thepianistdirector/folio-commons/issues/77) | Bring in a real Excel workbook with every sheet, its number formats and named ranges | 37, 20, 22 |
 
 ### Wave 6 · Feb 16–Mar 1: Open it in the browser
 
-Let a reader change an assumption and challenge the conclusion. Reconnect a second editor, compare conflicts by keyboard and preserve the approved edition.
+Let a reader challenge a conclusion by keyboard. Recover a shared edit, package the web build and restore the local backup.
 
 | Issue | Outcome | Needs |
 |---|---|---|
 | [FC-Q11](https://github.com/thepianistdirector/folio-commons/issues/13) | Edit the same workspace with a teammate at the same time and see each other live | 44, 08 |
-| [FC-Q12](https://github.com/thepianistdirector/folio-commons/issues/14) | Prove the whole journey works in a real browser, keyboard and screen reader included | 44, 46, 47, 49 |
+| [FC-Q12](https://github.com/thepianistdirector/folio-commons/issues/14) | Test the browser review journey by keyboard and check accessibility in CI | 44, 46, 47, 49 |
 | [FC-Q44](https://github.com/thepianistdirector/folio-commons/issues/50) | Open the sheet, memo and slide side by side in a browser and watch them update as you edit | 42, 20, 06, 21 |
 | [FC-Q46](https://github.com/thepianistdirector/folio-commons/issues/52) | Review agent edits and undo from the browser without overwriting a teammate | 44, 42 |
 | [FC-Q47](https://github.com/thepianistdirector/folio-commons/issues/53) | Click a number in a memo to see where it came from | 44, 22 |
@@ -175,6 +178,7 @@ Let a reader change an assumption and challenge the conclusion. Reconnect a seco
 | [FC-Q61](https://github.com/thepianistdirector/folio-commons/issues/68) | Write and edit the memo in the browser while its numbers stay live | 23, 44 |
 | [FC-Q62](https://github.com/thepianistdirector/folio-commons/issues/69) | Lay out slides in the browser: move text and charts, pick the chart type and data | 06, 44 |
 | [FC-Q64](https://github.com/thepianistdirector/folio-commons/issues/71) | Sign in and give teammates and agents their own roles on your server | 42, 27 |
+| [FC-Q65](https://github.com/thepianistdirector/folio-commons/issues/72) | Run Folio Commons on your own server with one container command, with backup and restore | 42, 32, 44 |
 | [FC-Q68](https://github.com/thepianistdirector/folio-commons/issues/75) | Export the finished report, memo and slides, as one PDF to send around | 20, 06, 42 |
 | [FC-Q69](https://github.com/thepianistdirector/folio-commons/issues/76) | Browse earlier versions of the report and restore one safely | 08, 32, 44 |
 
