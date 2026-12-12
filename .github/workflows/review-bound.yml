@@ -56,12 +56,15 @@ jobs:
               }
             }
 
-            const builtByMatch = prBody.match(/^\s*Built-by:\s*([a-zA-Z0-9._-]+)\s*$/m);
-            if (!builtByMatch) {
-              await postStatus("failure", "PR body missing Built-by: <model-id> line");
+            function declaration(prefix) {
+              const lines = prBody.split(/\r?\n/).map(line => line.trim()).filter(line => line.startsWith(prefix));
+              return lines.length === 1 ? lines[0].slice(prefix.length).trim() : "";
+            }
+            const authorModel = declaration("Built-by:");
+            if (!/^[a-zA-Z0-9._-]+$/.test(authorModel)) {
+              await postStatus("failure", "PR body requires one Built-by: <model-id> line");
               return;
             }
-            const authorModel = builtByMatch[1];
 
             let allowlist;
             try {
@@ -78,9 +81,16 @@ jobs:
             }
 
             const models = allowlist.models || {};
-            const authorFamily = models[authorModel];
+            const family = id => typeof id === "string" && Object.hasOwn(models, id) && models[id];
+            const meetsEffort = (id, effort) =>
+              id !== "gpt-6.3-astra" || effort === "high" || effort === "xhigh";
+            const authorFamily = family(authorModel);
             if (!authorFamily) {
               await postStatus("failure", `Author model "${authorModel}" not in base review-models.json`);
+              return;
+            }
+            if (!meetsEffort(authorModel, declaration("Built-by-effort:"))) {
+              await postStatus("failure", "Astra requires one Built-by-effort: high or xhigh line");
               return;
             }
 
@@ -125,14 +135,14 @@ jobs:
               if (rec.base_sha !== mergeBaseSha) continue;
               if (rec.author_model !== authorModel) continue;
               if (!Number.isInteger(rec.round) || rec.round < 1) continue;
-              const reviewerFamily = models[rec.reviewer_model];
+              const reviewerFamily = family(rec.reviewer_model);
               if (!reviewerFamily || reviewerFamily === authorFamily) continue;
               latestByFamily.set(reviewerFamily, { rec, model: rec.reviewer_model });
             }
 
             const approvedModels = [];
             for (const entry of latestByFamily.values()) {
-              if (entry.rec.verdict === "APPROVE") {
+              if (entry.rec.verdict === "APPROVE" && meetsEffort(entry.model, entry.rec.effort)) {
                 approvedModels.push(entry.model);
               }
             }
