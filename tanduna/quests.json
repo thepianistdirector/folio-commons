@@ -8,37 +8,37 @@
       "id": "W1",
       "name": "Wave 1 · Dec 8–21: Formulas calculate",
       "window": "2026-12-08/2026-12-21",
-      "outcome": "Read 12 visits in a memo, trace them to a cell and edit the wording. Show a format warning and a formula error separately."
+      "outcome": "Start from a blank model or a pasted rent table. Identify ambiguous units and trace the first formatted amount. Keep formula errors visible."
     },
     {
       "id": "W2",
       "name": "Wave 2 · Dec 22–Jan 4: Memos and slides follow the numbers",
       "window": "2026-12-22/2027-01-04",
-      "outcome": "Correct 12 visits to 14. Compare the dependent total, memo and chart with an unchanged paragraph and a second series."
+      "outcome": "Compare three expansion plans. Change one rent from 12 to 14, recompute the ranking and show which memo sentence and chart moved."
     },
     {
       "id": "W3",
       "name": "Wave 3 · Jan 5–18: Agents propose, people decide",
       "window": "2027-01-05/2027-01-18",
-      "outcome": "Preview two suggestions, accept a title and refuse a count. Read who decided each item and surface a stale suggestion."
+      "outcome": "Ask an assistant for wording and a conflicting rent of 18. Preview both, accept the wording and keep the manual rent. Retain the reason and reviewer."
     },
     {
       "id": "W4",
       "name": "Wave 4 · Jan 19–Feb 1: Undo and save are safe",
       "window": "2027-01-19/2027-02-01",
-      "outcome": "Reopen the briefing with its decision trail. Try undo after a competing correction and inspect import warnings before conversion."
+      "outcome": "Reopen the model, memo and slide offline with both decisions. Exercise selective undo and report features lost on import."
     },
     {
       "id": "W5",
       "name": "Wave 5 · Feb 2–15: Office files and agents plug in",
       "window": "2027-02-02/2027-02-15",
-      "outcome": "Run locally, draft through MCP and restore a backup. Reopen each Office sample and record retained fields and diagnosed losses."
+      "outcome": "Give a compatible agent only a selected copy. Reopen an editable workbook, document and deck, compare losses and restore a local backup."
     },
     {
       "id": "W6",
       "name": "Wave 6 · Feb 16–Mar 1: Open it in the browser",
       "window": "2027-02-16/2027-03-01",
-      "outcome": "Use the keyboard to review the pack. Reconnect a second editor, resolve a collision and reopen the download before sharing a PDF."
+      "outcome": "Let a reader change an assumption and challenge the conclusion. Reconnect a second editor, compare conflicts by keyboard and preserve the approved edition."
     }
   ],
   "quests": [
@@ -946,7 +946,8 @@
         "packages/core/tests/package-roundtrip.test.ts passes.",
         "Packages with schemaVersion 1.1 and 2.0 are refused with a message naming their version and 1.0.",
         "A 0.9 package with the test-only migration registered is migrated to 1.0 and loads, with the renamed field under its new name.",
-        "An older version with no registered migration is refused with a clear message."
+        "An older version with no registered migration is refused with a clear message.",
+        "After the test-only 0.9 to 1.0 migration, save and reopen. Both memo and chart must still reference B2 at 14. Keep the accepted title, rejected 18, reviewer and source revision."
       ],
       "scope_paths": [
         "packages/core/src/package/serialize.ts",

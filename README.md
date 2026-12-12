@@ -1,6 +1,8 @@
 # Folio Commons
 
-**Which parts of the briefing need another look when one number changes?** Folio Commons helps analysts and reviewers follow a spreadsheet value into a report and a slide. Developers can use the same links to check an assistant’s proposed edits.
+**Would you still open the same shop if rent went up?** Our goal is an open office suite where you can model three locations, write a memo and design the pitch with an assistant. A reader can challenge the recommendation in a separate copy. You keep the signed-off edition and private figures.
+
+[Explore the coauthoring plan](docs/coauthoring.md) · [See the 2036 goal and first year](ROADMAP.md)
 
 Today you can run the TypeScript library, trace a figure both ways, queue suggestions and catch stale writes. The self-hosted editor, automatic recalculation, individual decisions, undo and file exchange are [release goals](ROADMAP.md).
 
@@ -31,9 +33,11 @@ npm run briefing
 
 Open `dist/briefing.html`, correct 12 visits to 14, then accept the new slide title and keep 14 when the assistant suggests 18. Download the file and reopen it in another tab. Check who refused the change and why the custom format shows a warning. Only this example’s own unmodified downloads reopen here.
 
-## Read the result like a reviewer
+The clinic shows one briefing. The [annual target](ROADMAP.md#two-closes-on-five-installations) also requires a second close and a check of both archives after a schema upgrade.
 
-The example stores **1,200** in Revenue B2 and **800** in B3. B4 contains `=SUM(B2:B3)` and a stored total of **2,000**.
+## Read the library test like a reviewer
+
+The separate revenue test stores **1,200** in Revenue B2 and **800** in B3. B4 contains `=SUM(B2:B3)` and a stored total of **2,000**.
 
 1. Follow B2 forward. It feeds the regional chart directly, and B4 feeds the first paragraph, the slide headline and the total series. The methodology paragraph has no link.
 2. Imagine correcting B2 to 1,400. You would expect 2,200. The library can locate the affected claims today. It cannot recompute that sum yet. A stored total alone is no proof of freshness.
