@@ -348,17 +348,24 @@ it.each([["main", "CI", ci.path], ["stack", "Review metadata", noticePath]])(
     expect(io.calls).not.toContain("pulls/11");
   });
 
-it("F1 reconciles missed branch notifications without reissuing a green status", async () => {
+it("F1 rechecks a target push without reissuing a green status", async () => {
   const rows = pair.map(r => comment(r));
   const io = fixture({ [commentPath]: rows, [statusPath]: [{ context: "review-bound", state: "success" }] });
-  await consume(io, { repository, schedule: "17 */2 * * *" });
+  await consume(io, pushWake("stack", "Review metadata", noticePath));
   expect(io.statuses).toEqual([]);
   rows.pop();
-  await consume(io, { repository, schedule: "17 */2 * * *" });
+  await consume(io, pushWake("stack", "Review metadata", noticePath));
   expect(io.statuses.map(([, s]) => s.state)).toEqual(["failure"]);
-  expect(workflow).toContain("schedule:");
+  expect(workflow).not.toMatch(/schedule|cron:/);
   expect(workflow).toContain("workflow_run.event == 'push'");
   expect(read(noticePath)).toContain("push:");
+});
+
+it("ignores timer events without reading PRs or writing statuses", async () => {
+  const io = fixture();
+  await consume(io, { repository, schedule: "unused" });
+  expect(io.calls).toEqual([]);
+  expect(io.statuses).toEqual([]);
 });
 
 function memory(rows) {

@@ -14,7 +14,7 @@ The command reads the author from the receipt and checks the PR declaration. It 
 
 Only code and data from the event's immutable main commit run with status access. Creating, editing or deleting a PR conversation comment wakes the reader. Completed PR runs of CI or Review metadata can also wake it. The latter is a permissionless notification on PR edits. Neither trigger supplies a verdict. The reader checks the unique open PR, actual head, live target branch, merge base and original comments through GitHub reads. It checks again before delivering one definitive `review-bound` commit status. Incomplete evidence reports failure. It never runs PR code, opens an artifact or executes commands from receipts.
 
-When the target advances, the completed main push CI run or a permissionless branch push notification wakes the main reader. It rechecks green heads targeting that branch. A scheduled check every two hours covers missed notifications and older branches without the notifier. These checks can revoke a stale success and never grant one. Delivery is asynchronous. Confirm the live target again before integration.
+When the target advances, the completed main push CI run or a permissionless branch push notification wakes the main reader. It rechecks green heads targeting that branch. These checks can revoke a stale success and never grant one. If a notification is missed or a branch lacks the notifier, the status can remain stale until the next relevant event. Confirm the live target again before integration.
 
 Keep CI, Gauntlet and branch protections separate. Recheck the integration result after target movement. This draft cannot install itself or use the historical exception for #97.
 

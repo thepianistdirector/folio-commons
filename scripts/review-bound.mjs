@@ -320,16 +320,15 @@ async function comparison(io, n, pr, owner) {
 export async function consume(io, event, policy = archive) {
   requireThat(event.repository.full_name === repo, "Unexpected repository");
   const run = event.workflow_run;
-  if (event.schedule || run?.event === "push") {
-    const sweep = Boolean(event.schedule);
-    if (!sweep && !(run.status === "completed" && text(run.head_branch) && sha(run.head_sha) &&
+  if (run?.event === "push") {
+    if (!(run.status === "completed" && text(run.head_branch) && sha(run.head_sha) &&
       ((run.name === "CI" && run.path === ciPath && run.head_branch === "main") ||
        (run.name === "Review metadata" && run.path === metadata)))) return;
     // A push can invalidate several unchanged heads. Never rely on the
     // triggering workflow's PR list, checkout, result or supplied artifacts.
     let state = "success";
     for (const pr of await open(io)) {
-      if (!sweep && pr.base.ref !== run.head_branch) continue;
+      if (pr.base.ref !== run.head_branch) continue;
       try {
         if (await verifyOne(io, event, policy, pr.number, true) === "failure") state = "failure";
       } catch {
@@ -459,7 +458,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   } else {
     const env = process.env;
     requireThat(command === "consume" && env.GITHUB_REPOSITORY === repo &&
-      ["issue_comment", "workflow_run", "schedule"].includes(env.GITHUB_EVENT_NAME) && sha(env.GITHUB_SHA) &&
+      ["issue_comment", "workflow_run"].includes(env.GITHUB_EVENT_NAME) && sha(env.GITHUB_SHA) &&
       /^\d+$/.test(env.GITHUB_RUN_ID), "Expected the default-branch review workflow");
     const event = JSON.parse(readFileSync(env.GITHUB_EVENT_PATH, "utf8"));
     const ref = "refs/heads/" + event.repository.default_branch;
