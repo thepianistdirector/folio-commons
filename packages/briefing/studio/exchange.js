@@ -73,7 +73,11 @@ export function exchange({ el, say, download, commit, current }) {
       if (!file) return;
       try {
         if (file.size > 8192) throw new Error("Choose a small reader file or proposal.");
-        open(await file.text());
+        const bytes = await file.arrayBuffer();
+        let text;
+        try { text = new TextDecoder("utf-8", { fatal: true }).decode(bytes); }
+        catch { throw new Error("Invalid UTF-8. Use the original reader file or proposal."); }
+        open(text);
       } catch (error) {
         say(error instanceof SyntaxError ? "Invalid JSON. Choose a reader file or proposal." : error.message);
       }
