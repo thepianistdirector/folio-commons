@@ -1,6 +1,7 @@
 import { availableEvents, decide, issue, preview } from "../src/review.js";
 import { readCopy, readReply } from "../src/reader.js";
 import { execute } from "../src/operations.js";
+import { officePack, officeLimits } from "../src/office.js";
 
 const node = (tag, text) => {
   const child = document.createElement(tag);
@@ -137,6 +138,14 @@ export function exchange({ el, say, download, commit, current }) {
       button.onclick = () => download(name, data, name.endsWith("json") ? "application/json" : "text/plain");
       return button;
     }));
+    el("officeLimits").textContent = officeLimits;
+    el("office").onclick = () => {
+      try {
+        download("location-review.zip", officePack(copy), "application/zip");
+      } catch {
+        el("officeLimits").textContent = "Could not build the ZIP. Save reader.json to keep this edition.";
+      }
+    };
     el("reader").showModal();
   });
   el("closeReader").onclick = () => el("reader").close();

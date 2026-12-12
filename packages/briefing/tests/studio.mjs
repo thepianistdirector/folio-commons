@@ -5,6 +5,7 @@ import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import axe from "axe-core";
+import { strFromU8, unzipSync } from "fflate";
 
 async function download(page, selector) {
   const [file] = await Promise.all([page.waitForEvent("download"), page.click(selector)]);
@@ -73,6 +74,13 @@ test("separate sessions preserve private inputs, block a stale rent and keep a t
     if (name === "sheet.csv") assert.match(file.buffer.toString(), /A,12,25,13/);
     if (name === "losses.md") assert.match(file.buffer.toString(), /chart becomes a list/);
   }
+  assert.match(await reader.innerText("#officeLimits"), /chart becomes editable text/i);
+  await scan(reader);
+  const bundle = await download(reader, "#office");
+  const contents = unzipSync(new Uint8Array(bundle.buffer));
+  assert.equal(bundle.name, "location-review.zip");
+  assert.deepEqual(JSON.parse(strFromU8(contents["reader.json"])), data);
+  assert.equal(Object.keys(contents).length, 5);
   const reply = await download(reader, "#reply");
   await reader.click("#closeReader");
   await reader.setInputFiles("#replyFile", reply);
