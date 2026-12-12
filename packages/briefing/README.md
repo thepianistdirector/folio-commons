@@ -32,3 +32,12 @@ Import `execute`, `localReview`, `assistant` or `briefingAPI` from the compiled 
 The built-in sensitivity calculation runs locally without a language model or a network connection. An application can supply a trusted assistant callback that receives a detached reader copy and returns `{ rents, title? }`. Only use an adapter authorized for those numbers and costs. There is no bundled provider, access token, model download or hidden fallback. Always inspect a reply before deciding locally.
 
 The reader sees **all selected rents and incomes**. Names are replaced with A, B and C in selection order. Numbers can identify people or sites. A reader can redistribute the file. Keep the original and private history on the author's computer.
+
+## Return a challenge without sharing your project
+
+1. **Editor** — Start from Example, add a private note and choose **Share**. Read the disclosure before approving East and West. Only share the downloaded `reader.json` and the unmodified blank application (`dist/studio.html`) if needed. Save your updated **private** copy separately so you can match replies later.
+2. **Reader** — In another browser session choose **Open reader file**. Try the switch point, then change A's rent to 18 and suggest a slide title. Download the proposal and return only `proposal.json`. Exporting the approved copy always gives the original numbers, including after a simulation. Closing the reader discards the simulation.
+3. **Editor** — Correct East rent to 14. Choose **Review proposal**. A rent of 18 now conflicts with that correction. Accept the title and refuse the stale rent. Save privately, reopen and download the previous approval from **Share**. A still costs 12 there.
+4. **Repeat** — Reopen a proposal to finish pending decisions. Only the first decision per field per edition is recorded. Issue a new edition for another round. Labels describe local roles. Check the sender independently. Neither file provides signatures, encryption or revocation.
+
+To repeat the two-session test and the automated axe checks on a system with Chromium installed, run `CHROMIUM_PATH=/usr/bin/chromium npm run test:studio`. Adjust the path for your machine. This test is separate from Vitest. Browser checks do not replace keyboard and assistive technology testing.

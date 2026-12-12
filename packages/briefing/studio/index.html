@@ -9,6 +9,9 @@
   <div class="tools">
     <button id="new">New</button><button id="example">Example</button>
     <button id="open">Open</button><input id="restore" type="file" accept=".json" hidden>
+    <button id="share">Share</button>
+    <button id="read">Open reader file</button><input id="readerFile" type="file" hidden>
+    <button id="reviewFile">Review proposal</button><input id="replyFile" type="file" hidden>
     <button id="save" class="sky">Save private copy</button>
   </div>
 </nav></header>
@@ -24,7 +27,7 @@
       <section class="card">
         <div class="row"><h2><i>01</i> Sheet</h2><span class="sub">Income before rent</span></div>
         <table aria-label="Location model">
-          <thead><tr><th></th><th>A · Site</th><th>B · Rent</th><th>C · Income</th><th>D · Margin</th></tr></thead>
+          <thead><tr><th scope="col" aria-label="Row">#</th><th>A · Site</th><th>B · Rent</th><th>C · Income</th><th>D · Margin</th></tr></thead>
           <tbody id="grid"></tbody>
         </table>
         <div class="formula"><span>ƒx</span> <output id="formula"></output></div>
@@ -70,6 +73,48 @@
   <select id="unit"><option value="thousands/month">Thousands per month</option><option value="units/month">Units per month</option></select>
   <p role="alert" id="error"></p>
   <div class="tools"><button id="cancel">Cancel</button><button id="create" class="primary">Create project</button></div>
+</dialog>
+<dialog id="sharing" aria-labelledby="shareTitle">
+  <div class="row"><h2 id="shareTitle">Choose what leaves</h2><button id="closeShare">Close</button></div>
+  <p>Choose at least two locations. Readers see the selected numbers in order, the unit and a random edition ID. Names, notes, other locations and history stay here. Numbers may still identify sites.</p>
+  <div id="selection"></div>
+  <p id="disclosure" class="formula"></p>
+  <button class="primary" id="issue">Approve &amp; download reader file</button>
+  <p id="shareState" role="status"></p>
+  <div id="previous">
+    <label for="editions">Previous approvals</label>
+    <select id="editions"></select>
+    <p id="priorRows"></p><button id="again">Download unchanged copy</button>
+  </div>
+</dialog>
+<dialog id="reader" aria-labelledby="readerTitle">
+  <div class="row"><h2 id="readerTitle">Challenge the numbers</h2><button id="closeReader">Close</button></div>
+  <p id="edition"></p>
+  <p>Try different rents here. Nothing changes in the approved copy.</p>
+  <div id="options"></div>
+  <p id="outcome" role="status"></p>
+  <section class="card assistant">
+    <h3>Local analyst</h3>
+    <p id="testCase"></p>
+    <button id="stress">Try the switch point</button>
+    <button id="resetRents">Restore rents</button>
+  </section>
+  <label for="suggestTitle">Suggest a slide title (optional)</label>
+  <input id="suggestTitle" maxlength="100">
+  <p class="sub">Return only your changes and the edition ID. Check the title for confidential information.</p>
+  <button id="reply" class="primary">Download proposal</button>
+  <p id="readerState" role="status"></p>
+  <details><summary>Export the approved copy</summary>
+    <p>Only the original selected numbers are exported. CSV drops formulas. Markdown replaces the chart with a list. Keep reader.json to recalculate.</p>
+    <div id="portable" class="tools"></div>
+  </details>
+</dialog>
+<dialog id="review" aria-labelledby="reviewTitle">
+  <div class="row"><h2 id="reviewTitle">Review each change</h2><button id="closeReview">Close</button></div>
+  <p id="basis"></p>
+  <p>Check the sender yourself. Each preview shows one change against your current project. The first decision closes that field for this edition.</p>
+  <div id="changes"></div>
+  <p id="reviewState" role="status"></p>
 </dialog>
 <script>/* editor */</script>
 </html>

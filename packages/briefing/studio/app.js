@@ -1,3 +1,4 @@
+import { exchange, describe } from "./exchange.js";
 import { analyze, sample, parseTable, sheetDocument } from "../src/model.js";
 import { amend, archive, openArchive, project, workspace } from "../src/review.js";
 import { localReview } from "../src/operations.js";
@@ -113,12 +114,13 @@ function render() {
   el("insight").textContent = review.stress
     ? `${book.rows[review.stress.index].name} ties at rent ${review.stress.tie}. Raise it to ${review.stress.rent} and ${review.stress.next.split(" + ").map(k => book.rows["ABC".indexOf(k)].name).join(" and ")} takes the lead.`
     : review.explanation;
-  const last = state.log.findLast(e => e.kind === "amend" && (e.change.field === "memo" || "row" in e.change));
-  el("caution").textContent = book.memo && last && "row" in last.change
+  const last = state.log.findLast(e => e.kind === "amend" ? e.change.field === "memo" || "row" in e.change
+    : e.kind === "decision" && e.accept && e.reply.items[e.index].field === "rent");
+  el("caution").textContent = book.memo && last && (last.kind === "decision" || "row" in last.change)
     ? "The model changed. Recheck your argument before sharing." : "";
   el("history").replaceChildren(...state.log.map((e, i) => {
     const li = document.createElement("li");
-    li.textContent = `${i + 1} · ${e.actor} · ${e.kind === "amend" ? e.change.field : e.kind}`;
+    li.textContent = `${i + 1} · ${e.actor} · ${describe(e)}`;
     return li;
   }).reverse());
 }
@@ -162,3 +164,5 @@ el("restore").onchange = async e => {
 };
 window.addEventListener("beforeunload", e => { if (dirty) e.preventDefault(); });
 render();
+
+exchange({ el, say, download, commit, current: () => state });
