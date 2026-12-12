@@ -80,3 +80,15 @@ it("does not redirect a cross-sheet range to its first sheet", () => {
   expect(result.references).toEqual([]);
   expect(result.invalid).toEqual(["s!B2:other!B4"]);
 });
+
+it.each(["B02", "$B$02"])("traces %s through the canonical cell in both directions", address => {
+  const doc = createEmptyDocument("doc", "Rent");
+  doc.sheets.s = { id: "s", name: "Sheet", cells: {
+    B2: { coord: "B2", kind: "literal", raw: "14", value: 14 },
+    C2: { coord: "C2", kind: "formula", raw: "=" + address + "+1", value: 15 },
+  } };
+  const ref = (coord: string) => ({ sheetId: "s", coord });
+  expect(traceForward(doc, ref("B2")).dependentCells).toEqual([ref("C2")]);
+  expect(traceBackward(doc, { kind: "cell", ref: ref("C2") }).rootCells).toEqual([ref("B2")]);
+  expect(parseFormulaReferences("=B2+B02+$B$02", "s").references).toHaveLength(1);
+});

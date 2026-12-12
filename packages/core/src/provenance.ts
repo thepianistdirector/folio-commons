@@ -39,6 +39,10 @@ function colToIndex(col: string): number {
   return idx;
 }
 
+function canonical(coord: string): string {
+  return coord.replace(/\$/g, "").toUpperCase().replace(/^([A-Z]+)0+/, "$1");
+}
+
 /** Parses an A1 coordinate inside the grid limits; anything else returns null. */
 function parseCoord(coord: string): { col: number; row: number } | null {
   const m = /^\$?([A-Za-z]{1,3})\$?([0-9]{1,7})$/.exec(coord);
@@ -167,8 +171,8 @@ export function parseFormulaReferences(
       invalid.push(match[0]);
       continue;
     }
-    const startCoord = first.replace(/\$/g, "").toUpperCase();
-    const endCoord = last.replace(/\$/g, "").toUpperCase();
+    const startCoord = canonical(first);
+    const endCoord = canonical(last);
     const key = `${sheetId}!${startCoord}:${endCoord}`;
     if (seen.has(key)) continue;
     seen.add(key);
