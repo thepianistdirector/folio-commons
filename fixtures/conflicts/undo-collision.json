@@ -1,6 +1,8 @@
 {
   "id": "undo-collision",
   "baseRevision": 0,
+  "memos": {"note": {"id": "note", "title": "Clinic", "paragraphs": [{"id": "method", "segments": [{"kind": "text", "text": "Count visits by shift."}]}]}},
+  "slides": {"board": {"id": "board", "title": "Clinic", "charts": [{"id": "count", "title": "Visits", "chartType": "bar", "series": [{"id": "east", "label": "East", "sourceCells": [{"sheetId": "rounds", "coord": "B2"}]}]}], "textBlocks": []}},
   "cells": {
     "rounds!B2": 12,
     "rounds!B3": 8
