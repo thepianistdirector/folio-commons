@@ -1278,7 +1278,7 @@
       ],
       "max_changed_lines": 1200,
       "issue": 48,
-      "first_check": "Start on an ephemeral port. Refuse an agent write and reopen after one human edit.",
+      "first_check": "Start the local server on a temporary port. Save one human edit and read it back. Try a direct edit and an item decision as an agent. Both should return HTTP 403. The actor header identifies the caller for this local example. It cannot authenticate a remote user. Account and session checks belong to FC-Q64.",
       "excludes": "Treating a local actor header as remote authentication"
     },
     {
@@ -1487,7 +1487,7 @@
       ],
       "max_changed_lines": 600,
       "issue": 73,
-      "first_check": "Run the sample agent offline twice on fresh copies. Compare proposal items and accepted content.",
+      "first_check": "Use the deterministic writer on a fresh sample without a network connection or API key. Look for one pending proposal containing the memo edits, even when several figures changed. Compare the workspace bytes before and after the run. Leave each decision to a person. The optional language model is outside this test.",
       "excludes": "Requiring a hosted model or key"
     },
     {
@@ -1749,7 +1749,7 @@
         "frontend",
         "good first issue"
       ],
-      "objective": "You click any number in a memo and see the chain from that sentence down to its source cells. This quest opens a small panel when a person clicks a linked value, showing the chain from the sentence down to the source cells.",
+      "objective": "Let a reader trace a linked memo value to its source cells by clicking it or pressing Enter. Show the claim, formulas and sources in order, including any missing or circular reference. A number typed as plain text has no source link.",
       "instructions": [
         "Add a provenance panel in packages/web/src/ that calls the backward trace endpoint and renders explainValue steps as an ordered list.",
         "Make the panel reachable and closable from the keyboard.",
@@ -1773,7 +1773,7 @@
       ],
       "max_changed_lines": 300,
       "issue": 53,
-      "first_check": "Press Enter on a linked figure with a missing source and check the last trace step.",
+      "first_check": "In the panel test, press Enter on a linked figure with a missing source. Check that the trace starts at the claim and shows the broken reference. Close the panel by keyboard. Use the existing backward trace and explanation.",
       "excludes": "A second tracing engine"
     },
     {

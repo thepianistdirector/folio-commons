@@ -90,7 +90,7 @@ The [public board](https://tanduna.com/projects/folio-commons) shows eight activ
 
 Use the prerequisites below even if a task page omits a link across plans. Specifically, 16 needs 01, 08 needs 02, 32 needs 03 and 39 needs 09. These dependencies appear in the written briefs. Numbers in the last column are quest IDs without the FC-Q prefix.
 
-The local sequence adds the FC-Q16 fixture runner before FC-Q67 and the FC-Q44 web build before FC-Q65. Package the container in demo six. The board still lists FC-Q65 in wave five. These ordering corrections do not alter either publication.
+The local sequence adds the FC-Q16 fixture runner before FC-Q67 and the FC-Q44 web build before FC-Q65. Package the container in demo six. The board still lists FC-Q65 in wave five. These ordering corrections do not alter either publication. The wave headings below label local demos. See the [publication notes](tanduna/README.md) for the original membership, saved revisions and missing formula support.
 
 On 12 December 2026, all 44 catalog budgets matched the corresponding [Tanduna](https://tanduna.com/projects/folio-commons) quest details. Seven allow 300 lines, four allow 400 (01, 02, 03 and 09), sixteen allow 600, fifteen allow 1,200 and two allow 2,000 (08 and 16). Check the saved budget for the task ID before starting. Explain any overage in the PR.
 

@@ -8,7 +8,14 @@ if (!q) {
   console.error("Supply a current quest ID, for example FC-Q01.");
   process.exit(1);
 }
-const task = activeTasks(plan)[q.id];
+let task;
+try {
+  task = activeTasks(plan)[q.id];
+  if (!task) throw new Error("Missing published task for " + q.id);
+} catch (error) {
+  console.error("Quest lookup failed: " + error.message);
+  process.exit(1);
+}
 console.log([
   `${q.id} · ${q.title}`,
   `https://tanduna.com/projects/folio-commons/quests/${task}`,
