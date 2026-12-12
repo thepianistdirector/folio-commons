@@ -27,3 +27,7 @@ This file tracks verified, merged repository state. Unmerged branches and planne
 ## Up Next
 
 - The quarter's quests in [ROADMAP.md](ROADMAP.md), starting with the shared fixtures (FC-Q01 to FC-Q03) and the formula parser (FC-Q05).
+
+## Three-location model
+
+The briefing module accepts three unquoted rows in a declared monthly unit. It computes income less rent, handles ties and links the three margins into the existing memo and slide graph. Run `npm test -- packages/briefing/tests/model.test.ts`. This narrow model does not calculate arbitrary spreadsheet formulas.
