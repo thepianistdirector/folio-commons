@@ -1,5 +1,5 @@
 {
-  "vision": "An editor corrects a count from 12 visits to 14. A reviewer sees which sentence and chart depend on it, who suggested a different number and who refused it. After reopening the briefing, both people can still explain the published figure. We aim to make that routine for teams running Folio Commons on their own server.",
+  "vision": "By 2036 one person should be able to model a decision, write the argument and design a professional presentation with human and agent collaborators. Start blank or bring familiar files. Work offline, reconnect and take editable work elsewhere. Give a reader an independent copy to test a different assumption while the approved edition and confidential inputs stay with the author.",
   "horizons": [
     {
       "label": "12 months",
@@ -7,12 +7,13 @@
       "goals": [
         "Target 25 outside contributors with merged work and five teams completing two consecutive reporting cycles.",
         "Run the briefing with a team of 5–50. Trace every published claim to inputs, approvals and a stable file revision.",
-        "Publish the compatibility corpus, including failures. Keep the keyboard review path and the scoped agent API under test."
+        "Publish the compatibility corpus, including failures. Keep the keyboard review path and the scoped agent API under test.",
+        "Count five installations, one per team. Each must pass both closes and the archive check. Record failed attempts and missing evidence separately."
       ]
     },
     {
       "label": "3 years",
-      "summary": "By 2029, a reviewer can take the file to a different tool and check the same approvals offline.",
+      "summary": "By 2029, self-hosted teams exchange Office and open formats with explicit loss reports, accessible layouts and history. A reviewer can check the same approvals in a different tool offline.",
       "goals": [
         "Require three independent readers and writers to pass a shared conformance suite.",
         "Test offline edits and a reconnect collision. Block release of a figure whose source changed after approval.",
@@ -21,7 +22,7 @@
     },
     {
       "label": "5 years",
-      "summary": "By 2031, a public institution can publish a report whose readers can inspect the evidence without installing the editor.",
+      "summary": "By 2031, independent organizations exchange editable analyses and propagate approved corrections while keeping source records local. Readers can inspect the evidence without installing the editor.",
       "goals": [
         "Offer an independent, versioned specification and community-maintained examples for public and regulated reporting.",
         "Verify a published claim without an account while keeping private rows out of the public file.",
@@ -39,7 +40,8 @@
         "Trace 12 to 14 from sheet to paragraph and chart. Accept a title, refuse a number, then try undo after another edit.",
         "Reopen .folio.json in a fresh process. Compare links, formulas, decisions and history and refuse a broken reference.",
         "Exercise Excel, Word and PowerPoint imports and exports on named samples. Warn before conversion about a pivot table or SmartArt.",
-        "Run the journey by keyboard and test a scoped MCP agent. Exercise two browser sessions and local roles before expanding team use."
+        "Run the journey by keyboard and test a scoped MCP agent. Exercise two browser sessions and local roles before expanding team use.",
+        "Start blank or paste imperfect data. Compare three rents and review an assistant’s wrong suggestion before reopening offline."
       ]
     },
     {
@@ -50,7 +52,8 @@
       "goals": [
         "Disconnect an editor, change the same value elsewhere and reconnect. Show both values, resolve explicitly and verify convergence.",
         "Enforce roles and agent scopes on every write. Export an append-only trail with the decision maker and revision.",
-        "Restore a Postgres backup into an empty instance, apply migrations and compare every accepted operation. Extend Word and slide imports to more tables and charts."
+        "Restore a Postgres backup into an empty instance, apply migrations and compare every accepted operation. Extend Word and slide imports to more tables and charts.",
+        "Switch between two compatible clients. Exchange formulas and accessible layouts with loss reports and preserve manual edits across a conflict."
       ]
     },
     {
@@ -61,7 +64,9 @@
       "goals": [
         "Reject a changed approval record and trace each new figure to this month’s data.",
         "Target 300 functions backed by examples and 50 permission-cleared Office files. Record correctness and recalculation time separately for a 100,000-cell model.",
-        "Test the review path against WCAG 2.2 AA with automated checks and screen reader users. Document remaining barriers."
+        "Test the review path against WCAG 2.2 AA with automated checks and screen reader users. Document remaining barriers.",
+        "Archive the first close. In the second close, correct B2 from 12 to 14, accept a slide title and refuse 18. Export both periods as separate .folio.json files.",
+        "Use CSV, database and REST inputs in a self-hosted close. Switch agents offline with a scoped file and verify that restricted rows never leave the server."
       ]
     },
     {
@@ -72,7 +77,9 @@
       "goals": [
         "Install with one command, map OIDC roles and rehearse upgrade and restore. Reopen all v1 archives after migration.",
         "Track CSV, Postgres and REST values back to source rows. Flag drift before release and keep proposed changes pending.",
-        "Freeze the .folio.json v1 specification with conformance fixtures. Add a connector through the documented extension API."
+        "Freeze the .folio.json v1 specification with conformance fixtures. Add a connector through the documented extension API.",
+        "After a schema upgrade, reimport both archives in a fresh workspace. Trace the memo and chart to B2 in each period. Check the accepted title, rejected count, reviewer and original revisions.",
+        "Have an independent contributor add a function, layout or import fixture and reproduce the close without a private build."
       ]
     }
   ]

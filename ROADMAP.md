@@ -1,6 +1,6 @@
 # One briefing, from correction to sign-off
 
-An editor corrects a count from 12 visits to 14. A reviewer sees which sentence and chart depend on it, who suggested a different number and who refused it. After reopening the briefing, both people can still explain the published figure. We aim to make that routine for teams running Folio Commons on their own server.
+By 2036 one person should be able to model a decision, write the argument and design a professional presentation with human and agent collaborators. Start blank or bring familiar files. Work offline, reconnect and take editable work elsewhere. Give a reader an independent copy to test a different assumption while the approved edition and confidential inputs stay with the author.
 
 **Targets, not results.** The [quickstart](README.md) exercises the current library. See [progress](PROGRESS.md) for measured results. The [structured plan](tanduna/roadmap.json) carries the same outcomes.
 
@@ -14,6 +14,7 @@ An analyst and a reviewer take turns on one machine. They save an editable sourc
 - Reopen .folio.json in a fresh process. Compare links, formulas, decisions and history and refuse a broken reference.
 - Exercise Excel, Word and PowerPoint imports and exports on named samples. Warn before conversion about a pivot table or SmartArt.
 - Run the journey by keyboard and test a scoped MCP agent. Exercise two browser sessions and local roles before expanding team use.
+- Start blank or paste imperfect data. Compare three rents and review an assistant’s wrong suggestion before reopening offline.
 
 ### Q2 · Mar–May 2027 · Recover a shared edit · v0.3
 
@@ -22,6 +23,7 @@ A self-hosted team of 5–20 works on the same pack, loses a connection and retu
 - Disconnect an editor, change the same value elsewhere and reconnect. Show both values, resolve explicitly and verify convergence.
 - Enforce roles and agent scopes on every write. Export an append-only trail with the decision maker and revision.
 - Restore a Postgres backup into an empty instance, apply migrations and compare every accepted operation. Extend Word and slide imports to more tables and charts.
+- Switch between two compatible clients. Exchange formulas and accessible layouts with loss reports and preserve manual edits across a conflict.
 
 ### Q3 · Jun–Aug 2027 · Repeat the close · v0.6
 
@@ -30,6 +32,8 @@ Roll last month’s board pack forward. An assistant proposes commentary and a s
 - Reject a changed approval record and trace each new figure to this month’s data.
 - Target 300 functions backed by examples and 50 permission-cleared Office files. Record correctness and recalculation time separately for a 100,000-cell model.
 - Test the review path against WCAG 2.2 AA with automated checks and screen reader users. Document remaining barriers.
+- Archive the first close. In the second close, correct B2 from 12 to 14, accept a slide title and refuse 18. Export both periods as separate .folio.json files.
+- Use CSV, database and REST inputs in a self-hosted close. Switch agents offline with a scoped file and verify that restricted rows never leave the server.
 
 ### Q4 · Sep–Nov 2027 · Upgrade without losing the trail · v1.0
 
@@ -38,6 +42,8 @@ An administrator upgrades a live installation. A reviewer checks a scheduled ref
 - Install with one command, map OIDC roles and rehearse upgrade and restore. Reopen all v1 archives after migration.
 - Track CSV, Postgres and REST values back to source rows. Flag drift before release and keep proposed changes pending.
 - Freeze the .folio.json v1 specification with conformance fixtures. Add a connector through the documented extension API.
+- After a schema upgrade, reimport both archives in a fresh workspace. Trace the memo and chart to B2 in each period. Check the accepted title, rejected count, reviewer and original revisions.
+- Have an independent contributor add a function, layout or import fixture and reproduce the close without a private build.
 
 ### 12 months
 
@@ -46,10 +52,11 @@ By November 2027, five teams can repeat a monthly close on their own servers and
 - Target 25 outside contributors with merged work and five teams completing two consecutive reporting cycles.
 - Run the briefing with a team of 5–50. Trace every published claim to inputs, approvals and a stable file revision.
 - Publish the compatibility corpus, including failures. Keep the keyboard review path and the scoped agent API under test.
+- Count five installations, one per team. Each must pass both closes and the archive check. Record failed attempts and missing evidence separately.
 
 ### 3 years
 
-By 2029, a reviewer can take the file to a different tool and check the same approvals offline.
+By 2029, self-hosted teams exchange Office and open formats with explicit loss reports, accessible layouts and history. A reviewer can check the same approvals in a different tool offline.
 
 - Require three independent readers and writers to pass a shared conformance suite.
 - Test offline edits and a reconnect collision. Block release of a figure whose source changed after approval.
@@ -57,11 +64,17 @@ By 2029, a reviewer can take the file to a different tool and check the same app
 
 ### 5 years
 
-By 2031, a public institution can publish a report whose readers can inspect the evidence without installing the editor.
+By 2031, independent organizations exchange editable analyses and propagate approved corrections while keeping source records local. Readers can inspect the evidence without installing the editor.
 
 - Offer an independent, versioned specification and community-maintained examples for public and regulated reporting.
 - Verify a published claim without an account while keeping private rows out of the public file.
 - Test whether adopting teams can cut manual copying and cross-checking time by 80% against their own baseline.
+
+## Two closes on five installations
+
+Q1 establishes individual checks. FC-Q21 identifies affected text and chart points, FC-Q07 records the decisions, FC-Q22 follows the sources and FC-Q32 checks the saved package. The clinic exercises one briefing. The five-team trial belongs to Q3 and Q4.
+
+For each installation, keep the original files and record both schema versions, revision IDs and decision logs. A second reviewer must recover 12 in the first close and 14 in the second, with 18 only in the rejected proposal. Both the memo and the chart must lead back to that period’s B2. Report installations passing all checks out of five. Missing evidence cannot count as a pass.
 
 ## How to judge a release
 
@@ -70,6 +83,8 @@ For each format, count matching fields after a fresh reopen over all expected fi
 For recovery, count scenarios that preserve both candidates, require an explicit choice, protect untouched content and reopen with the chosen value. Divide by all attempted scenarios. A stale-write error alone proves detection. Test recovery separately. A silent loss blocks release.
 
 ## Six demos in the first quarter
+
+These are integration targets. The [coauthoring plan](docs/coauthoring.md) separates published work from proposed additions. Dates, IDs and prerequisites remain in place.
 
 The [public board](https://tanduna.com/projects/folio-commons) shows eight active waves. The original fixtures and schema wave (01–03) and its Office follow-up (09 after 03) feed the first demo alongside four newer quests. The other five demos use the remaining consolidated waves. The 55 replaced entries stay in [publication history](tanduna/quarter-plan.json).
 
@@ -83,7 +98,7 @@ Read the [catalog](tanduna/quests.json) for the first check, exclusions, line bu
 
 ### Wave 1 · Dec 8–21: Formulas calculate
 
-Read 12 visits in a memo, trace them to a cell and edit the wording. Show a format warning and a formula error separately.
+Trace a formatted amount to its source, edit the wording and show a formula error without losing the linked number.
 
 | Issue | Outcome | Needs |
 |---|---|---|
@@ -98,7 +113,7 @@ Read 12 visits in a memo, trace them to a cell and edit the wording. Show a form
 
 ### Wave 2 · Dec 22–Jan 4: Memos and slides follow the numbers
 
-Correct 12 visits to 14. Compare the dependent total, memo and chart with an unchanged paragraph and a second series.
+Compare three expansion plans. Change one rent from 12 to 14, recompute the ranking and show which memo sentence and chart moved.
 
 | Issue | Outcome | Needs |
 |---|---|---|
@@ -111,7 +126,7 @@ Correct 12 visits to 14. Compare the dependent total, memo and chart with an unc
 
 ### Wave 3 · Jan 5–18: Agents propose, people decide
 
-Preview two suggestions, accept a title and refuse a count. Read who decided each item and surface a stale suggestion.
+Ask an assistant for wording and a conflicting rent of 18. Preview both, accept the wording and keep the manual rent. Retain the reason and reviewer.
 
 | Issue | Outcome | Needs |
 |---|---|---|
@@ -122,7 +137,7 @@ Preview two suggestions, accept a title and refuse a count. Read who decided eac
 
 ### Wave 4 · Jan 19–Feb 1: Undo and save are safe
 
-Reopen the briefing with its decision trail. Try undo after a competing correction and inspect import warnings before conversion.
+Reopen the model, memo and slide offline with both decisions. Exercise selective undo and report features lost on import.
 
 | Issue | Outcome | Needs |
 |---|---|---|

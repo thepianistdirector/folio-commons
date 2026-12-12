@@ -1,10 +1,12 @@
 # Folio Commons
 
-**Which parts of the briefing need another look when one number changes?** Folio Commons helps analysts and reviewers follow a spreadsheet value into a report and a slide. Developers can use the same links to check an assistant’s proposed edits.
+**Would you still open the same shop if rent went up?** Our goal is an open office suite where you can model three locations, write a memo and design the pitch with an assistant. A reader can challenge the recommendation in a separate copy. You keep the signed-off edition and private figures.
+
+[Explore the coauthoring plan](docs/coauthoring.md) · [See the 2036 goal and first year](ROADMAP.md)
 
 Today you can run the TypeScript library, trace a figure both ways, queue suggestions and catch stale writes. The self-hosted editor, automatic recalculation, individual decisions, undo and file exchange are [release goals](ROADMAP.md).
 
-## Try it
+## Try the core library
 
 Use Git and Node.js 22 or newer. No account, API key or Office installation is needed.
 
@@ -20,7 +22,7 @@ Look for three passing examples in the filtered run. [Open their source](package
 
 ## Read the result like a reviewer
 
-The example stores **1,200** in Revenue B2 and **800** in B3. B4 contains `=SUM(B2:B3)` and a stored total of **2,000**.
+The separate revenue test stores **1,200** in Revenue B2 and **800** in B3. B4 contains `=SUM(B2:B3)` and a stored total of **2,000**.
 
 1. Follow B2 forward. It feeds the regional chart directly, and B4 feeds the first paragraph, the slide headline and the total series. The methodology paragraph has no link.
 2. Imagine correcting B2 to 1,400. You would expect 2,200. The library can locate the affected claims today. It cannot recompute that sum yet. A stored total alone is no proof of freshness.
