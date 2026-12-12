@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "folio-commons",
   "quarter": "2026-12-08/2027-03-01",
-  "note": "Six delivery demos group eight active published waves. The two foundation waves contribute to demo one. Preserve both publications and all retired IDs. The catalog includes four prerequisites stated in briefs across publication boundaries.",
+  "note": "Six delivery demos group eight active published waves. The two foundation waves contribute to demo one. Preserve both publications and all retired IDs. The catalog includes four prerequisites stated in briefs across publication boundaries. The local sequence adds the FC-Q16 fixture runner before FC-Q67 and the FC-Q44 web build before FC-Q65. Package the container in demo six. The board still lists FC-Q65 in wave five. These ordering corrections do not alter either publication.",
   "waves": [
     {
       "id": "W1",
@@ -68,7 +68,7 @@
       "name": "Wave 5 · Feb 2–15: Office files and agents plug in",
       "start": "2027-02-02",
       "end": "2027-02-15",
-      "outcome": "Run locally, draft through MCP and restore a backup. Reopen each Office sample and record retained fields and diagnosed losses.",
+      "outcome": "Give a compatible agent only a selected copy. Reopen an editable workbook, document and deck and compare losses.",
       "quests": [
         "FC-Q10",
         "FC-Q40",
@@ -77,7 +77,6 @@
         "FC-Q55",
         "FC-Q56",
         "FC-Q63",
-        "FC-Q65",
         "FC-Q66",
         "FC-Q70"
       ]
@@ -87,7 +86,7 @@
       "name": "Wave 6 · Feb 16–Mar 1: Open it in the browser",
       "start": "2027-02-16",
       "end": "2027-03-01",
-      "outcome": "Use the keyboard to review the pack. Reconnect a second editor, resolve a collision and reopen the download before sharing a PDF.",
+      "outcome": "Let a reader challenge a conclusion by keyboard. Recover a shared edit, package the web build and restore the local backup.",
       "quests": [
         "FC-Q11",
         "FC-Q12",
@@ -98,6 +97,7 @@
         "FC-Q61",
         "FC-Q62",
         "FC-Q64",
+        "FC-Q65",
         "FC-Q68",
         "FC-Q69"
       ]
