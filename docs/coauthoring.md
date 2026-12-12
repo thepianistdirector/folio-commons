@@ -10,6 +10,10 @@ Use thousands per month. East earns 25 before rent, pays 12 and keeps 13. West e
 
 An assistant suggests a title and a rent of 18 based on the old edition. Keep 14, accept the title and record both decisions. A reader receives only the numbers the author explicitly chose. They can change the rent in their copy and send back a proposal. Compare the base edition and every affected field before review. A missing or stale base must never silently replace newer work.
 
+### Where to test the first handoff
+
+The [location study draft](https://github.com/thepianistdirector/folio-commons/pull/96) covers the rent correction, independent selection, review and Office snapshots. [Run it locally](../README.md#try-the-location-study-in-a-draft). The built-in analyst computes thresholds. A client can propose changes over stdio. This exercise has no bundled language model, authenticated team room, general Office importer or migration guarantee. It does not close any published quest.
+
 ## Work by demonstration
 
 | Wave | Published building blocks | Additional acceptance example |

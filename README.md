@@ -6,7 +6,23 @@
 
 Today you can run the TypeScript library, trace a figure both ways, queue suggestions and catch stale writes. The self-hosted editor, automatic recalculation, individual decisions, undo and file exchange are [release goals](ROADMAP.md).
 
-## Try it
+## Try the location study in a draft
+
+The [local editor and export draft](https://github.com/thepianistdirector/folio-commons/pull/96) brings the first example together. It is separate from main. With Git and Node.js 22+, use a fresh directory.
+
+```sh
+git clone --branch codex/reader-office --single-branch https://github.com/thepianistdirector/folio-commons.git location-study
+cd location-study
+npm ci
+npm run studio
+npm run start:studio
+```
+
+Open the printed local URL in two browser sessions. In the first, choose **Share**, approve East and West and save your private project separately. Change East rent to 14. West now leads. In the second, open only the reader file. Try 18 for A, suggest a title and download the proposal. Back in the first session, accept the title and refuse the stale rent. The earlier approval still says 12.
+
+[Follow the full exercise](https://github.com/thepianistdirector/folio-commons/blob/codex/reader-office/packages/briefing/README.md) to export a workbook, memo and slide without MCP. This example has three rows and one slide. The chart becomes editable text and the external files do not update one another. Use synthetic numbers first.
+
+## Try the core library
 
 Use Git and Node.js 22 or newer. No account, API key or Office installation is needed.
 
@@ -20,7 +36,7 @@ npm run check
 
 Look for three passing examples in the filtered run. [Open their source](packages/core/tests/model-provenance-proposals.test.ts) to inspect the inputs and expected results. The last command checks the repository, quest graph, types and full test suite.
 
-## Try the browser draft
+## Compare a second browser draft
 
 The [Harbor clinic example](https://github.com/thepianistdirector/folio-commons/pull/83) is a separate draft. In a fresh directory, use its branch to try both roles on one computer.
 
