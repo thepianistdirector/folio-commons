@@ -1,12 +1,4 @@
 {
-  "id": "harbor",
-  "title": "Harbor clinic",
-  "license": "AGPL-3.0",
-  "revision": 1,
-  "sheets": {"rounds":{"id":"rounds","name":"Rounds","cells":{"B2":{"coord":"B2","kind":"literal","raw":"14","value":14}}}},
-  "memos": {"note":{"id":"note","title":"Field note","paragraphs":[{"id":"summary","segments":[{"kind":"text","text":"The team made "},{"kind":"cell_ref","id":"visits","target":{"sheetId":"rounds","coord":"B2"},"format":"0 \"visits\""},{"kind":"text","text":" visits."}]}]}},
-  "slides": {"board":{"id":"board","title":"Harbor clinic","charts":[{"id":"count","title":"Visits","chartType":"bar","series":[{"id":"east","label":"East pier","sourceCells":[{"sheetId":"rounds","coord":"B2"}]}]}],"textBlocks":[]}},
-  "proposals": [{"proposalId":"draft","summary":"Clarify the chart","actor":{"id":"Finch","role":"agent"},"baseRevision":1,"items":[{"operation":{"kind":"update_slide_presentation","opId":"rename","slideId":"board","chartId":"count","nextTitle":"East pier visits"},"status":"pending"}]}],
-  "history": [{"revision":1,"actor":{"id":"Nora","role":"human"},"operation":{"kind":"set_cell","opId":"correct","target":{"sheetId":"rounds","coord":"B2"},"nextKind":"literal","nextRaw":"14","nextValue":14}}],
-  "decisions": []
+  "id":"harbor","title":"Harbor clinic","license":"AGPL-3.0","revision":1,
+  "sheets": {}, "memos": {}, "slides": {}, "proposals": []
 }

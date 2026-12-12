@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { isDeepStrictEqual } from "node:util";
 import assert from "node:assert/strict";
 
 const read = file => JSON.parse(readFileSync(file, "utf8"));
@@ -113,6 +114,11 @@ function integrity(doc) {
         d.revision > doc.revision || item.status !== (d.decision ?? d.status) || item.reviewedBy !== (d.reviewer ?? d.reviewedBy)) {
       return "/decisions/" + d.proposalId + "/" + index;
     }
+    if (doc.history && item.status === "accepted") {
+      const change = doc.history.find(h => h.revision === d.revision);
+      if (change?.actor.role !== "human" || change.actor.id !== item.reviewedBy ||
+          !isDeepStrictEqual(change.operation, item.operation)) return "/decisions/" + d.proposalId + "/" + index;
+    }
     seen.add(item);
     last = d.revision;
   }
@@ -138,7 +144,15 @@ const reviewed = sample("reviewed");
 assert.equal(validate(reviewed), "valid");
 assert.deepEqual(JSON.parse(JSON.stringify(reviewed)), reviewed);
 assert.equal(validate(sample("duplicate-link")), "reference /memos/note");
+const legacy = structuredClone(reviewed);
+delete legacy.history;
+assert.equal(validate(legacy), "valid");
 for (const corrupt of [
+  d => d.decisions[0].revision = 1,
+  d => d.history[1].actor.id = "Nora",
+  d => d.history[1].actor.role = "agent",
+  d => d.history[1].operation.nextTitle = "Different title",
+  d => d.history = [],
   d => d.history[0].revision = 99,
   d => d.history.reverse(),
   d => d.decisions.push(d.decisions[1]),
