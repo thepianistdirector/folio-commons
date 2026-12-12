@@ -39,4 +39,5 @@ All product, vision, and roadmap choices in this repository follow Lucas's recor
 - Validation commands: `node scripts/validate-repo.mjs && node scripts/validate-quests.mjs` plus `npm ci && npm run typecheck && npm test` for `packages/core`.
 - Heavy builds, test suites, and browser checks run in GitHub Actions (`runs-on: ubuntu-latest`, free hosted runners for this public repo; `owner: 2026-12-08-folio-commons-folio-commons-ci-github-hosted-c47733`) or on an InstaBox Linux box, never on the maintainer's Mac.
 - Review policy: cross-family PR review (two distinct model families different from the PR author) verified by `.github/review-models.json` and `.github/workflows/review-bound.yml`. PR bodies carry `Built-by: <model-id>`.
+- Before launching any audit, run the [review preflight](docs/review-bound.md) from the trusted default branch for that PR and both exact reviewer IDs and efforts. Stop if the consumer, author evidence, independent models or owner receipt path cannot be verified. Stop after round three.
 - Validation domain skill: [`.agents/skills/folio-commons-validation/SKILL.md`](.agents/skills/folio-commons-validation/SKILL.md).
