@@ -106,13 +106,16 @@ export function applyHumanOperation(doc: FolioDocument, op: TypedOperation): Fol
   } else if (op.kind === "update_memo_text") {
     const memo = getOwn(next.memos, op.memoId);
     const paragraphs = memo?.paragraphs.filter(p => p.id === op.paragraphId);
-    if (paragraphs?.length !== 1 || !op.segmentId) throw new MemoTextTargetError();
+    if (!memo || paragraphs?.length !== 1 || !op.segmentId) throw new MemoTextTargetError();
     const matches = paragraphs[0]!.segments.filter(s => s.id === op.segmentId);
     const segment = matches[0];
     if (matches.length !== 1 || segment?.kind !== "text") throw new MemoTextTargetError();
     if (typeof op.nextText !== "string") throw new MemoTextTargetError();
     const paragraph = paragraphs[0]!;
-    paragraph.segments = paragraph.segments.map(s => s === segment ? { ...segment, text: op.nextText } : s);
+    const segments = paragraph.segments.map(s => s === segment ? { ...segment, text: op.nextText } : s);
+    next.memos[op.memoId] = {
+      ...memo, paragraphs: memo.paragraphs.map(p => p === paragraph ? { ...paragraph, segments } : p),
+    };
   } else if (op.kind === "update_slide_presentation") {
     const slide = getOwn(next.slides, op.slideId);
     const chart = slide?.charts.find((c) => c.id === op.chartId);

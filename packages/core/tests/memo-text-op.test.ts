@@ -75,3 +75,11 @@ it("isolates an aliased segment and rejects a non-text replacement at runtime", 
   expect(after.memos.note!.paragraphs[1]).toEqual(paragraphs[1]);
   expect(() => applyHumanOperation(doc, { ...op, nextText: 7 as never })).toThrow(MemoTextTargetError);
 });
+
+it("isolates a paragraph and its array shared by two memos", () => {
+  const { doc, op } = sample();
+  doc.memos.other = { ...doc.memos.note!, id: "other" };
+  const after = applyHumanOperation(doc, op);
+  expect(after.memos.other).toEqual(doc.memos.other);
+  expect(after.memos.note!.paragraphs[0]!.segments[2]).toMatchObject({ text: op.nextText });
+});
