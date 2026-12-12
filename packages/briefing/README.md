@@ -8,7 +8,9 @@ Run `npm ci && npm run studio` with Node 22+ at the repository root. Open `dist/
 2. Edit the slide title, switch to columns and add a private note. Choose **Save private copy** and check the download. Open the same HTML in another tab and use **Open** to restore that exact JSON. Check the history, the text and the chart.
 3. Choose **New** to enter or paste three unquoted rows such as `North,12,25`, `Central,10,22` and `South,9,19`, each on a separate line. Select the monthly unit. Try a currency symbol in the rent and correct the reported value before creating the project.
 
-Edits commit when you leave an input. Press Escape first to discard the current field. Save before leaving. There is no automatic storage. A private archive contains **everything**, including notes and previous edits. Keep the original bytes. Reformatting the file breaks replay. This example has a 200-event limit, three fixed calculations, a short memo and one slide. Office imports, general formulas and shared rooms are still roadmap work.
+Edits commit when you leave an input. Press Escape first to discard the current field. Save before leaving. There is no automatic storage. A private archive contains **everything**, including notes and previous edits. Keep the original bytes. Reformatting the file breaks replay. The limit is 200 events. Each edition reserves space for a decision on each selected rent and the title. When space runs low, save and verify your download. **Continue in a new archive** keeps the current snapshot and starts a new log. Open the earlier archive to inspect its decisions. Issue new reader copies for further changes. This example has three fixed calculations, a short memo and one slide. Office imports, general formulas and shared rooms are still roadmap work.
+
+Run `CHROMIUM_PATH=/usr/bin/chromium npm run test:editor` to check first-edit protection, damaged UTF-8, keyboard recovery and continuation after 200 events.
 
 ## Run without a browser
 
@@ -61,6 +63,8 @@ In **Open reader file**, choose **Export the approved copy** and check the limit
 | `decision.pptx` | Change the title or a margin in a text box. | The chart becomes editable text. |
 | `reader.json` | Open it here to simulate the correction and return a proposal. | External edits never update the approved edition. |
 | `losses.md` | Check the edition, exclusions and fallback before forwarding. | Check all newly added text and file metadata yourself after editing. |
+
+This draft uses the pinned fflate package to write a ZIP. The general Office bridge and its dependency-free container work under FC-Q37 remain separate.
 
 These are independent documents. If the spreadsheet changes, update the memo and slide yourself. The application cannot import edited Office files. To repeat the synthetic example in a POSIX shell, choose an unused output filename and run
 

@@ -8,19 +8,21 @@ async function serve() {
   if (!path || (grant !== undefined && grant !== "--propose") || extra.length) throw new Error();
   const stat = statSync(path);
   if (!stat.isFile() || stat.size > 8192) throw new Error();
-  const receive = session(readCopy(readFileSync(path, "utf8")), grant ? "propose" : "read");
+  const receive = session(readCopy(new TextDecoder("utf-8", { fatal: true }).decode(readFileSync(path))), grant ? "propose" : "read");
   let pending = "";
-  process.stdin.setEncoding("utf8");
+  const decoder = new TextDecoder("utf-8", { fatal: true });
   for await (const chunk of process.stdin) {
-    const lines = (pending + chunk).split("\n");
+    const lines = (pending + decoder.decode(chunk, { stream: true })).split("\n");
     pending = lines.pop();
     for (const line of lines) {
       if (line.length > 65536) throw new Error();
+      if (!line.trim()) continue;
       const response = receive(line);
       if (response && !process.stdout.write(response + "\n")) await once(process.stdout, "drain");
     }
     if (pending.length > 65536) throw new Error();
   }
+  pending += decoder.decode();
   if (pending.trim()) throw new Error();
 }
 

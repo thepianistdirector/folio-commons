@@ -1,4 +1,4 @@
-import { createEmptyDocument, type Cell, type MemoSegment } from "../../core/src/index.js";
+import { createEmptyDocument, type Cell, type MemoSegment, type SlideChart } from "../../core/src/index.js";
 
 export type Units = "thousands/month" | "units/month";
 export interface Site { name: string; rent: number; income: number }
@@ -18,7 +18,7 @@ export type Edit =
   | { field: "chart"; value: Book["chart"] };
 
 export function blank(): Book {
-  return { revision: 0, rows: [], units: "thousands/month", title: "Monthly margin",
+  return { revision: 0, rows: ["Site A", "Site B", "Site C"].map(name => ({ name, rent: 0, income: 0 })), units: "thousands/month", title: "Monthly margin",
     memo: "", privateNote: "", chart: "bar" };
 }
 
@@ -128,7 +128,10 @@ export function sheetDocument(book: Book) {
   doc.memos.case = { id: "case", title: "Decision", paragraphs: [
     { id: "numbers", segments }, { id: "notes", segments: [{ kind: "text", text: book.memo }] },
   ] };
-  doc.slides.pitch = { id: "pitch", title: book.title, textBlocks: [],
-    charts: [{ id: "margin", title: book.title, chartType: "bar", series }] };
-  return doc;
+  // The core chart family is bar. Preserve the more specific briefing orientation alongside it.
+  const chart: SlideChart & { orientation: Book["chart"] } = {
+    id: "margin", title: book.title, chartType: "bar", orientation: book.chart, series,
+  };
+  const pitch = { id: "pitch", title: book.title, textBlocks: [], charts: [chart] };
+  return { ...doc, slides: { ...doc.slides, pitch } };
 }

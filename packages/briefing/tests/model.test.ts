@@ -4,10 +4,10 @@ import { analyze, blank, edit, parseTable, sample, sheetDocument } from "../src/
 
 it("starts empty, reads a pasted table in declared units and checks three margins", () => {
   const initial = blank();
-  expect(initial.rows).toEqual([]);
+  expect(initial.rows.map(row => row.rent)).toEqual([0, 0, 0]);
   const book = parseTable(" Option \t Rent \t Income\r\n East \t12\t25\r\nWest\t10\t22\r\nSouth\t9\t19\n", "thousands/month");
   expect(analyze(book)).toMatchObject({ margins: [13, 12, 10], winners: [0] });
-  expect(initial.rows).toEqual([]);
+  expect(initial.rows.map(row => row.rent)).toEqual([0, 0, 0]);
 });
 
 it.each(["$12", "12%", "1.5", "1e2", "-1", "", "1 000", "100000000", "=6+6"])("refuses ambiguous rent %s before replacing the current book", rent => {
@@ -42,4 +42,15 @@ it("reports ties and does not recommend opening a loss-making site", () => {
   expect(analyze(tied).winners).toEqual([0, 1]);
   expect(analyze(tied).sentence).toMatch(/tie/i);
   expect(analyze(parseTable("E,3,2\nW,5,3\nS,5,4", "units/month")).winners).toEqual([]);
+});
+
+it("lets an editor populate a blank comparison without a paste", () => {
+  const book = edit(blank(), { field: "name", row: 0, value: "North" });
+  expect(analyze(book).margins).toEqual([0, 0, 0]);
+  expect(edit(book, { field: "income", row: 0, value: 18 }).rows[0]?.income).toBe(18);
+});
+it.each(["column", "bar"] as const)("retains the %s orientation beside the chart family", chart => {
+  const doc = sheetDocument(edit(sample(), { field: "chart", value: chart }));
+  expect(doc.slides.pitch?.charts[0]?.orientation).toBe(chart);
+  expect(doc.slides.pitch?.charts[0]).toMatchObject({ chartType: "bar", orientation: chart });
 });

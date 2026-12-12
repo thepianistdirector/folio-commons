@@ -1,7 +1,7 @@
-import { officePack, officeLimits } from "../src/office.js";
-import { decide, issue, preview } from "../src/review.js";
+import { availableEvents, decide, issue, preview } from "../src/review.js";
 import { readCopy, readReply } from "../src/reader.js";
 import { execute } from "../src/operations.js";
+import { officePack, officeLimits } from "../src/office.js";
 
 const node = (tag, text) => {
   const child = document.createElement(tag);
@@ -38,9 +38,11 @@ export function exchange({ el, say, download, commit, current }) {
   function disclose() {
     const { rows, units } = current().book;
     const picks = selected();
-    el("issue").disabled = picks.length < 2;
+    const full = availableEvents(current()) < picks.length + 2;
+    el("issue").disabled = picks.length < 2 || full;
     el("disclosure").textContent = amounts(picks.map(i => rows[i])) + " · " + units;
-    el("shareState").textContent = "";
+    el("shareState").textContent = full
+      ? "Leave room for decisions. Save and continue in a new archive before sharing." : "";
   }
   el("share").onclick = () => {
     el("selection").replaceChildren(...current().book.rows.map(({ name }, i) => {
@@ -60,6 +62,7 @@ export function exchange({ el, say, download, commit, current }) {
     try {
       commit(issue(current(), selected(), "Editor"), "Save your private project to keep the edition for future replies.");
       history();
+      disclose();
       send(approved());
       el("shareState").textContent = "Save your private project too. Send only reader.json. Open it in a separate tab to try a challenge.";
     } catch (error) { el("shareState").textContent = error.message; }
@@ -74,7 +77,11 @@ export function exchange({ el, say, download, commit, current }) {
       if (!file) return;
       try {
         if (file.size > 8192) throw new Error("Choose a small reader file or proposal.");
-        open(await file.text());
+        const bytes = await file.arrayBuffer();
+        let text;
+        try { text = new TextDecoder("utf-8", { fatal: true }).decode(bytes); }
+        catch { throw new Error("Invalid UTF-8. Use the original reader file or proposal."); }
+        open(text);
       } catch (error) {
         say(error instanceof SyntaxError ? "Invalid JSON. Choose a reader file or proposal." : error.message);
       }

@@ -72,6 +72,15 @@ test("separate sessions preserve private inputs, block a stale rent and keep a t
   await reader.click("#closeReader");
   await reader.setInputFiles("#replyFile", reply);
   await reader.waitForFunction(() => document.querySelector("#status").textContent.includes("Unknown edition"));
+  const broken = Buffer.from(reply.buffer);
+  const title = broken.indexOf("Test West");
+  assert(title >= 0);
+  broken[title] = 255;
+  await editor.setInputFiles("#replyFile", { ...reply, buffer: broken });
+  await editor.waitForFunction(() => document.querySelector("#review").open ||
+    document.querySelector("#status").textContent.includes("UTF-8"));
+  assert.equal(await editor.locator("#review").evaluate(dialog => dialog.open), false);
+  assert.equal(await editor.inputValue("#title"), "Monthly margin");
   await editor.setInputFiles("#replyFile", reply);
   await editor.waitForSelector("#accept0");
   assert(await editor.isDisabled("#accept0"));
@@ -94,5 +103,15 @@ test("separate sessions preserve private inputs, block a stale rent and keep a t
   assert.equal(await reopened.locator("#changes button").count(), 0);
   await reopened.click("#closeReview");
   await scan(reopened);
+  const late = JSON.parse(saved.buffer);
+  late.log = Array.from({ length: 199 }, (_, i) => ({
+    kind: "amend", change: { field: "title", value: "Study " + i }, actor: "Editor",
+  }));
+  late.book = { ...late.seed, revision: 199, title: "Study 198" };
+  await reopened.setInputFiles("#restore", { ...saved, buffer: Buffer.from(JSON.stringify(late, null, 2)) });
+  await reopened.waitForFunction(() => document.querySelector("#title").value === "Study 198");
+  await reopened.click("#share");
+  assert.equal(await reopened.isDisabled("#issue"), true);
+  assert.match(await reopened.innerText("#shareState"), /decisions/);
   assert.deepEqual(errors, []);
 });
