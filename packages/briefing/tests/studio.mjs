@@ -95,5 +95,15 @@ test("separate sessions preserve private inputs, block a stale rent and keep a t
   assert.equal(await reopened.locator("#changes button").count(), 0);
   await reopened.click("#closeReview");
   await scan(reopened);
+  const late = JSON.parse(saved.buffer);
+  late.log = Array.from({ length: 199 }, (_, i) => ({
+    kind: "amend", change: { field: "title", value: "Study " + i }, actor: "Editor",
+  }));
+  late.book = { ...late.seed, revision: 199, title: "Study 198" };
+  await reopened.setInputFiles("#restore", { ...saved, buffer: Buffer.from(JSON.stringify(late, null, 2)) });
+  await reopened.waitForFunction(() => document.querySelector("#title").value === "Study 198");
+  await reopened.click("#share");
+  assert.equal(await reopened.isDisabled("#issue"), true);
+  assert.match(await reopened.innerText("#shareState"), /decisions/);
   assert.deepEqual(errors, []);
 });

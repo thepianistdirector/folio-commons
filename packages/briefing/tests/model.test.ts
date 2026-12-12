@@ -51,5 +51,6 @@ it("lets an editor populate a blank comparison without a paste", () => {
 });
 it.each(["column", "bar"] as const)("retains the %s orientation beside the chart family", chart => {
   const doc = sheetDocument(edit(sample(), { field: "chart", value: chart }));
+  expect(doc.slides.pitch?.charts[0]?.orientation).toBe(chart);
   expect(doc.slides.pitch?.charts[0]).toMatchObject({ chartType: "bar", orientation: chart });
 });
