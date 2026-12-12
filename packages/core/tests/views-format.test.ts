@@ -29,7 +29,7 @@ it.each(cases)("renders %s consistently", (n, units, tenths, cents, pct, pct1) =
 });
 
 it("retains unformatted values and flags unsupported formats", () => {
-  expect(formatValue(false).text).toBe("false");
+  expect(formatValue(false).text).toBe("FALSE");
   expect(formatValue(null).text).toBe("");
   expect(formatValue("#CYCLE!", "0.0").text).toBe("#CYCLE!");
   expect(formatValue(14, "0 visits")).toEqual({ text: "14", warning: true });

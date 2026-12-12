@@ -22,7 +22,8 @@ const formats = new Map([
 export function formatValue(value: CellValue, format?: string) {
   const formatter = format ? formats.get(format) : undefined;
   return {
-    text: formatter && typeof value === "number" ? formatter.format(value) : String(value ?? ""),
+    text: formatter && typeof value === "number" ? formatter.format(value)
+      : typeof value === "boolean" ? String(value).toUpperCase() : String(value ?? ""),
     warning: Boolean(format && !formatter),
   };
 }
