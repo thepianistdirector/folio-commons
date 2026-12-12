@@ -47,10 +47,10 @@ function integrity(doc) {
   const own = (map, key) => Object.hasOwn(map, key) && map[key];
   const resolves = ref => {
     const sheet = own(doc.sheets, ref.sheetId);
-    return sheet && own(sheet.cells, ref.coord);
+    return sheet && own(sheet.cells, ref.coord.toUpperCase());
   };
   const operation = op => {
-    if (op.kind === "set_cell") return resolves(op.target);
+    if (op.kind === "set_cell") return own(doc.sheets, op.target.sheetId) && inGrid(op.target.coord.toUpperCase());
     if (op.kind === "update_slide_presentation") {
       return own(doc.slides, op.slideId)?.charts?.some(c => c.id === op.chartId);
     }
@@ -75,24 +75,46 @@ function integrity(doc) {
     }
   }
   function checkBlocks(blocks) {
-    return blocks.some(b => b.segments.some(s => s.kind === "cell_ref" && !resolves(s.target)));
+    return !unique(blocks.map(b => b.id)) || blocks.some(b =>
+      !unique(b.segments.filter(s => s.id !== undefined).map(s => s.id)) ||
+      b.segments.some(s => s.kind === "cell_ref" && !resolves(s.target)));
   }
   for (const memo of Object.values(doc.memos)) if (checkBlocks(memo.paragraphs)) return "/memos/" + memo.id;
   for (const slide of Object.values(doc.slides)) {
     if (!unique(slide.charts.map(c => c.id)) || checkBlocks(slide.textBlocks)) return "/slides/" + slide.id;
     for (const chart of slide.charts) {
-      if (chart.series.some(s => s.sourceCells.some(ref => !resolves(ref)))) return "/slides/" + slide.id + "/" + chart.id;
+      if (!unique(chart.series.map(s => s.id)) || chart.series.some(s => s.sourceCells.some(ref => !resolves(ref)))) return "/slides/" + slide.id + "/" + chart.id;
     }
   }
   for (const proposal of doc.proposals) {
-    if (!unique(proposal.items.map(i => i.operation.opId))) return "/proposals/" + proposal.proposalId;
-    if (proposal.items.some(item => !operation(item.operation))) return "/proposals/" + proposal.proposalId;
+    if (proposal.baseRevision > doc.revision || !unique(proposal.items.map(i => i.operation.opId))) {
+      return "/proposals/" + proposal.proposalId;
+    }
+    for (const item of proposal.items) {
+      const decided = ["accepted", "rejected"].includes(item.status);
+      if (!operation(item.operation) || decided !== !!item.reviewedBy ||
+          (item.status === "conflicted") !== !!item.conflict) return "/proposals/" + proposal.proposalId;
+    }
   }
-  for (const change of doc.history ?? []) if (!operation(change.operation)) return "/history/" + change.revision;
+  let last = -1;
+  for (const change of doc.history ?? []) {
+    if (change.revision <= last || change.revision > doc.revision || !operation(change.operation) ||
+        (change.inverse && !operation(change.inverse))) return "/history/" + change.revision;
+    last = change.revision;
+  }
+  const seen = new Set();
+  last = -1;
   for (const d of doc.decisions ?? []) {
     const proposal = doc.proposals.find(p => p.proposalId === d.proposalId);
-    if (!proposal?.items.some(i => i.operation.opId === d.opId && i.status === d.status &&
-        i.reviewedBy === d.reviewedBy)) return "/decisions/" + d.opId;
+    // The earlier clinic export identifies the same item by its unique operation ID.
+    const index = d.itemIndex ?? proposal?.items.findIndex(i => i.operation.opId === d.opId);
+    const item = proposal?.items[index];
+    if (!item || seen.has(item) || d.revision < last || d.revision < proposal.baseRevision ||
+        d.revision > doc.revision || item.status !== (d.decision ?? d.status) || item.reviewedBy !== (d.reviewer ?? d.reviewedBy)) {
+      return "/decisions/" + d.proposalId + "/" + index;
+    }
+    seen.add(item);
+    last = d.revision;
   }
   return null;
 }
@@ -112,6 +134,30 @@ for (const [name, expected] of [
   assert.equal(result, expected);
   console.log(name, result);
 }
+const reviewed = sample("reviewed");
+assert.equal(validate(reviewed), "valid");
+assert.deepEqual(JSON.parse(JSON.stringify(reviewed)), reviewed);
+assert.equal(validate(sample("duplicate-link")), "reference /memos/note");
+for (const corrupt of [
+  d => d.history[0].revision = 99,
+  d => d.history.reverse(),
+  d => d.decisions.push(d.decisions[1]),
+  d => d.decisions[0].revision = 99,
+  d => d.slides.board.charts[0].series.push(d.slides.board.charts[0].series[0]),
+  d => d.memos.note.paragraphs.push(d.memos.note.paragraphs[0]),
+  d => d.slides.board.textBlocks = [d.memos.note.paragraphs[0], d.memos.note.paragraphs[0]],
+]) {
+  const invalid = structuredClone(reviewed);
+  corrupt(invalid);
+  assert.match(validate(invalid), /^reference /);
+}
+const fill = sample("valid");
+fill.proposals[0].items[0].operation = { ...fill.history[0].operation, target: { sheetId: "rounds", coord: "b5" } };
+fill.memos.note.paragraphs[0].segments[1].target.coord = "b2";
+assert.equal(validate(fill), "valid");
+fill.proposals[0].items[0].operation.target.coord = "XFE1";
+assert.match(validate(fill), /^reference /);
+
 for (const path of process.argv.slice(2)) {
   const result = validate(read(path));
   console.log(path, result);
