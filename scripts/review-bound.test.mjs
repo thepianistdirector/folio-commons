@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
 import { assess, preflight, consume, verifyHistory } from "./review-bound.mjs";
@@ -8,19 +9,22 @@ const models = JSON.parse(read(".github/review-models.json")).models;
 const astra = "gpt-6.3-astra", opus = "claude-opus-5-5", neon = "gemini-4-neon";
 const sha = n => String(n).repeat(40);
 const head = sha(4), base = sha(5), target = sha(6), trusted = sha(7);
-const owner = { id: 123, type: "User", login: "fixture" };
+const owner = { id: 123, type: "User", login: "thepianistdirector" };
 const author = { author_model: astra, author_effort: "high", head_sha: head, base_sha: base };
 const declaration = (id = astra, effort = "high") => "Built-by: " + id + "\nBuilt-by-effort: " + effort;
 const approval = (reviewer_model, overrides = {}) => ({
   ...author, reviewer_model, effort: "high", round: 3, verdict: "APPROVE", ...overrides,
 });
 const pair = [approval(opus), approval(neon)];
-const comment = record => ({
+const hash = value => createHash("sha256").update(value).digest("hex");
+let nextId = 1;
+const comment = (record, body = declaration()) => ({
+  id: nextId++,
   user: owner, created_at: "date", updated_at: "date",
-  body: "<!-- review-bound v" + (["BUILDER_FIXED", "AUTHOR"].includes(record.verdict) ? 2 : 1) + " -->\n```json\n" + JSON.stringify(record) + "\n```",
+  body: "<!-- review-bound v" + (["BUILDER_FIXED", "AUTHOR"].includes(record.verdict) ? 2 : 1) + " -->\n```json\n" + JSON.stringify({ pr_body_sha256: hash(body), target_sha: target, ...record }) + "\n```",
 });
 const data = (records = pair, overrides = {}) => ({
-  head, base, body: declaration(), owner, models, comments: records.map(comment), ...overrides,
+  head, base, body: declaration(), owner, models, target, comments: records.map(r => comment(r, overrides.body)), ...overrides,
 });
 const check = (...args) => assess(data(...args));
 const history = () => ({
@@ -125,7 +129,7 @@ it("checks ancestry and historical merge bases separately from attested test res
 });
 
 const repository = { full_name: "thepianistdirector/folio-commons", default_branch: "main", owner };
-const pr = { number: 9, state: "open", body: declaration(), head: { sha: head },
+const pr = { number: 9, user: owner, state: "open", body: declaration(), head: { sha: head },
   base: { ref: "stack", repo: repository } };
 const ci = { name: "CI", event: "pull_request", path: ".github/workflows/ci.yml",
   status: "completed", head_sha: head, conclusion: "success" };
@@ -142,16 +146,16 @@ function fixture(overrides = {}) {
     "branches/main": { commit: { sha: trusted } },
     "branches/stack": { commit: { sha: target } },
     ["compare/" + target + "..." + head]: { merge_base_commit: { sha: base } },
-    "issues/9/comments?per_page=100": [{ ...author, verdict: "AUTHOR" }, ...pair].map(comment),
-    "actions/workflows/review-bound.yml": { state: "active", path: ".github/workflows/review-bound.yml" },
+    "issues/9/comments?per_page=100": [{ ...author, verdict: "AUTHOR" }, ...pair].map(r => comment(r)),
+    "actions/workflows/review-bound.yml": { state: "active", id: 4, path: ".github/workflows/review-bound.yml" },
     ["commits/" + head + "/statuses?per_page=100"]: [
-      { context: "review-bound", creator: { login: "github-actions[bot]" }, target_url: url }],
-    "actions/runs/123": { path: ".github/workflows/review-bound.yml", event: "workflow_run",
+      { context: "review-bound", state: "failure", description: "Review · two independent approvals still required", creator: { login: "github-actions[bot]" }, target_url: url }],
+    "actions/runs/123": { workflow_id: 4, path: ".github/workflows/review-bound.yml", event: "workflow_run",
       html_url: url, head_sha: trusted, status: "completed", conclusion: "failure" },
     "actions/runs/123/jobs": { jobs: [{ name: "verify-review-bound", conclusion: "failure" }] },
     ...overrides,
   };
-  return { calls, statuses, actor: () => owner, post: (sha, result) => statuses.push([sha, result]),
+  return { trusted, calls, statuses, actor: () => owner, post: (sha, result) => statuses.push([sha, result]),
     get: path => {
       calls.push(path);
       if (Object.hasOwn(routes, path)) return typeof routes[path] === "function" ? routes[path]() : routes[path];
@@ -189,10 +193,10 @@ it("does not authorize a candidate model or post on a replaced head", async () =
 it("rejects changed comments, shared heads, lookup failures and unverifiable correction history", async () => {
   let reads = 0;
   for (const override of [
-    { "issues/9/comments?per_page=100": () => ++reads === 1 ? pair.map(comment) : [] },
+    { "issues/9/comments?per_page=100": () => ++reads === 1 ? pair.map(r => comment(r)) : [] },
     { "pulls?state=open&per_page=100": [pr, { ...pr, number: 12 }] },
     { ["compare/" + target + "..." + head]: {} },
-    { "issues/9/comments?per_page=100": [history(), ...pair].map(comment) },
+    { "issues/9/comments?per_page=100": [history(), ...pair].map(r => comment(r)) },
   ]) {
     const io = fixture(override);
     await consume(io, discussion);
@@ -211,7 +215,7 @@ it("preflight needs an installed working consumer, owner path and independent su
     { "actions/workflows/review-bound.yml": { state: "disabled_manually" } },
     { "actions/runs/123/jobs": { jobs: [] } },
     { "actions/runs/123": { conclusion: "startup_failure" } },
-    { "issues/9/comments?per_page=100": pair.map(comment) },
+    { "issues/9/comments?per_page=100": pair.map(r => comment(r)) },
     { ["contents/.github/review-models.json?ref=" + trusted]: { content: "" } },
     { ["commits/" + head + "/statuses?per_page=100"]: [] },
     { "": { ...repository, permissions: { push: false } } },
@@ -225,12 +229,12 @@ it("preflight needs an installed working consumer, owner path and independent su
 it("does not start another round for a final receipt", async () => {
   const io = fixture({ "issues/9/comments?per_page=100": [
     { ...author, verdict: "AUTHOR" }, history(),
-  ].map(comment) });
+  ].map(r => comment(r)) });
   await expect(preflight(io, 9, reviewers)).rejects.toThrow(/final/i);
 });
 
 it("keeps an owner-verified final correction pending with the original R3 outcome", async () => {
-  const records = [history()].map(comment);
+  const records = [history()].map(r => comment(r));
   const routes = { "issues/9/comments?per_page=100": records };
   for (const i of [1, 2, 3]) {
     routes["compare/" + target + "..." + sha(i)] = { merge_base_commit: { sha: base } };
@@ -238,7 +242,8 @@ it("keeps an owner-verified final correction pending with the original R3 outcom
   }
   const io = fixture(routes);
   await consume(io, discussion);
-  expect(io.statuses).toEqual([[head, expect.objectContaining({ state: "pending",
+  expect(assess(data([], { comments: records })).state).toBe("pending");
+  expect(io.statuses).toEqual([[head, expect.objectContaining({ state: "failure",
     description: expect.stringContaining("BUILDER_FIXED") })]]);
   expect(records[0].body).toContain("CHANGES");
 });
@@ -260,4 +265,65 @@ it("requires high or xhigh effort on an independent Astra reviewer", () => {
     const records = [approval(astra, { effort, author_model: opus }), approval(neon, { author_model: opus })];
     expect(check(records, { body: declaration(opus) }).state).toBe("failure");
   }
+});
+
+it("binds ordinary votes to exact body bytes and target and respects later objections", () => {
+  for (const changes of [{ pr_body_sha256: undefined }, { pr_body_sha256: hash(declaration().trim() + " ") },
+    { target_sha: head }, { target_sha: undefined }, { findings: ["pending"] }]) {
+    expect(check([approval(opus, changes), pair[1]]).state).toBe("failure");
+  }
+  expect(check([...pair, approval(opus, { verdict: "CHANGES", base_sha: trusted })]).state).toBe("failure");
+});
+
+it("supports an attested external contributor only outside the owner account with no model declaration", async () => {
+  const outside = { ...pr, user: { ...owner, id: 456 }, body: "External contribution" };
+  const rows = [{ ...author, verdict: "AUTHOR" }, ...pair].map(r =>
+    comment({ ...r, author_model: "external", author_effort: undefined }, outside.body));
+  for (const candidate of [outside, pr, { ...outside, user: owner }, { ...outside, body: "Built-by: unknown" }]) {
+    const io = fixture({ "pulls/9": candidate, "issues/9/comments?per_page=100": rows });
+    await consume(io, discussion);
+    expect(io.statuses[0][1].state).toBe(candidate === outside ? "success" : "failure");
+  }
+  await preflight(fixture({ "pulls/9": outside, "issues/9/comments?per_page=100": rows.slice(0, 1) }), 9, reviewers);
+});
+
+it("stops preflight on stale evidence, locked PRs and delivery failures", async () => {
+  const routes = { "issues/9/comments?per_page=100": [comment({ ...author, verdict: "AUTHOR" })] };
+  for (const patch of [
+    { "pulls/9": { ...pr, locked: true } },
+    { ["contents/.github/grouped-reviews.json?ref=" + trusted]: { content: "" } },
+    { ["commits/" + head + "/statuses?per_page=100"]: [{ context: "review-bound", state: "failure",
+      creator: { login: "github-actions[bot]" }, target_url: url, description: "Invalid evidence" }] },
+    { "actions/workflows/review-bound.yml": { id: 5, state: "active", path: ".github/workflows/review-bound.yml" } },
+  ]) await expect(preflight(fixture({ ...routes, ...patch }), 9, reviewers)).rejects.toThrow();
+});
+
+it("rechecks metadata using an unprivileged signal and only trusted main policy", async () => {
+  const notice = read(".github/workflows/review-metadata.yml");
+  expect(notice).toContain("permissions: {}");
+  expect(notice).not.toMatch(/checkout|write|pull_request_target/);
+  expect(workflow).toContain("actions: read");
+  expect(workflow).toContain("/.github/grouped-reviews.json");
+  const io = fixture();
+  await consume(io, { repository, workflow_run: { ...ci, name: "Review metadata", path: ".github/workflows/review-metadata.yml" } });
+  expect(io.statuses).toEqual([[head, expect.objectContaining({ state: "success" })]]);
+});
+
+it("does not spend another round after final evidence on a prior head", async () => {
+  const io = fixture({ "issues/9/comments?per_page=100": [
+    comment(approval(opus, { head_sha: sha(1) })), comment({ ...author, verdict: "AUTHOR" }),
+  ] });
+  await expect(preflight(io, 9, reviewers)).rejects.toThrow(/final/i);
+});
+
+it("does not turn an unverified audit into a verified correction", () => {
+  const fix = history();
+  fix.rounds[0].astra.verdict = "UNVERIFIED";
+  expect(check([fix, ...pair]).state).toBe("failure");
+});
+
+it("requires a verified owner declaration before using a delivered refusal", async () => {
+  const io = fixture({ "issues/9/comments?per_page=100":
+    [comment({ ...author, reviewer_model: astra, verdict: "AUTHOR" })] });
+  await expect(preflight(io, 9, reviewers)).rejects.toThrow();
 });
