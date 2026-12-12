@@ -49,3 +49,25 @@ Run `npm run build:briefing`. In an authorized local client use the Node executa
 The stdio server supports tools over MCP 2025-11-25 and 2025-06-18. The client can call `folio_read`, `folio_analyze`, `folio_simulate` with `{"rents":[14,10]}`, and `folio_export`. Results are JSON in a text block. Only when the host appends `--propose` can a client call `folio_propose` with the same rents and an optional title. Save the returned JSON text as a proposal and open it through **Review proposal**. The client cannot approve, change permissions, choose another file or save through these tools.
 
 Only use clients authorized for every disclosed number. A client may forward data to a provider. This process makes no network calls, stores no credentials and does not install a client. It expects newline-delimited JSON with a 65,536-character line limit. It offers no remote transport, resources or prompts. To exercise the permission split locally run `npm test -- packages/briefing/tests/mcp.test.ts`.
+
+## Take the selected figures into Office files
+
+In **Open reader file**, choose **Export the approved copy** and check the limits above the ZIP button. The ZIP uses only the approved selection even after a simulation. Extract it to a new folder. No MCP client, assistant or account is required.
+
+| File | Try this | What stays separate |
+|---|---|---|
+| `model.xlsx` | Edit B2 in Options. D2 is income C2 less rent B2. | Only these fixed margin formulas are generated. |
+| `brief.docx` | Edit the recommendation and check the cell references. | Generated prose excludes the author's memo. |
+| `decision.pptx` | Change the title or a margin in a text box. | The chart becomes editable text. |
+| `reader.json` | Open it here to simulate the correction and return a proposal. | External edits never update the approved edition. |
+| `losses.md` | Check the edition, exclusions and fallback before forwarding. | Check all newly added text and file metadata yourself after editing. |
+
+These are independent documents. If the spreadsheet changes, update the memo and slide yourself. The application cannot import edited Office files. To repeat the synthetic example in a POSIX shell, choose an unused output filename and run
+
+```sh
+npm run build:briefing
+(set -C && node packages/briefing/office.mjs packages/briefing/reader.example.json > dist/location-review.zip)
+python3 packages/briefing/tests/reopen.py dist/location-review.zip
+```
+
+The last step is an optional independent check with openpyxl 3.1.5, python-docx 1.2.0 and python-pptx 1.0.2. It reads the two cached margins, changes a rent and both titles, saves in memory, reopens and checks formulas and text. It does not recalculate formulas or measure desktop layout. Run `npm test -- packages/briefing/tests/office.test.ts` to check the selection boundary and negative margins without Python.

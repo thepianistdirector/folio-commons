@@ -51,3 +51,7 @@ The [two-session exercise](packages/briefing/README.md#return-a-challenge-withou
 ### Reader tools over stdio
 
 [Connect an authorized MCP client](packages/briefing/README.md#connect-a-local-mcp-client-to-one-edition) to one preselected reader copy. Read-only access is the default. An explicit startup option permits proposals. The human review step stays in the editor.
+
+### Editable reader export
+
+[Download an Office ZIP](packages/briefing/README.md#take-the-selected-figures-into-office-files) in the reader or build one locally. Only the generated workbook recalculates in a compatible spreadsheet application. The memo and slide are editable snapshots. The loss report describes the chart fallback. Independent reopen checks exercise the synthetic example only.
