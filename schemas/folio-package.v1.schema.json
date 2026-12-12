@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Folio Commons briefing package v1",
+  "type": "object",
+  "required": ["schemaVersion","id","title","license","revision","sheets","memos","slides","proposals"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {"const":"1.0"},
+    "id": {"type":"string","minLength":1},
+    "title": {"type":"string"},
+    "license": {"type":"string","minLength":1},
+    "revision": {"type":"integer","minimum":0},
+    "sheets": {"type":"object","additionalProperties":{"$ref":"#/$defs/sheet"}},
+    "memos": {"type":"object","additionalProperties":{"$ref":"#/$defs/memo"}},
+    "slides": {"type":"object","additionalProperties":{"$ref":"#/$defs/slide"}},
+    "proposals": {"type":"array","items":{"$ref":"#/$defs/proposal"},"minItems":0},
+    "names": {"type":"object","additionalProperties":{"$ref":"#/$defs/rectangle"}},
+    "history": {"type":"array","items":{"$ref":"#/$defs/change"},"minItems":0},
+    "decisions": {"type":"array","items":{"$ref":"#/$defs/decision"},"minItems":0}
+  },
+  "$defs": {
+    "ref": {"type":"object", "required":["sheetId","coord"], "additionalProperties":false,
+      "properties": {
+        "sheetId": {"type":"string","minLength":1},
+        "coord": {"type":"string","pattern":"^[A-Za-z]{1,3}[1-9][0-9]{0,6}$"}
+    }},
+    "cell": {"type":"object", "required":["coord","kind","raw","value"], "additionalProperties":false,
+      "properties": {
+        "coord": {"type":"string","pattern":"^[A-Z]{1,3}[1-9][0-9]{0,6}$"},
+        "kind": {"enum":["literal","formula"]},
+        "raw": {"type":"string"},
+        "value": {"oneOf":[{"type":"number"},{"type":"string"},{"type":"boolean"},{"type":"null"}]},
+        "error": {"enum":["#CYCLE!","#REF!","#UNSUPPORTED!","#DIV/0!","#PARSE!","#VALUE!"]}
+    }},
+    "sheet": {"type":"object", "required":["id","name","cells"], "additionalProperties":false,
+      "properties": {
+        "id": {"type":"string","minLength":1},
+        "name": {"type":"string"},
+        "cells": {"type":"object","additionalProperties":{"$ref":"#/$defs/cell"}}
+    }},
+    "segment": {
+      "oneOf": [{"type":"object","required":["kind","text"],"additionalProperties":false,"properties":{"kind":{"const":"text"},"text":{"type":"string"},"id":{"type":"string","minLength":1}}},{"type":"object","required":["kind","id","target"],"additionalProperties":false,"properties":{"kind":{"const":"cell_ref"},"id":{"type":"string","minLength":1},"target":{"$ref":"#/$defs/ref"},"format":{"type":"string"}}}]
+    },
+    "block": {"type":"object", "required":["id","segments"], "additionalProperties":false,
+      "properties": {
+        "id": {"type":"string","minLength":1},
+        "segments": {"type":"array","items":{"$ref":"#/$defs/segment"},"minItems":0}
+    }},
+    "memo": {"type":"object", "required":["id","title","paragraphs"], "additionalProperties":false,
+      "properties": {
+        "id": {"type":"string","minLength":1},
+        "title": {"type":"string"},
+        "paragraphs": {"type":"array","items":{"$ref":"#/$defs/block"},"minItems":0}
+    }},
+    "series": {"type":"object", "required":["id","label","sourceCells"], "additionalProperties":false,
+      "properties": {
+        "id": {"type":"string","minLength":1},
+        "label": {"type":"string"},
+        "sourceCells": {"type":"array","items":{"$ref":"#/$defs/ref"},"minItems":0}
+    }},
+    "chart": {"type":"object", "required":["id","title","chartType","series"], "additionalProperties":false,
+      "properties": {
+        "id": {"type":"string","minLength":1},
+        "title": {"type":"string"},
+        "chartType": {"enum":["bar","line","pie"]},
+        "orientation": {"enum":["bar","column"]},
+        "series": {"type":"array","items":{"$ref":"#/$defs/series"},"minItems":0}
+    }},
+    "slide": {"type":"object", "required":["id","title","charts","textBlocks"], "additionalProperties":false,
+      "properties": {
+        "id": {"type":"string","minLength":1},
+        "title": {"type":"string"},
+        "charts": {"type":"array","items":{"$ref":"#/$defs/chart"},"minItems":0},
+        "textBlocks": {"type":"array","items":{"$ref":"#/$defs/block"},"minItems":0}
+    }},
+    "actor": {"type":"object", "required":["id","role"], "additionalProperties":false,
+      "properties": {"id":{"type":"string","minLength":1},"role":{"enum":["human","agent"]}}
+    },
+    "edit": {"type":"object", "required":["opId","kind","target","nextKind","nextRaw","nextValue"], "additionalProperties":false,
+      "properties": {
+        "opId": {"type":"string","minLength":1},
+        "kind": {"const":"set_cell"},
+        "target": {"$ref":"#/$defs/ref"},
+        "nextKind": {"enum":["literal","formula"]},
+        "nextRaw": {"type":"string"},
+        "nextValue": {"oneOf":[{"type":"number"},{"type":"string"},{"type":"boolean"},{"type":"null"}]}
+    }},
+    "presentation": {"type":"object", "required":["opId","kind","slideId","chartId"], "additionalProperties":false,
+      "properties": {
+        "opId": {"type":"string","minLength":1},
+        "kind": {"const":"update_slide_presentation"},
+        "slideId": {"type":"string","minLength":1},
+        "chartId": {"type":"string","minLength":1},
+        "nextTitle": {"type":"string"},
+        "nextChartType": {"enum":["bar","line","pie"]}
+    }},
+    "rectangle": {"type":"object", "required":["sheetId","start","end"], "additionalProperties":false,
+      "properties": {
+        "sheetId": {"type":"string","minLength":1},
+        "start": {"type":"string","pattern":"^[A-Z]{1,3}[1-9][0-9]{0,6}$"},
+        "end": {"type":"string","pattern":"^[A-Z]{1,3}[1-9][0-9]{0,6}$"}
+    }},
+    "wording": {"type":"object", "required":["opId","kind","memoId","paragraphId","segmentId","nextText"], "additionalProperties":false,
+      "properties": {
+        "opId": {"type":"string","minLength":1},
+        "kind": {"const":"update_memo_text"},
+        "memoId": {"type":"string","minLength":1},
+        "paragraphId": {"type":"string","minLength":1},
+        "segmentId": {"type":"string","minLength":1},
+        "nextText": {"type":"string"}
+    }},
+    "operation": {"oneOf":[{"$ref":"#/$defs/edit"},{"$ref":"#/$defs/presentation"},{"$ref":"#/$defs/wording"}]},
+    "value": {"oneOf":[{"type":"number"},{"type":"string"},{"type":"boolean"},{"type":"null"}]},
+    "item": {"type":"object", "required":["operation","status"], "additionalProperties":false,
+      "properties": {
+        "operation": {"$ref":"#/$defs/operation"},
+        "status": {"enum":["pending","accepted","rejected","conflicted"]},
+        "conflict": {"type":"object","required":["current","proposed"],"additionalProperties":false,
+          "properties":{"current":{"$ref":"#/$defs/value"},"proposed":{"$ref":"#/$defs/value"}}},
+        "reviewedBy": {"type":"string","minLength":1}
+    }},
+    "proposal": {"type":"object", "required":["proposalId","summary","actor","baseRevision","items"], "additionalProperties":false,
+      "properties": {
+        "proposalId": {"type":"string","minLength":1},
+        "summary": {"type":"string"},
+        "actor": {"$ref":"#/$defs/actor"},
+        "baseRevision": {"type":"integer","minimum":0},
+        "items": {"type":"array","items":{"$ref":"#/$defs/item"},"minItems":1}
+    }},
+    "change": {"type":"object", "required":["revision","actor","operation"], "additionalProperties":false,
+      "properties": {
+        "revision": {"type":"integer","minimum":0},
+        "actor": {"$ref":"#/$defs/actor"},
+        "operation": {"$ref":"#/$defs/operation"},
+        "inverse": {"$ref":"#/$defs/operation"}
+    }},
+    "clinicDecision": {"type":"object", "required":["proposalId","opId","reviewedBy","status","revision","timestamp"], "additionalProperties":false,
+      "properties": {
+        "proposalId": {"type":"string","minLength":1},
+        "opId": {"type":"string","minLength":1},
+        "reviewedBy": {"type":"string","minLength":1},
+        "status": {"enum":["accepted","rejected"]},
+        "revision": {"type":"integer","minimum":0},
+        "timestamp": {"type":"string","minLength":1}
+    }},
+    "decision": {"oneOf":[{"$ref":"#/$defs/reviewDecision"},{"$ref":"#/$defs/clinicDecision"}]},
+    "reviewDecision": {"type":"object", "required":["proposalId","itemIndex","decision","reviewer","revision","timestamp"], "additionalProperties":false,
+      "properties": {
+        "proposalId": {"type":"string","minLength":1},
+        "itemIndex": {"type":"integer","minimum":0},
+        "reviewer": {"type":"string","minLength":1},
+        "decision": {"enum":["accepted","rejected"]},
+        "revision": {"type":"integer","minimum":0},
+        "timestamp": {"type":"string","minLength":1}
+    }}
+  }
+}

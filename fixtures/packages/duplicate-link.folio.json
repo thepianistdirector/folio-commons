@@ -1,0 +1,6 @@
+{
+  "schemaVersion":"1.0","id":"harbor","title":"Harbor clinic","license":"AGPL-3.0","revision":1,
+  "sheets": {"rounds":{"id":"rounds","name":"Rounds","cells":{"B2":{"coord":"B2","kind":"literal","raw":"14","value":14},"B3":{"coord":"B3","kind":"literal","raw":"14","value":14}}}},
+  "memos": {"note":{"id":"note","title":"Field note","paragraphs":[{"id":"summary","segments":[{"kind":"text","text":"The team made "},{"kind":"cell_ref","id":"visits","target":{"sheetId":"rounds","coord":"B2"},"format":"0 \"visits\""},{"kind":"text","text":" visits."},{"kind":"cell_ref","id":"visits","target":{"sheetId":"rounds","coord":"B3"},"format":"0 \"visits\""}]}]}},
+  "slides": {}, "proposals": []
+}
