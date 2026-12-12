@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { edit, sample } from "../src/model.js";
+import { blank, edit, sample, sheetDocument } from "../src/model.js";
 import { issue, preview, decide, amend, workspace, archive, openArchive } from "../src/review.js";
 import { challenge, readCopy, readReply, simulate } from "../src/reader.js";
 
@@ -65,4 +65,21 @@ it("recognizes a stale suggestion even if someone restores the original amount",
   const restored = amend(moved, { field: "rent", row: 0, value: 12 }, "Sam");
   expect(() => decide(restored, reply, 0, true, "Nora")).toThrow(/stale/i);
   expect(preview(restored, reply)[1]?.stale).toBe(false);
+});
+
+it("reopens a fresh comparison with column layout and unchanged links", () => {
+  const initial = workspace(blank());
+  const next = amend(initial, { field: "chart", value: "column" }, "Editor");
+  const book = openArchive(archive(next)).book;
+  expect(book.chart).toBe("column");
+  expect(sheetDocument(book).slides.pitch?.charts[0]).toMatchObject({
+    orientation: "column", series: sheetDocument(initial.book).slides.pitch?.charts[0]?.series,
+  });
+});
+
+it("refuses the entire reply if its position falls outside the issued selection", () => {
+  const { state, reply } = setup();
+  reply.items[0] = { field: "rent", index: 2, value: 18 };
+  expect(() => decide(state, reply, 1, true, "Reviewer")).toThrow(/outside/);
+  expect(state.book.title).toBe(state.seed.title);
 });

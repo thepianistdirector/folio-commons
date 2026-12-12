@@ -80,6 +80,7 @@ function render() {
   const doc = sheetDocument(book);
   el("revision").textContent = `Revision ${book.revision} · ${dirty ? "Save to keep edits" : "Local copy"}`;
   el("units").textContent = book.units;
+  el("full").hidden = state.log.length < 200;
   for (const [input, get] of inputs) input.value = get();
   const r = selected + 2;
   const trace = traceForward(doc, { sheetId: "sites", coord: "B" + r });
@@ -152,6 +153,10 @@ el("save").onclick = () => {
   download("private-location-study.json", archive(state));
   say("Private archive requested. Check the download before leaving. Never send this file to readers.");
 };
+el("continue").onclick = () => {
+  if (state.log.length < 200 || !confirm("Have you saved the old archive? Earlier history and reader editions will only be available there.")) return;
+  commit(workspace(state.book), "New archive started. Save a separate private file and issue fresh copies.");
+};
 el("open").onclick = () => el("restore").click();
 el("restore").onchange = async e => {
   const file = e.target.files[0];
@@ -159,10 +164,10 @@ el("restore").onchange = async e => {
   if (!file) return;
   try {
     if (file.size > 10000000) throw new Error();
-    replace(openArchive(await file.text()));
+    replace(openArchive(new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(await file.arrayBuffer())));
   } catch { say("Could not open that private archive. Your current project is unchanged."); }
 };
-window.addEventListener("beforeunload", e => { if (dirty) e.preventDefault(); });
+window.addEventListener("beforeunload", e => { if (dirty || [...inputs].some(([input, get]) => input.value !== String(get()))) e.preventDefault(); });
 render();
 
 exchange({ el, say, download, commit, current: () => state });

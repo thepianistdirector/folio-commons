@@ -16,6 +16,7 @@ async function serve() {
     pending = lines.pop();
     for (const line of lines) {
       if (line.length > 65536) throw new Error();
+      if (!line.trim()) continue;
       const response = receive(line);
       if (response && !process.stdout.write(response + "\n")) await once(process.stdout, "drain");
     }

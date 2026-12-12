@@ -64,6 +64,15 @@ test("separate sessions preserve private inputs, block a stale rent and keep a t
   await reader.click("#closeReader");
   await reader.setInputFiles("#replyFile", reply);
   await reader.waitForFunction(() => document.querySelector("#status").textContent.includes("Unknown edition"));
+  const broken = Buffer.from(reply.buffer);
+  const title = broken.indexOf("Test West");
+  assert(title >= 0);
+  broken[title] = 255;
+  await editor.setInputFiles("#replyFile", { ...reply, buffer: broken });
+  await editor.waitForFunction(() => document.querySelector("#review").open ||
+    document.querySelector("#status").textContent.includes("UTF-8"));
+  assert.equal(await editor.locator("#review").evaluate(dialog => dialog.open), false);
+  assert.equal(await editor.inputValue("#title"), "Monthly margin");
   await editor.setInputFiles("#replyFile", reply);
   await editor.waitForSelector("#accept0");
   assert(await editor.isDisabled("#accept0"));

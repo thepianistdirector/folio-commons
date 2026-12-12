@@ -11,7 +11,9 @@
     "build:briefing": "tsc -p packages/briefing/tsconfig.json",
     "studio": "node packages/briefing/studio/build.mjs",
     "start:studio": "node packages/briefing/studio/serve.mjs",
+    "test:editor": "npm run studio && node --test packages/briefing/tests/editor.mjs",
     "test:studio": "npm run studio && node --test packages/briefing/tests/studio.mjs",
+    "test:stdio": "npm run build:briefing && node --test packages/briefing/tests/stdio.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "check": "npm run validate:repo && npm run validate:quests && npm run typecheck && npm test"
