@@ -105,3 +105,38 @@ it("reserves a decision for every disclosed rent and title through replay", () =
   expect(state.log).toHaveLength(200);
   expect(openArchive(archive(state)).book.title).toBe("Compare");
 });
+
+it.each(["order", "units", "rent", "income"])("refuses a reply to changed %s with the original edition ID", field => {
+  const { state, copy } = setup();
+  const changed = structuredClone(copy);
+  if (field === "order") changed.rows.reverse();
+  else if (field === "units") changed.units = copy.units === "units/month" ? "thousands/month" : "units/month";
+  else if (field === "income" || field === "rent") changed.rows[1]![field]++;
+  const reply = challenge(changed, [18, 10], "Wrong basis");
+  const before = archive(state);
+  expect(() => preview(state, reply)).toThrow(/inputs/);
+  expect(() => decide(state, reply, 0, true, "Reviewer")).toThrow(/inputs/);
+  expect(archive(state)).toBe(before);
+});
+
+it("matches values independent of key order and keeps a detached, disclosed basis", () => {
+  const { state, copy } = setup();
+  const reordered = { ...copy, rows: copy.rows.map(({ rent, income }) => ({ income, rent })) };
+  const reply = challenge(reordered, [18, 10]);
+  reordered.rows.reverse();
+  expect(JSON.stringify(reply)).not.toMatch(/PRIVATE|815632|South|East|Nora/);
+  expect(preview(state, readReply(JSON.stringify(reply)))[0]?.proposed).toBe(18);
+});
+
+it("replays old decisions byte for byte but refuses live replies without the approved inputs", () => {
+  const { state, reply } = setup();
+  const old = { format: "folio.reply/1", edition: reply.edition, items: reply.items };
+  const saved = JSON.parse(archive(decide(state, reply, 0, true, "Reviewer")));
+  saved.log[1].reply = old;
+  const bytes = JSON.stringify(saved, null, 2);
+  expect(archive(openArchive(bytes))).toBe(bytes);
+  expect(() => readReply(JSON.stringify(old))).toThrow();
+  expect(() => decide(state, saved.log[1].reply, 0, true, "Reviewer")).toThrow();
+  saved.log[1].reply.extra = 1;
+  expect(() => openArchive(JSON.stringify(saved, null, 2))).toThrow();
+});
